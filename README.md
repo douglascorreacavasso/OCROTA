@@ -30,3 +30,7 @@ Controle opcional de consistência estéreo `--lr-tolerance`, inspeção de regi
 ## Evolução 3 — 13/12/2026
 
 OCR local associado às camadas de profundidade: `python ocr_camadas.py resultado3d --out resultado-ocr --lang por+eng` (requer Tesseract instalado). Teste: `python -m unittest -v test_ocr_camadas`. Consulte [documentação](documentos/EVOLUCAO-03.md) e [métricas](documentos/metricas-evolucao-03.json).
+
+## Evolução 4 — 13/12/2026
+
+Exportação de nuvem de pontos RGB em metros (PLY) com intrínsecos explícitos e seleção de camada. Consulte [instruções e testes](documentos/EVOLUCAO-04.md).
