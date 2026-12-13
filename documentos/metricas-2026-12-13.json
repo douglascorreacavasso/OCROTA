@@ -1,0 +1,9 @@
+{
+  "scene": "Middlebury 2014 Motorcycle (real photographs)",
+  "coverage": 0.8286208684607631,
+  "disparity_mae_px": 1.1184520721435547,
+  "foreground_iou": 0.8803778418854602,
+  "naive_all_foreground_iou": 0.5421121319995106,
+  "depth_rank_spearman": 0.9585421765391893,
+  "monocular": "not executed"
+}

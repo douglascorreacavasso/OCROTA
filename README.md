@@ -1,0 +1,24 @@
+# OCROTA — visão 3D experimental
+
+Autor do projeto: Douglas Corrêa Cavasso.
+
+A versão inicial da branch main continha somente .gitignore e .gitattributes. Este módulo independente não substitui o OTA nem afirma integrar uma interface OCR inexistente no repositório.
+
+## Executar localmente / Run locally
+
+Python 3.10–3.12, ambiente virtual recomendado. Instale `python -m pip install -r requirements.txt`. Para o modo de fotografia única, instale também `python -m pip install -r requirements-mono.txt`.
+
+- Uma fotografia / single photo: `python visao3d.py foto.jpg --out resultado-mono`. Depth Anything V2 Small, CPU ou CUDA disponível; download inicial dos pesos, sem enviar a foto para um serviço remoto. Depois, use `--offline` com o modelo em cache.
+- Duas fotos estéreo retificadas / rectified stereo: `python visao3d.py esquerda.png --right direita.png --out resultado-stereo`. Para metros, informe `--focal-px`, `--baseline-m` e, se necessário, `--offset-px` (cx direita menos cx esquerda). `--near-m` define o corte de primeiro plano em metros. Ajuste `--num-disparities` conforme o par.
+- Teste real reproduzível / real-image benchmark: `python test_visao3d.py --out test-results`.
+- Teste monocular adicional / optional monocular validation: `python test_visao3d.py --mono --out test-mono`.
+
+Use uma pasta de saída diferente para cada análise. As saídas incluem original, mapa de proximidade, máscara (0 fundo, 255 figura, 127 desconhecido), sobreposição azul/verde, figura transparente, comparativo, arrays NumPy e JSON com área e caixa aparente em pixels. A distância em metros só é emitida com estéreo calibrado. A figura é uma camada próxima, não uma segmentação semântica de pessoas/objetos. Regiões sem disparidade válida permanecem desconhecidas; o mapa monocular é relativo, normalizado por foto, e não é confiável para medir metros ou tamanho físico. O limiar automático Otsu é heurístico e pode falhar em cenas complexas.
+
+## Homologação / Validation
+
+Teste executado em 13/12/2026 com o par de fotos Motorcycle do Middlebury 2014, disponibilizado via scikit-image. Resultado observado: cobertura 82,86%; erro médio absoluto de disparidade 1,118 px nos pixels válidos; IoU da camada a até 3 m = 88,04%, versus baseline conceitual de toda a imagem como figura = 54,21%; correlação de ordem de profundidade (Spearman) 0,959. Não existe motor antigo OCROTA para uma comparação real de versões. O teste também verifica dados planos e inválidos e a fórmula métrica. As imagens antes/depois são geradas pelo script; não são mockups. O teste monocular foi tentado mas bloqueado pela ausência de Transformers e dos pesos e falta de acesso à rede no ambiente de execução. Não está homologado. Não há instalador nem integração OCR nesta entrega.
+
+Referências: Depth Anything V2 (https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf); Scharstein et al., High-resolution stereo datasets with subpixel-accurate ground truth, GCPR 2014 (https://vision.middlebury.edu/stereo/data/scenes2014/); scikit-image stereo_motorcycle (https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.stereo_motorcycle). A fotografia astronaut é usada somente no teste opcional; fonte scikit-image/NASA.
+
+Rollback: reverta o commit de introdução do módulo; os arquivos anteriores permanecem intactos.

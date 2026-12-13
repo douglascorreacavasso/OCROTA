@@ -1,0 +1,5 @@
+numpy>=1.24,<3
+opencv-python-headless>=4.8,<5
+Pillow>=10,<13
+scikit-image>=0.22,<0.27
+scipy>=1.10,<2
