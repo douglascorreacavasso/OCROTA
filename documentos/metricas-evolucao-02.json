@@ -1,0 +1,20 @@
+{
+  "original_96": {
+    "coverage": 0.8286208684607631,
+    "disparity_mae_px": 1.1184520721435547,
+    "foreground_iou": 0.8803778418854602,
+    "metric_mae_m": 0.05455692112445831
+  },
+  "range_64": {
+    "coverage": 0.8700455030092579,
+    "disparity_mae_px": 1.082974910736084,
+    "foreground_iou": 0.9042994683593079,
+    "metric_mae_m": 0.055103983730077744
+  },
+  "range_64_checked": {
+    "coverage": 0.8087125736292291,
+    "disparity_mae_px": 0.951190173625946,
+    "foreground_iou": 0.8849102982720035,
+    "metric_mae_m": 0.04737385734915733
+  }
+}

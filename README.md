@@ -22,3 +22,7 @@ Teste executado em 13/12/2026 com o par de fotos Motorcycle do Middlebury 2014, 
 Referências: Depth Anything V2 (https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf); Scharstein et al., High-resolution stereo datasets with subpixel-accurate ground truth, GCPR 2014 (https://vision.middlebury.edu/stereo/data/scenes2014/); scikit-image stereo_motorcycle (https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.stereo_motorcycle). A fotografia astronaut é usada somente no teste opcional; fonte scikit-image/NASA.
 
 Rollback: reverta o commit de introdução do módulo; os arquivos anteriores permanecem intactos.
+
+## Evolução 2 — 13/12/2026
+
+Controle opcional de consistência estéreo `--lr-tolerance`, inspeção de regiões `--roi` e comparação de perfis com `python test_quality.py`. Consulte [relatório da evolução 2](documentos/EVOLUCAO-02.md) e [métricas](documentos/metricas-evolucao-02.json).

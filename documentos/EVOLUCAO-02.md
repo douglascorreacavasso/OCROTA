@@ -1,0 +1,9 @@
+# Evolução 2 — controle de qualidade estéreo (13/12/2026)
+
+A execução padrão anterior (96 disparidades) foi preservada. O parâmetro existente --num-disparities permite selecionar a faixa com base na geometria da cena. A opção nova --lr-tolerance compara as correspondências nos dois sentidos e marca divergências como desconhecidas; não preenche oclusões artificialmente. --roi X0 Y0 X1 Y1 imprime dimensões aparentes, frações de figura/desconhecido e percentis 10/50/90 de distância dos pixels de figura válidos, exclusivamente com calibração estéreo. Coordenadas de fim exclusivas.
+
+Teste reproduzível: python test_quality.py. A saída quality-results contém comparativos e métricas por perfil. Exemplo: python visao3d.py esquerda.png --right direita.png --num-disparities 64 --lr-tolerance 1 --focal-px 994.978 --baseline-m 0.193001 --offset-px 31.086 --near-m 3 --roi 200 100 500 400 --out resultado-v2
+
+A calibração e faixa 64 do exemplo são específicas da fotografia Motorcycle/Middlebury (disparidade real até aproximadamente 60 px); não são valores universais. No teste real, OpenCV 4.13.0 / scikit-image 0.26.0, perfil original 96: IoU 88,04%, cobertura 82,86%, MAE 1,118 px e 5,46 cm. Faixa 64 sem verificação: IoU 90,43%, cobertura 87,00%, MAE 1,083 px e 5,51 cm. Faixa 64 com verificação: IoU 88,49%, cobertura 80,87%, MAE 0,951 px e 4,74 cm. MAE computado somente nos pixels válidos de cada perfil; a redução de erro não prova melhora nos pixels excluídos. A faixa 64 foi selecionada na própria cena, não em conjunto de validação independente. O modo rigoroso troca cobertura por menor erro nos pixels aceitos. O benchmark anterior também passou. Testados ainda rejeição de correspondências inválidas, limites ROI, ausência de escala métrica e execução CLI com ROI real.
+
+Não houve validação monocular nesta rodada, nem segmentação semântica. Não há integração com OCR original ou instalador. Reversão: reverter este commit, mantendo a versão anterior.

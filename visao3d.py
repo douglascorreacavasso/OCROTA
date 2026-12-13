@@ -110,9 +110,16 @@ def main():
     p.add_argument('--offset-px', type=float, default=0); p.add_argument('--near-m', type=float)
     p.add_argument('--num-disparities', type=int, default=96); p.add_argument('--model', default=MODEL)
     p.add_argument('--offline', action='store_true')
+    p.add_argument('--lr-tolerance', type=float, help='Optional left/right consistency in pixels')
+    p.add_argument('--roi', nargs=4, type=int, metavar=('X0', 'Y0', 'X1', 'Y1'))
     a = p.parse_args(); rgb = load_rgb(a.image); meters = None
     if a.right:
-        inverse = stereo(rgb, load_rgb(a.right), a.num_disparities)
+        right = load_rgb(a.right)
+        if a.lr_tolerance is None:
+            inverse = stereo(rgb, right, a.num_disparities)
+        else:
+            from stereo_quality import consistent_disparity
+            inverse = consistent_disparity(rgb, right, a.num_disparities, a.lr_tolerance)
         if (a.focal_px is None) != (a.baseline_m is None):
             p.error('Provide both focal length and baseline.')
         if a.focal_px is None and (a.near_m is not None or a.offset_px):
@@ -120,10 +127,20 @@ def main():
         if a.focal_px is not None:
             meters = metric_depth(inverse, a.focal_px, a.baseline_m, a.offset_px)
     else:
+        if a.lr_tolerance is not None:
+            p.error('Left/right consistency requires --right.')
         if a.focal_px is not None or a.baseline_m is not None or a.near_m is not None or a.offset_px:
             p.error('Metric calibration requires --right.')
         inverse = monocular(rgb, a.model, a.offline)
-    save_report(rgb, inverse, a.out, meters, a.near_m)
+    if a.roi:
+        x0, y0, x1, y1 = a.roi
+        if not (0 <= x0 < x1 <= rgb.shape[1] and 0 <= y0 < y1 <= rgb.shape[0]):
+            p.error('ROI outside image or empty.')
+    mask = save_report(rgb, inverse, a.out, meters, a.near_m)
+    if a.roi:
+        from stereo_quality import inspect_region
+        report = inspect_region(mask, a.roi, meters)
+        print(json.dumps(report, indent=2, allow_nan=False))
 
 
 if __name__ == '__main__':
