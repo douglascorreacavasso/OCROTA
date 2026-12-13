@@ -26,3 +26,7 @@ Rollback: reverta o commit de introdução do módulo; os arquivos anteriores pe
 ## Evolução 2 — 13/12/2026
 
 Controle opcional de consistência estéreo `--lr-tolerance`, inspeção de regiões `--roi` e comparação de perfis com `python test_quality.py`. Consulte [relatório da evolução 2](documentos/EVOLUCAO-02.md) e [métricas](documentos/metricas-evolucao-02.json).
+
+## Evolução 3 — 13/12/2026
+
+OCR local associado às camadas de profundidade: `python ocr_camadas.py resultado3d --out resultado-ocr --lang por+eng` (requer Tesseract instalado). Teste: `python -m unittest -v test_ocr_camadas`. Consulte [documentação](documentos/EVOLUCAO-03.md) e [métricas](documentos/metricas-evolucao-03.json).
