@@ -1,0 +1,115 @@
+{
+  "original": {
+    "diagnostic": {
+      "left_score": 0.026973262429237366,
+      "right_score": 0.027301017194986343,
+      "side": null,
+      "sigma": 0,
+      "status": "unchanged"
+    },
+    "profile_before": "none",
+    "profile_after": "none",
+    "before": {
+      "coverage": 0.6323083018230335,
+      "mae_px": 0.7256354093551636,
+      "common_mae_px": 0.7256354093551636
+    },
+    "after": {
+      "coverage": 0.6323083018230335,
+      "mae_px": 0.7256354093551636,
+      "common_mae_px": 0.7256354093551636
+    },
+    "common_pixels": 217055
+  },
+  "right_mild": {
+    "diagnostic": {
+      "left_score": 0.026973262429237366,
+      "right_score": 0.004128259140998125,
+      "side": "left",
+      "sigma": 0.8,
+      "status": "balanced",
+      "balanced_score": 0.004094173666089773
+    },
+    "profile_before": "none",
+    "profile_after": "none",
+    "before": {
+      "coverage": 0.6186661384200376,
+      "mae_px": 0.7668389678001404,
+      "common_mae_px": 0.7383632063865662
+    },
+    "after": {
+      "coverage": 0.6259198191532129,
+      "mae_px": 0.8657407164573669,
+      "common_mae_px": 0.7338836193084717
+    },
+    "common_pixels": 207315
+  },
+  "right_strong": {
+    "diagnostic": {
+      "left_score": 0.026973262429237366,
+      "right_score": 0.000634498312138021,
+      "side": "left",
+      "sigma": 1.6,
+      "status": "balanced",
+      "balanced_score": 0.0006410154746845365
+    },
+    "profile_before": "none",
+    "profile_after": "none",
+    "before": {
+      "coverage": 0.39039659280924277,
+      "mae_px": 0.8841008543968201,
+      "common_mae_px": 0.8479260206222534
+    },
+    "after": {
+      "coverage": 0.5902923029416735,
+      "mae_px": 1.0602352619171143,
+      "common_mae_px": 0.749825656414032
+    },
+    "common_pixels": 130172
+  },
+  "left_strong": {
+    "diagnostic": {
+      "left_score": 0.0006410154746845365,
+      "right_score": 0.027301017194986343,
+      "side": "right",
+      "sigma": 1.6,
+      "status": "balanced",
+      "balanced_score": 0.000634498312138021
+    },
+    "profile_before": "none",
+    "profile_after": "none",
+    "before": {
+      "coverage": 0.27275004806655906,
+      "mae_px": 0.9506163001060486,
+      "common_mae_px": 0.9038534760475159
+    },
+    "after": {
+      "coverage": 0.5902923029416735,
+      "mae_px": 1.0602352619171143,
+      "common_mae_px": 0.8391299843788147
+    },
+    "common_pixels": 91633
+  },
+  "both_blurred": {
+    "diagnostic": {
+      "left_score": 0.0006410154746845365,
+      "right_score": 0.000634498312138021,
+      "side": null,
+      "sigma": 0,
+      "status": "unchanged"
+    },
+    "profile_before": "none",
+    "profile_after": "none",
+    "before": {
+      "coverage": 0.5902923029416735,
+      "mae_px": 1.0602352619171143,
+      "common_mae_px": 1.0602352619171143
+    },
+    "after": {
+      "coverage": 0.5902923029416735,
+      "mae_px": 1.0602352619171143,
+      "common_mae_px": 1.0602352619171143
+    },
+    "common_pixels": 202632
+  }
+}

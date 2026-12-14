@@ -86,3 +86,7 @@ Consenso fotométrico opcional por pixel com mapa de origem e votos. Não substi
 ## Evolução 17 — 14/12/2026
 
 Recuperação conservadora opcional de lacunas, preservando disparidades válidas e exigindo concordância local. [Resultados e limites](documentos/EVOLUCAO-17.md).
+
+## Evolução 18 — 14/12/2026
+
+Diagnóstico e compensação experimental de diferenças de nitidez estéreo: `python nitidez3d.py esquerda.png direita.png`. Maior cobertura sob desfoque desigual, com compromisso de precisão. [Resultados e limites](documentos/EVOLUCAO-18.md).
