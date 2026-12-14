@@ -102,3 +102,7 @@ Interface desktop local: `python ocrota_app.py`. Configura o par estéreo e acom
 ## Evolução 21 — 14/12/2026
 
 Visualizador desktop nativo de pontos: `python visualizador_local.py modelo.ply`, também acessível pela interface principal. Sem dependência de WebGL. [Validação e limites](documentos/EVOLUCAO-21.md).
+
+## Evolução 22 — 14/12/2026
+
+Medição interativa de vértices no visualizador local: profundidade Z, distância radial e distância A–B. [Validação e limites](documentos/EVOLUCAO-22.md).
