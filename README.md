@@ -66,3 +66,7 @@ Triagem de confiabilidade regional com revisão de medidas discrepantes. Ainda e
 ## Evolução 12 — 14/12/2026
 
 Consenso opcional SGBM + StereoBM, rejeitando correspondências divergentes. Reduz erros extremos na cena de teste ao custo de cobertura. [Resultados e limites](documentos/EVOLUCAO-12.md).
+
+## Evolução 13 — 14/12/2026
+
+Verificação opcional multiescala de disparidades, com recuperação seletiva e análise de pixels comuns, recuperados e descartados. [Resultados e instruções](documentos/EVOLUCAO-13.md).
