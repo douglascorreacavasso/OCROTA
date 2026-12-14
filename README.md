@@ -50,3 +50,7 @@ Reconstrução de superfícies visíveis com triangulação que preserva camadas
 ## Evolução 8 — 14/12/2026
 
 [Visualizador experimental de superfícies](superficies.html) com WebGL 2, validação de faces e seleção de camadas. Importação verificada; renderização aguarda homologação em dispositivo com WebGL 2. [Relatório](documentos/EVOLUCAO-08.md).
+
+## Evolução 9 — 14/12/2026
+
+Segmentação por continuidade de profundidade, com comparação visual, caixas e estatísticas por região: `python regioes3d.py resultado3d`. [Instruções e limites](documentos/EVOLUCAO-09.md).
