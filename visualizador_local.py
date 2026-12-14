@@ -1,5 +1,8 @@
 """Native CPU point-cloud preview for OCROTA binary PLY files."""
 import argparse
+import hashlib
+import io
+from relatorio_medicoes import record, export
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
@@ -12,9 +15,10 @@ PROPERTIES = ['property float x','property float y','property float z','property
 
 def load_ply(path):
     path = Path(path)
-    if path.stat().st_size > 90*1024*1024:
-        raise ValueError('PLY acima de 90 MiB.')
-    with path.open('rb') as f:
+    with path.open('rb') as stream:
+        blob=stream.read(90*1024*1024+1)
+    if len(blob)>90*1024*1024: raise ValueError('PLY acima de 90 MiB.')
+    with io.BytesIO(blob) as f:
         header = []
         while True:
             line = f.readline(4097)
@@ -28,7 +32,7 @@ def load_ply(path):
         if len(header)==12 and header[10].startswith('element face ') and header[11]=='property list uchar int vertex_indices':
             faces=int(header[10].split()[-1])
         elif len(header)!=10: raise ValueError('Esquema PLY inválido.')
-        if not 1<=n<=2000000 or not 0<=faces<=4000000 or path.stat().st_size-f.tell()!=16*n+13*faces:
+        if not 1<=n<=2000000 or not 0<=faces<=4000000 or len(blob)-f.tell()!=16*n+13*faces:
             raise ValueError('Tamanho PLY inválido.')
         v=np.frombuffer(f.read(16*n),dtype=VERTEX)
     xyz=np.column_stack([v[k] for k in ('x','y','z')]); rgb=np.column_stack([v[k] for k in ('r','g','b')]); layer=v['layer'].copy()
@@ -43,7 +47,7 @@ def load_ply(path):
     idx=np.concatenate(indices)
     center=(xyz.min(0).astype(float)+xyz.max(0).astype(float))/2
     radius=max(float(np.linalg.norm(xyz.max(0).astype(float)-xyz.min(0).astype(float)))/2,1e-9)
-    return dict(xyz=(xyz[idx]-center)/radius,rgb=rgb[idx],layer=layer[idx],vertices=n,faces=faces,metric_xyz=xyz[idx].astype(np.float64),vertex_ids=idx)
+    return dict(xyz=(xyz[idx]-center)/radius,rgb=rgb[idx],layer=layer[idx],vertices=n,faces=faces,metric_xyz=xyz[idx].astype(np.float64),vertex_ids=idx,model_name=path.name,model_sha256=hashlib.sha256(blob).hexdigest())
 
 
 def project(model,width,height,yaw=0.,pitch=0.,zoom=1.,layer='all'):
@@ -93,7 +97,7 @@ def render(model,width,height,yaw=0.,pitch=0.,zoom=1.,layer='all',by_layer=False
 
 class Viewer:
     def __init__(self,root,path=None):
-        self.root=root; self.model=None; self.yaw=self.pitch=0.;self.drag=None;self.pending=None;self.selected=[];self.view=None
+        self.root=root; self.model=None; self.yaw=self.pitch=0.;self.drag=None;self.pending=None;self.selected=[];self.view=None;self.records=[]
         root.title('OCROTA | Visualizador 3D local');root.geometry('940x680');root.minsize(550,350)
         bar=ttk.Frame(root,padding=10);bar.pack(fill='x')
         ttk.Button(bar,text='Abrir PLY',command=self.pick).pack(side='left')
@@ -107,18 +111,37 @@ class Viewer:
         self.measure_mode=tk.BooleanVar()
         ttk.Checkbutton(tools,text='Medir pontos (clique esquerdo)',variable=self.measure_mode).pack(side='left')
         ttk.Button(tools,text='Limpar medição',command=self.clear_measure).pack(side='left',padx=8)
+        ttk.Button(tools,text='Registrar A–B',command=self.register).pack(side='left',padx=5)
+        ttk.Button(tools,text='Exportar histórico',command=self.export_history).pack(side='left',padx=5)
+        self.record_count=tk.StringVar(value='0 registros');ttk.Label(tools,textvariable=self.record_count).pack(side='left',padx=5)
         self.measure_text=tk.StringVar(value='Selecione dois pontos visíveis. Medidas estimadas do PLY.')
         ttk.Label(root,textvariable=self.measure_text,wraplength=850,padding=6).pack(fill='x')
         self.canvas=tk.Canvas(root,bg='#102034',highlightthickness=0);self.canvas.pack(fill='both',expand=True)
         self.canvas.bind('<Configure>',lambda _:self.schedule());self.canvas.bind('<ButtonPress-1>',self.press);self.canvas.bind('<B1-Motion>',self.move);self.canvas.bind('<ButtonRelease-1>',lambda _:setattr(self,'drag',None))
+        root.protocol('WM_DELETE_WINDOW',self.close)
         if path:self.open(path)
+    def close(self):
+        if self.records and not messagebox.askyesno('OCROTA','Fechar descarta o histórico da sessão. Continuar?'):return
+        self.root.destroy()
     def pick(self):
         path=filedialog.askopenfilename(filetypes=[('OCROTA PLY','*.ply')]);
         if path:self.open(path)
     def open(self,path):
+        if self.records and not messagebox.askyesno('OCROTA','Abrir outro modelo descarta o histórico da sessão. Continuar?'):return
         try:self.model=load_ply(path)
         except (OSError,ValueError) as exc:messagebox.showerror('PLY',str(exc));return
-        self.selected=[];self.view=None;self.update_measure();self.reset()
+        self.records=[];self.record_count.set('0 registros');self.selected=[];self.view=None;self.update_measure();self.reset()
+    def register(self):
+        try:r=record(self.model,self.selected)
+        except ValueError as exc:messagebox.showerror('Medição',str(exc));return
+        self.records.append(r);self.record_count.set(f'{len(self.records)} registros')
+    def export_history(self):
+        if not self.records:messagebox.showinfo('OCROTA','Registre uma medição primeiro.');return
+        path=filedialog.asksaveasfilename(defaultextension='.json',filetypes=[('JSON','*.json'),('CSV','*.csv')],initialfile='medicoes-ocrota.json')
+        if not path:return
+        try:export(path,self.model,self.records)
+        except (OSError,ValueError) as exc:messagebox.showerror('Exportação',str(exc));return
+        messagebox.showinfo('OCROTA',f'Histórico exportado: {path}')
     def reset(self):
         self.yaw=self.pitch=0.;self.zoom.set(1.);self.schedule()
     def clear_measure(self):

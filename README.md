@@ -106,3 +106,7 @@ Visualizador desktop nativo de pontos: `python visualizador_local.py modelo.ply`
 ## Evolução 22 — 14/12/2026
 
 Medição interativa de vértices no visualizador local: profundidade Z, distância radial e distância A–B. [Validação e limites](documentos/EVOLUCAO-22.md).
+
+## Evolução 23 — 14/12/2026
+
+Histórico de medições A–B e exportação JSON/CSV com identificação SHA-256 do modelo. [Instruções e limites](documentos/EVOLUCAO-23.md).
