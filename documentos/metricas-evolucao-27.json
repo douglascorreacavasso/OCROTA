@@ -1,0 +1,25 @@
+{
+  "scene": "Motorcycle",
+  "regions": 27,
+  "click_xy": [
+    382,
+    354
+  ],
+  "selected": {
+    "id": 8,
+    "layer": "foreground",
+    "pixels": 182598,
+    "box_xyxy_exclusive": [
+      96,
+      72,
+      741,
+      500
+    ],
+    "depth_kind": "calibrated_stereo_m",
+    "depth_p10_median_p90": [
+      2.2290782928466797,
+      2.3978192806243896,
+      2.629725456237793
+    ]
+  }
+}

@@ -51,7 +51,20 @@ class App:
         self.detail=tk.Text(panel,height=7,bg='#13283b',fg='#bde9ed',relief='flat',state='disabled');self.detail.grid(row=16,columnspan=3,sticky='nsew',pady=8);panel.rowconfigure(16,weight=1)
         ttk.Button(panel,text='Visualizador 3D local',command=self.open_viewer).grid(row=17,columnspan=3,sticky='ew')
         ttk.Button(panel,text='Superfícies 3D locais',command=self.open_surface).grid(row=18,columnspan=3,sticky='ew',pady=4)
+        ttk.Button(panel,text='Explorar regiões',command=self.open_regions).grid(row=19,columnspan=3,sticky='ew',pady=4)
         root.protocol('WM_DELETE_WINDOW',self.close)
+    def open_regions(self):
+        if self.proc is not None:
+            messagebox.showinfo('OCROTA','Aguarde o fim do processamento.');return
+        chosen=filedialog.askdirectory(title='Pasta do resultado completo',initialdir=str(self.out) if self.out and self.out.is_dir() else str(Path.home()))
+        if not chosen:return
+        result=Path(chosen);depth=result/'profundidade';regions=result/'regioes'
+        if (depth/'depois'/'resultado.json').is_file():depth=depth/'depois'
+        if not (depth/'resultado.json').is_file() or not (regions/'regioes.npy').is_file():
+            messagebox.showerror('OCROTA','Pasta sem resultado de profundidade e regiões.');return
+        args=[sys.executable,str(Path(__file__).with_name('explorar_regioes.py')),str(depth),str(regions)]
+        try:subprocess.Popen(args,shell=False)
+        except OSError as exc:messagebox.showerror('OCROTA',str(exc))
     def open_surface(self):
         args=[sys.executable,str(Path(__file__).with_name('superficies_local.py'))]
         if self.proc is None and self.out:

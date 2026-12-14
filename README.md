@@ -122,3 +122,7 @@ Estilos opcionais de superfície: cor média, interpolação de cores e ilumina�
 ## Evolução 26 — 14/12/2026
 
 Regularização experimental de picos isolados no mapa métrico, preservando camadas e lacunas. [Validação e limites](documentos/EVOLUCAO-26.md).
+
+## Evolução 27 — 14/12/2026
+
+Exploração e exportação interativa de regiões geométricas visíveis, com profundidade métrica ou relativa. [Validação e limites](documentos/EVOLUCAO-27.md).
