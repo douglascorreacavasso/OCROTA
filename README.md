@@ -94,3 +94,7 @@ Diagnóstico e compensação experimental de diferenças de nitidez estéreo: `p
 ## Evolução 19 — 14/12/2026
 
 Execução unificada dos motores locais com manifesto, cópias de entrada verificadas e interrupção em falhas. [Instruções, fluxograma e limites](documentos/EVOLUCAO-19.md).
+
+## Evolução 20 — 14/12/2026
+
+Interface desktop local: `python ocrota_app.py`. Configura o par estéreo e acompanha a execução do pipeline. Regressão da evolução 19 confirmada no GitHub Actions. [Instruções e validação](documentos/EVOLUCAO-20.md).

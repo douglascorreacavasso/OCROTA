@@ -18,7 +18,7 @@ jobs:
       - name: Dependências
         run: |
           sudo apt-get update
-          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng python3-tk
           python -m pip install -r requirements.txt
       - name: Testes unitários e fotografias
         run: python -m unittest discover -v

@@ -1,0 +1,23 @@
+import tempfile
+import unittest
+from pathlib import Path
+from ocrota_app import command
+
+class CommandTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        p=Path(self.tmp.name);l=p/'left space.png';r=p/'right.png';l.touch();r.touch()
+        self.v=dict(left=str(l),right=str(r),out=str(p/'new'),fx='100',fy='100',cx='20',cy='20',baseline_m='0,2',offset_px='0',near_m='3')
+    def test_command(self):
+        args,out=command(self.v,'recovery',True,'eng')
+        self.assertIn(self.v['left'],args);self.assertIn('0.2',args);self.assertIn('--ocr',args);self.assertIn('recovery',args);self.assertFalse(out.exists())
+    def test_output_and_input(self):
+        Path(self.v['out']).mkdir()
+        with self.assertRaises(ValueError):command(self.v)
+        with self.assertRaises(ValueError):command(dict(self.v,out='',right=self.v['left']))
+    def test_calibration(self):
+        for k,v in [('fx','nan'),('baseline_m','0'),('near_m','-1')]:
+            with self.assertRaises(ValueError):command(dict(self.v,**{k:v}))
+        with self.assertRaises(ValueError):command(self.v,'invalid')
+
+if __name__=='__main__':unittest.main()
