@@ -74,3 +74,7 @@ Verificação opcional multiescala de disparidades, com recuperação seletiva e
 ## Evolução 14 — 14/12/2026
 
 Pré-processamento opcional de exposição para estéreo, por percentis ou CLAHE, com teste de cobertura e erro em suporte comum. [Instruções e limitações](documentos/EVOLUCAO-14.md).
+
+## Evolução 15 — 14/12/2026
+
+Seleção automática opcional de perfil de iluminação por cobertura, com relatório de decisão. `python auto_fotometria.py esquerda.png direita.png`. [Validação e limites](documentos/EVOLUCAO-15.md).
