@@ -98,3 +98,7 @@ Execução unificada dos motores locais com manifesto, cópias de entrada verifi
 ## Evolução 20 — 14/12/2026
 
 Interface desktop local: `python ocrota_app.py`. Configura o par estéreo e acompanha a execução do pipeline. Regressão da evolução 19 confirmada no GitHub Actions. [Instruções e validação](documentos/EVOLUCAO-20.md).
+
+## Evolução 21 — 14/12/2026
+
+Visualizador desktop nativo de pontos: `python visualizador_local.py modelo.ply`, também acessível pela interface principal. Sem dependência de WebGL. [Validação e limites](documentos/EVOLUCAO-21.md).
