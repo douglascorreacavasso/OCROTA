@@ -1,0 +1,58 @@
+{
+  "original": {
+    "selected": "none",
+    "before": {
+      "coverage": 0.6323083018230335,
+      "mae_px": 0.7256354093551636,
+      "common_mae_px": 0.6780408024787903
+    },
+    "after": {
+      "coverage": 0.6314605825084335,
+      "mae_px": 0.6847184896469116,
+      "common_mae_px": 0.6780407428741455
+    },
+    "common_pixels": 215069
+  },
+  "dark": {
+    "selected": "percentile",
+    "before": {
+      "coverage": 0.6238515005505806,
+      "mae_px": 0.7016180157661438,
+      "common_mae_px": 0.6450369358062744
+    },
+    "after": {
+      "coverage": 0.501742048625879,
+      "mae_px": 0.6849355101585388,
+      "common_mae_px": 0.6684812307357788
+    },
+    "common_pixels": 171611
+  },
+  "bright": {
+    "selected": "percentile",
+    "before": {
+      "coverage": 0.5850253733169422,
+      "mae_px": 0.7233267426490784,
+      "common_mae_px": 0.6698864102363586
+    },
+    "after": {
+      "coverage": 0.5656414409480474,
+      "mae_px": 0.7080757021903992,
+      "common_mae_px": 0.7003215551376343
+    },
+    "common_pixels": 193402
+  },
+  "gamma": {
+    "selected": "clahe",
+    "before": {
+      "coverage": 0.5070585013720817,
+      "mae_px": 0.6561087965965271,
+      "common_mae_px": 0.5742089748382568
+    },
+    "after": {
+      "coverage": 0.4753986611278454,
+      "mae_px": 0.5917416214942932,
+      "common_mae_px": 0.5911210775375366
+    },
+    "common_pixels": 153986
+  }
+}
