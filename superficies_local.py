@@ -38,9 +38,10 @@ def load_mesh(path):
     return dict(xyz=(xyz-center)/radius,rgb=np.column_stack([v[k] for k in ('r','g','b')]),layer=tags,tri=tri)
 
 
-def render(model,width=800,height=520,yaw=0.,pitch=0.,zoom=1.,layer='all',by_layer=False):
+def render(model,width=800,height=520,yaw=0.,pitch=0.,zoom=1.,layer='all',by_layer=False,style='flat'):
     if not 1<=width<=1024 or not 1<=height<=1024 or layer not in ('all','0','255') or not np.isfinite([yaw,pitch,zoom]).all() or not .25<=zoom<=4:
         raise ValueError('Vista inválida.')
+    if style not in ('flat','smooth','relief'): raise ValueError('Estilo inválido.')
     x,y,z=model['xyz'].T
     a=np.cos(yaw)*x+np.sin(yaw)*z; b=-np.sin(yaw)*x+np.cos(yaw)*z
     c=np.cos(pitch)*y-np.sin(pitch)*b; d=np.sin(pitch)*y+np.cos(pitch)*b
@@ -49,9 +50,20 @@ def render(model,width=800,height=520,yaw=0.,pitch=0.,zoom=1.,layer='all',by_lay
     tri=model['tri']; tags=model['layer'][tri[:,0]]
     if layer!='all': tri=tri[tags==int(layer)]
     p=xy[tri]; depths=d[tri]
-    colors=np.rint(model['rgb'][tri].mean(axis=1)).astype(np.uint8)
+    vertex_colors=model['rgb'][tri].astype(np.float32)
     if by_layer:
-        tags=model['layer'][tri[:,0]]; colors[tags==0]=[65,150,255];colors[tags==255]=[45,240,140]
+        tags=model['layer'][tri[:,0]]; vertex_colors[tags==0]=[65,150,255];vertex_colors[tags==255]=[45,240,140]
+    colors=np.rint(vertex_colors.mean(axis=1)).astype(np.uint8)
+    lighting=np.ones(len(tri),np.float32)
+    if style=='relief':
+        camera=np.column_stack([a,c,d])[tri]
+        normal=np.cross(camera[:,1]-camera[:,0],camera[:,2]-camera[:,0])
+        norm=np.linalg.norm(normal,axis=1)
+        normal=np.divide(normal,norm[:,None],out=np.zeros_like(normal),where=norm[:,None]>1e-12)
+        light=np.array([-.4,-.5,-1.]);light/=np.linalg.norm(light)
+        # Two-sided illustrative diffuse light, not a scene lighting estimate.
+        lighting=(.35+.65*np.clip(np.abs(normal@light),0,1)).astype(np.float32)
+    canvas=np.tile(np.array([16,32,52],np.uint8),(width*height,1))
     lo=np.maximum(np.floor(p.min(axis=1)).astype(int),0)
     hi=np.minimum(np.ceil(p.max(axis=1)).astype(int),[width-1,height-1])
     dims=np.maximum(hi-lo+1,0); area=dims[:,0]*dims[:,1]
@@ -74,12 +86,18 @@ def render(model,width=800,height=520,yaw=0.,pitch=0.,zoom=1.,layer='all',by_lay
                 w1=(rx*ey[:,1]-ry*ey[:,0])/det;w2=(ex[:,0]*ry-ex[:,1]*rx)/det
             w0=1-w1-w2; valid=(abs(det)>1e-10)&(w0>=-1e-9)&(w1>=-1e-9)&(w2>=-1e-9)
             j=j[valid]; pix=(v[valid]*width+u[valid]); dep=(w0[valid]*depths[j,0]+w1[valid]*depths[j,1]+w2[valid]*depths[j,2])
+            if style!='flat':
+                weights=np.column_stack([w0[valid],w1[valid],w2[valid]]).astype(np.float32)
             order=np.lexsort((j,dep,pix));pix=pix[order];dep=dep[order];j=j[order]
             unique=np.r_[True,pix[1:]!=pix[:-1]] if len(pix) else np.zeros(0,bool)
             pix,dep,j=pix[unique],dep[unique],j[unique]
-            better=dep<zbuf[pix];pix=pix[better];zbuf[pix]=dep[better];owner[pix]=j[better]
-    canvas=np.tile(np.array([16,32,52],np.uint8),(width*height,1)); valid=owner>=0
-    canvas[valid]=colors[owner[valid]]
+            better=dep<zbuf[pix];pix=pix[better];zbuf[pix]=dep[better];winner=j[better];owner[pix]=winner
+            if style!='flat':
+                weights=weights[order][unique][better]
+                rgb=np.einsum('ij,ijk->ik',weights,vertex_colors[winner])*lighting[winner,None]
+                canvas[pix]=np.rint(np.clip(rgb,0,255)).astype(np.uint8)
+    valid=owner>=0
+    if style=='flat':canvas[valid]=colors[owner[valid]]
     return Image.fromarray(canvas.reshape(height,width,3)),dict(faces_considered=len(tri),visible_faces=int(np.unique(owner[valid]).size),covered_pixels=int(valid.sum()))
 
 
@@ -89,7 +107,7 @@ def main(path=None):
     from PIL import ImageTk
     root=tk.Tk();root.title('OCROTA | Superfícies locais');root.geometry('870x660')
     model=None; photo=None
-    yaw=tk.DoubleVar(value=0);pitch=tk.DoubleVar(value=0);zoom=tk.DoubleVar(value=1);layer=tk.StringVar(value='all');colors=tk.BooleanVar()
+    yaw=tk.DoubleVar(value=0);pitch=tk.DoubleVar(value=0);zoom=tk.DoubleVar(value=1);layer=tk.StringVar(value='all');colors=tk.BooleanVar();style=tk.StringVar(value='flat')
     status=tk.StringVar(value='Abra uma malha PLY com faces. Ajuste a vista e clique Renderizar.')
     bar=ttk.Frame(root,padding=8);bar.pack(fill='x');image=ttk.Label(root);image.pack(expand=True)
     ttk.Label(root,textvariable=status,wraplength=820,padding=8).pack(fill='x')
@@ -97,7 +115,7 @@ def main(path=None):
         nonlocal photo
         if model is None:return
         try:
-            im,stats=render(model,yaw=np.deg2rad(yaw.get()),pitch=np.deg2rad(pitch.get()),zoom=zoom.get(),layer=layer.get(),by_layer=colors.get())
+            im,stats=render(model,yaw=np.deg2rad(yaw.get()),pitch=np.deg2rad(pitch.get()),zoom=zoom.get(),layer=layer.get(),by_layer=colors.get(),style=style.get())
             photo=ImageTk.PhotoImage(im);image.configure(image=photo)
             status.set(f"{stats['faces_considered']:,} faces consideradas • {stats['visible_faces']:,} visíveis • CPU / projeção ortográfica")
         except ValueError as exc:status.set(str(exc))
@@ -113,6 +131,7 @@ def main(path=None):
     options=ttk.Frame(root,padding=5);options.pack(fill='x',before=image)
     for text,value in [('Todas','all'),('Figura','255'),('Fundo','0')]:ttk.Radiobutton(options,text=text,value=value,variable=layer).pack(side='left')
     ttk.Checkbutton(options,text='Cores por camada',variable=colors).pack(side='left',padx=8)
+    ttk.Combobox(options,textvariable=style,values=('flat','smooth','relief'),state='readonly',width=10).pack(side='left',padx=5)
     ttk.Button(options,text='Renderizar',command=draw).pack(side='left',padx=8)
     if path:root.after(100,lambda:open_file(path))
     root.mainloop()

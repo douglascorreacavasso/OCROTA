@@ -114,3 +114,7 @@ Histórico de medições A–B e exportação JSON/CSV com identificação SHA-2
 ## Evolução 24 — 14/12/2026
 
 Superfícies triangulares em janela desktop CPU com z-buffer, filtros e rotação: `python superficies_local.py malha.ply`. [Validação e limites](documentos/EVOLUCAO-24.md).
+
+## Evolução 25 — 14/12/2026
+
+Estilos opcionais de superfície: cor média, interpolação de cores e iluminação ilustrativa de relevo. [Validação e limites](documentos/EVOLUCAO-25.md).

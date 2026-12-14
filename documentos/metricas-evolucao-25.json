@@ -1,0 +1,26 @@
+{
+  "scene": "Motorcycle, malha evolucao 6",
+  "width": 800,
+  "height": 520,
+  "zoom": 2.3,
+  "metrics": {
+    "flat": {
+      "faces_considered": 145414,
+      "visible_faces": 71869,
+      "covered_pixels": 88122,
+      "seconds": 0.3820519109999623
+    },
+    "smooth": {
+      "faces_considered": 145414,
+      "visible_faces": 71869,
+      "covered_pixels": 88122,
+      "seconds": 0.3219205770001281
+    },
+    "relief": {
+      "faces_considered": 145414,
+      "visible_faces": 71869,
+      "covered_pixels": 88122,
+      "seconds": 0.3717887400002837
+    }
+  }
+}
