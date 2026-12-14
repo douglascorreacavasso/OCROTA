@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OCROTA | Visualizador 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081321;color:#e1efff;font:16px system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:20px}h1{color:#52eddb;margin:0}p{color:#a8bbce}section{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0}button,select,input{font:inherit}button,select{background:#162a40;border:1px solid #40718c;color:#edfaff;border-radius:8px;padding:8px}canvas{width:100%;height: min(65vh,650px);min-height:260px;background:#101f30;border:1px solid #36556b;border-radius:12px;touch-action:none}#status{min-height:2em;overflow-wrap:anywhere}label{display:flex;align-items:center;gap:6px}a{color:#52eddb}
+</style><main><h1>OCROTA · Visualizador 3D</h1><p>Abra uma nuvem ou malha PLY gerada pelo OCROTA. Arraste para girar; use o zoom para aproximar. Processamento local, sem envio de arquivos.</p>
+<section><label>Arquivo <input id="file" type="file" accept=".ply"></label><label>Camada <select id="layer"><option value="all">Todas</option><option value="255">Figura</option><option value="0">Fundo</option></select></label><label>Cor <select id="color"><option value="rgb">Original</option><option value="layer">Camadas</option></select></label><label>Zoom <input id="zoom" type="range" min="0.4" max="4" step="0.05" value="1"></label><button id="reset">Restaurar vista</button></section>
+<div id="status" role="status">Nenhum arquivo carregado.</div><canvas id="view" aria-label="Prévia tridimensional de pontos"></canvas><p>Verde: figura; azul: fundo. Vista de pontos amostrados, não renderização das faces nem reconstrução de superfícies ocultas. Até 60 mil pontos na tela.</p></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('view'), ctx=canvas.getContext('2d');
+let model=null,yaw=0,pitch=0,drag=null,queued=false,requestId=0;
+function parsePLY(buffer){
+  const bytes=new Uint8Array(buffer), prefix=new TextDecoder('ascii').decode(bytes.subarray(0,4096));
+  const end=prefix.indexOf('end_header\n'); if(end<0)throw Error('Cabeçalho PLY incompatível.');
+  const lines=prefix.slice(0,end).trimEnd().split('\n').filter(l=>!l.startsWith('comment '));
+  if(lines[0]!=='ply'||lines[1]!=='format binary_little_endian 1.0')throw Error('Formato PLY OCROTA binário necessário.');
+  const v=/^element vertex (\d+)$/.exec(lines[2]||'');
+  const schema=['property float x','property float y','property float z','property uchar red','property uchar green','property uchar blue','property uchar layer'];
+  if(!v||schema.some((s,i)=>lines[i+3]!==s))throw Error('Propriedades de vértice incompatíveis.');
+  let faces=0;if(lines.length!==10){const f=/^element face (\d+)$/.exec(lines[10]||'');if(!f||lines.length!==12||lines[11]!=='property list uchar int vertex_indices')throw Error('Propriedades de face incompatíveis.');faces=Number(f[1]);}
+  const n=Number(v[1]),start=end+11;if(!Number.isSafeInteger(n)||!Number.isSafeInteger(faces)||n<1||n>2000000||faces>4000000||start+16*n+13*faces!==buffer.byteLength)throw Error('Arquivo vazio, truncado ou acima do limite.');
+  const d=new DataView(buffer), pts=[],lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity], counts={0:0,255:0};
+  for(let i=0;i<n;i++){let o=start+i*16;const p=[d.getFloat32(o,true),d.getFloat32(o+4,true),d.getFloat32(o+8,true)],layer=d.getUint8(o+15);if(!p.every(Number.isFinite)||p[2]<=0||!(layer in counts))throw Error('Vértice inválido.');counts[layer]++;for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],p[j]);hi[j]=Math.max(hi[j],p[j]);}}
+  const stride={0:Math.max(1,Math.ceil(counts[0]/30000)),255:Math.max(1,Math.ceil(counts[255]/30000))},seen={0:0,255:0};
+  for(let i=0;i<n;i++){const o=start+i*16,layer=d.getUint8(o+15);if(seen[layer]++%stride[layer])continue;pts.push([d.getFloat32(o,true),d.getFloat32(o+4,true),d.getFloat32(o+8,true),d.getUint8(o+12),d.getUint8(o+13),d.getUint8(o+14),layer]);}
+  return {pts,n,faces,counts,center:lo.map((a,i)=>(a+hi[i])/2),radius:Math.max(1e-9,Math.hypot(...hi.map((a,i)=>a-lo[i]))/2)};
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render();});}}
+function render(){const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#101f30';ctx.fillRect(0,0,w,h);if(!model)return;
+ const scale=Math.min(w,h)*.44/model.radius*Number($('zoom').value),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),layer=$('layer').value,byLayer=$('color').value==='layer',visible=[];
+ for(const p of model.pts){if(layer!=='all'&&p[6]!==Number(layer))continue;const x=p[0]-model.center[0],y=p[1]-model.center[1],z=p[2]-model.center[2],a=cy*x+sy*z,b=-sy*x+cy*z;visible.push([w/2+a*scale,h/2+(cp*y-sp*b)*scale,sp*y+cp*b,p]);}
+ visible.sort((a,b)=>b[2]-a[2]);for(const [x,y,z,p] of visible){ctx.fillStyle=byLayer?(p[6]===255?'#39f4a0':'#55a8ff'):'rgb('+p[3]+','+p[4]+','+p[5]+')';ctx.fillRect(x,y,2,2);}
+ $('status').textContent=model.n.toLocaleString('pt-BR')+' vértices · '+model.faces.toLocaleString('pt-BR')+' faces no arquivo · '+visible.length.toLocaleString('pt-BR')+' pontos exibidos · figura '+model.counts[255].toLocaleString('pt-BR')+' / fundo '+model.counts[0].toLocaleString('pt-BR');
+}
+$('file').onchange=async()=>{const id=++requestId,f=$('file').files[0];model=null;schedule();if(!f){$('status').textContent='Nenhum arquivo carregado.';return;}try{if(f.size>90*1024*1024)throw Error('Limite de 90 MiB.');const next=parsePLY(await f.arrayBuffer());if(id!==requestId)return;model=next;yaw=pitch=0;$('zoom').value=1;schedule();}catch(e){if(id===requestId)$('status').textContent='Erro: '+e.message;}};
+for(const id of ['layer','color','zoom'])$(id).addEventListener('input',schedule);$('reset').onclick=()=>{yaw=pitch=0;$('zoom').value=1;schedule();};
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;pitch+=(e.clientY-drag[1])*.008;drag=[e.clientX,e.clientY];schedule();};canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null;};window.addEventListener('resize',schedule);schedule();
+</script></html>

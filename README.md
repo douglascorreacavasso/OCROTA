@@ -42,3 +42,7 @@ OCR espacial com coordenadas métricas, controle de confiança e dispersão de p
 ## Evolução 6 — 13/12/2026
 
 Reconstrução de superfícies visíveis com triangulação que preserva camadas e rejeita saltos de profundidade. Consulte [documentação e testes](documentos/EVOLUCAO-06.md).
+
+## Evolução 7 — 14/12/2026
+
+[Visualizador local 3D](visualizador.html): abra arquivos PLY do OCROTA, gire a nuvem e isole figura ou fundo sem enviar dados. [Instruções e testes](documentos/EVOLUCAO-07.md).
