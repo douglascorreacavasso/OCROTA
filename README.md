@@ -34,3 +34,7 @@ OCR local associado às camadas de profundidade: `python ocr_camadas.py resultad
 ## Evolução 4 — 13/12/2026
 
 Exportação de nuvem de pontos RGB em metros (PLY) com intrínsecos explícitos e seleção de camada. Consulte [instruções e testes](documentos/EVOLUCAO-04.md).
+
+## Evolução 5 — 13/12/2026
+
+OCR espacial com coordenadas métricas, controle de confiança e dispersão de profundidade. Consulte [instruções, resultados e limitações](documentos/EVOLUCAO-05.md).

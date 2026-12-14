@@ -1,0 +1,16 @@
+{
+  "scene": "Middlebury 2014 Motorcycle",
+  "method": "reused OCR detections from evolution 03, recalculated SGBM disparity",
+  "unit_tests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "raw_detections": 20,
+  "located": 3,
+  "low_ocr_confidence": 16,
+  "unknown_layer": 1,
+  "insufficient_depth": 0,
+  "min_confidence": 50,
+  "min_samples": 10,
+  "limitations": "no OCR text accuracy or independent XYZ validation; CLI and full regression not executed"
+}
