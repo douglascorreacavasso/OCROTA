@@ -1,0 +1,16 @@
+{
+  "changed": 0,
+  "changed_with_reference": 0,
+  "coverage_unchanged": true,
+  "mae_before_m": 0.05455692112445831,
+  "mae_after_m": 0.05455692112445831,
+  "changed_mae_before_m": null,
+  "changed_mae_after_m": null,
+  "injected_test": {
+    "injected": 834,
+    "recovered": 834,
+    "mae_before_m": 0.3000001013278961,
+    "mae_after_m": 0.0005585492472164333,
+    "other_changes": 0
+  }
+}

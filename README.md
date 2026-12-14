@@ -118,3 +118,7 @@ Superfícies triangulares em janela desktop CPU com z-buffer, filtros e rotaçã
 ## Evolução 25 — 14/12/2026
 
 Estilos opcionais de superfície: cor média, interpolação de cores e iluminação ilustrativa de relevo. [Validação e limites](documentos/EVOLUCAO-25.md).
+
+## Evolução 26 — 14/12/2026
+
+Regularização experimental de picos isolados no mapa métrico, preservando camadas e lacunas. [Validação e limites](documentos/EVOLUCAO-26.md).
