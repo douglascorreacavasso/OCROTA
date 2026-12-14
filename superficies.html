@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OCROTA — Superfícies 3D</title>
+<style>body{background:#081321;color:#e4f3ff;font:16px system-ui;margin:0}main{max-width:1100px;margin:auto;padding:20px}h1{color:#50efd7}section{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}select,button{background:#173047;color:white;border:1px solid #517f99;border-radius:6px;padding:8px}canvas{display:block;width:100%;height:65vh;min-height:260px;background:#102034;touch-action:none}a{color:#50efd7}</style>
+<main><h1>OCROTA · Superfícies 3D</h1><p>Abra o PLY gerado pelo motor. Arraste para girar. A geometria permanece no dispositivo.</p><section><input id="file" type="file" accept=".ply" aria-label="Arquivo PLY"><label>Modo <select id="mode"><option value="mesh">Superfícies</option><option value="points">Pontos</option></select></label><label>Camada <select id="layer"><option value="all">Todas</option><option value="255">Figura</option><option value="0">Fundo</option></select></label><label>Cor <select id="color"><option value="rgb">Original</option><option value="layer">Camadas</option></select></label><label>Zoom <input id="zoom" type="range" min="0.5" max="4" step="0.05" value="1"></label><button id="reset">Restaurar</button></section><p id="status" role="status">Selecione um PLY.</p><canvas id="view" aria-label="Modelo tridimensional"></canvas><p>Sem preenchimento de buracos ou superfícies ocultas. <a href="visualizador.html">Visualizador leve anterior</a>.</p></main>
+<script>
+'use strict';
+function parsePLY(buffer){
+ const prefix=new TextDecoder('ascii').decode(new Uint8Array(buffer,0,Math.min(buffer.byteLength,4096))), end=prefix.indexOf('end_header\n');
+ if(end<0)throw Error('Cabeçalho inválido.');
+ const lines=prefix.slice(0,end).trimEnd().split('\n').filter(l=>!l.startsWith('comment '));
+ const schema=['property float x','property float y','property float z','property uchar red','property uchar green','property uchar blue','property uchar layer'];
+ const v=/^element vertex (\d+)$/.exec(lines[2]||'');
+ if(lines[0]!=='ply'||lines[1]!=='format binary_little_endian 1.0'||!v||schema.some((s,i)=>lines[i+3]!==s))throw Error('Formato PLY OCROTA necessário.');
+ let f=0;if(lines.length!==10){const m=/^element face (\d+)$/.exec(lines[10]||'');if(!m||lines.length!==12||lines[11]!=='property list uchar int vertex_indices')throw Error('Esquema de faces inválido.');f=Number(m[1]);}
+ const n=Number(v[1]),start=end+11;
+ if(!Number.isSafeInteger(n)||!Number.isSafeInteger(f)||n<1||n>2000000||f>4000000||start+16*n+13*f!==buffer.byteLength)throw Error('Tamanho inválido ou acima do limite.');
+ const d=new DataView(buffer),lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],labels=new Uint8Array(n);
+ const pc={0:0,255:0},fc={0:0,255:0};
+ for(let i=0;i<n;i++){const o=start+i*16,l=d.getUint8(o+15);if(l!==0&&l!==255)throw Error('Camada inválida.');labels[i]=l;pc[l]++;for(let j=0;j<3;j++){const x=d.getFloat32(o+4*j,true);if(!Number.isFinite(x)||(j===2&&x<=0))throw Error('Coordenada inválida.');lo[j]=Math.min(lo[j],x);hi[j]=Math.max(hi[j],x);}}
+ const indices=new Uint32Array(f*3);
+ for(let i=0;i<f;i++){const o=start+16*n+13*i;if(d.getUint8(o)!==3)throw Error('Face não triangular.');const a=d.getInt32(o+1,true),b=d.getInt32(o+5,true),c=d.getInt32(o+9,true);if([a,b,c].some(x=>x<0||x>=n)||a===b||a===c||b===c)throw Error('Índice de face inválido.');if(labels[a]!==labels[b]||labels[a]!==labels[c])throw Error('Face mistura camadas.');indices.set([a,b,c],3*i);fc[labels[a]]++;}
+ return {vertices:new Uint8Array(buffer,start,n*16),indices,n,f,pc,fc,center:lo.map((x,i)=>(x+hi[i])/2),radius:Math.max(1e-9,Math.hypot(...hi.map((x,i)=>x-lo[i]))/2)};
+}
+if(typeof module!=='undefined')module.exports={parsePLY};
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id),canvas=$('view'),gl=canvas.getContext('webgl2',{antialias:true});
+ if(!gl){$('status').textContent='WebGL 2 indisponível; use o visualizador leve.';}else{
+ const vs=`#version 300 es
+ precision highp float; layout(location=0) in vec3 p;layout(location=1) in vec3 rgb;layout(location=2) in float layer;
+ uniform vec3 center;uniform float radius,yaw,pitch,zoom,aspect;out vec3 color;flat out float tag;
+ void main(){vec3 q=(p-center)/radius;float a=cos(yaw)*q.x+sin(yaw)*q.z,b=-sin(yaw)*q.x+cos(yaw)*q.z;vec3 r=vec3(a,cos(pitch)*q.y-sin(pitch)*b,sin(pitch)*q.y+cos(pitch)*b);gl_Position=vec4(r.x*zoom*min(1.,1./aspect),-r.y*zoom*min(1.,aspect),r.z*.8,1.);gl_PointSize=2.;color=rgb;tag=layer;}`;
+ const fs=`#version 300 es
+ precision highp float;in vec3 color;flat in float tag;uniform int selected,byLayer;out vec4 outColor;
+ void main(){if(selected!=-1&&int(tag)!=selected)discard;outColor=vec4(byLayer==1?(tag>0.?vec3(.2,.95,.55):vec3(.25,.6,1.)):color,1.);}`;
+ function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+ const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+ const vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);for(const [i,size,type,norm,offset] of [[0,3,gl.FLOAT,false,0],[1,3,gl.UNSIGNED_BYTE,true,12],[2,1,gl.UNSIGNED_BYTE,false,15]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,size,type,norm,16,offset);}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.enable(gl.DEPTH_TEST);
+ const u=name=>gl.getUniformLocation(prog,name);let model=null,yaw=0,pitch=0,drag=null,queued=false,request=0;
+ function draw(){queued=false;const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.clearColor(.06,.12,.2,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(!model)return;
+ const l=$('layer').value,mesh=$('mode').value==='mesh'&&model.f>0;gl.uniform3fv(u('center'),model.center);gl.uniform1f(u('radius'),model.radius);gl.uniform1f(u('yaw'),yaw);gl.uniform1f(u('pitch'),pitch);gl.uniform1f(u('zoom'),Number($('zoom').value)*.9);gl.uniform1f(u('aspect'),w/h);gl.uniform1i(u('selected'),l==='all'?-1:Number(l));gl.uniform1i(u('byLayer'),$('color').value==='layer'?1:0);
+ if(mesh)gl.drawElements(gl.TRIANGLES,model.f*3,gl.UNSIGNED_INT,0);else gl.drawArrays(gl.POINTS,0,model.n);
+ const count=mesh?(l==='all'?model.f:model.fc[l]):(l==='all'?model.n:model.pc[l]);$('status').textContent=model.n+' vértices · '+model.f+' faces · '+count+(mesh?' triângulos na camada':' pontos na camada')+(!model.f&&$('mode').value==='mesh'?' (arquivo sem faces)':'');}
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(draw);}}
+ $('file').onchange=async()=>{const id=++request,f=$('file').files[0];model=null;schedule();if(!f){$('status').textContent='Selecione um PLY.';return;}try{if(f.size>90*1024*1024)throw Error('Limite 90 MiB.');const m=parsePLY(await f.arrayBuffer());if(id!==request)return;gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,m.vertices,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.indices,gl.STATIC_DRAW);if(gl.getError()!==gl.NO_ERROR)throw Error('Falha ao carregar dados na GPU.');model=m;yaw=pitch=0;$('zoom').value=1;schedule();}catch(e){if(id===request)$('status').textContent='Erro: '+e.message;}};
+ for(const id of ['layer','color','zoom','mode'])$(id).oninput=schedule;$('reset').onclick=()=>{yaw=pitch=0;$('zoom').value=1;schedule();};canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.008;pitch+=(e.clientY-drag[1])*.008;drag=[e.clientX,e.clientY];schedule();}};canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null;};window.addEventListener('resize',schedule);schedule();
+ }}
+</script></html>
