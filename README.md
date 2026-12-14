@@ -70,3 +70,7 @@ Consenso opcional SGBM + StereoBM, rejeitando correspondências divergentes. Red
 ## Evolução 13 — 14/12/2026
 
 Verificação opcional multiescala de disparidades, com recuperação seletiva e análise de pixels comuns, recuperados e descartados. [Resultados e instruções](documentos/EVOLUCAO-13.md).
+
+## Evolução 14 — 14/12/2026
+
+Pré-processamento opcional de exposição para estéreo, por percentis ou CLAHE, com teste de cobertura e erro em suporte comum. [Instruções e limitações](documentos/EVOLUCAO-14.md).

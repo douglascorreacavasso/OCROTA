@@ -1,0 +1,82 @@
+{
+  "original": {
+    "common_pixels": 208587,
+    "methods": {
+      "none": {
+        "coverage": 0.6323083018230335,
+        "mae_px": 0.7256354093551636,
+        "common_mae_px": 0.6189013123512268
+      },
+      "percentile": {
+        "coverage": 0.6274055127973572,
+        "mae_px": 0.6822734475135803,
+        "common_mae_px": 0.6167489886283875
+      },
+      "clahe": {
+        "coverage": 0.6268316272132466,
+        "mae_px": 0.6514673233032227,
+        "common_mae_px": 0.6131778359413147
+      }
+    }
+  },
+  "dark": {
+    "common_pixels": 79246,
+    "methods": {
+      "none": {
+        "coverage": 0.2646719530171234,
+        "mae_px": 0.6749213933944702,
+        "common_mae_px": 0.6064423322677612
+      },
+      "percentile": {
+        "coverage": 0.6238515005505806,
+        "mae_px": 0.7016180157661438,
+        "common_mae_px": 0.5636988282203674
+      },
+      "clahe": {
+        "coverage": 0.4810792544731031,
+        "mae_px": 0.7607836723327637,
+        "common_mae_px": 0.5710029006004333
+      }
+    }
+  },
+  "bright": {
+    "common_pixels": 119998,
+    "methods": {
+      "none": {
+        "coverage": 0.38341383268176443,
+        "mae_px": 0.6745294332504272,
+        "common_mae_px": 0.6269705891609192
+      },
+      "percentile": {
+        "coverage": 0.5850253733169422,
+        "mae_px": 0.7233267426490784,
+        "common_mae_px": 0.5757673382759094
+      },
+      "clahe": {
+        "coverage": 0.5508515063768302,
+        "mae_px": 0.7180458903312683,
+        "common_mae_px": 0.5782106518745422
+      }
+    }
+  },
+  "gamma": {
+    "common_pixels": 106907,
+    "methods": {
+      "none": {
+        "coverage": 0.35484773096709915,
+        "mae_px": 0.5293613076210022,
+        "common_mae_px": 0.512385904788971
+      },
+      "percentile": {
+        "coverage": 0.4958721021691127,
+        "mae_px": 0.6070697903633118,
+        "common_mae_px": 0.4968637228012085
+      },
+      "clahe": {
+        "coverage": 0.5070585013720817,
+        "mae_px": 0.6561087965965271,
+        "common_mae_px": 0.49097079038619995
+      }
+    }
+  }
+}
