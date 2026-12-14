@@ -1,0 +1,25 @@
+{
+  "raw": {
+    "coverage": 0.8286208684607631,
+    "mae_px": 1.1184520721435547,
+    "mae_m": 0.05455692112445831
+  },
+  "lr": {
+    "coverage": 0.7253243764456382,
+    "mae_px": 0.9770826697349548,
+    "mae_m": 0.04655017331242561,
+    "accepted_regions": 14,
+    "review_regions": 13,
+    "mean_region_error_m": 0.2119889429637364,
+    "max_region_error_m": 2.2255983352661133
+  },
+  "consensus": {
+    "coverage": 0.6322500393271847,
+    "mae_px": 0.7509837746620178,
+    "mae_m": 0.034797608852386475,
+    "accepted_regions": 6,
+    "review_regions": 21,
+    "mean_region_error_m": 0.011673212051391602,
+    "max_region_error_m": 0.03745102882385254
+  }
+}

@@ -62,3 +62,7 @@ Medições espaciais por região: centro XYZ, distância radial e axial e extens
 ## Evolução 11 — 14/12/2026
 
 Triagem de confiabilidade regional com revisão de medidas discrepantes. Ainda experimental: erros graves persistem mesmo nas regiões aceitas. [Relatório e reprodução](documentos/EVOLUCAO-11.md).
+
+## Evolução 12 — 14/12/2026
+
+Consenso opcional SGBM + StereoBM, rejeitando correspondências divergentes. Reduz erros extremos na cena de teste ao custo de cobertura. [Resultados e limites](documentos/EVOLUCAO-12.md).
