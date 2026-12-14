@@ -1,0 +1,44 @@
+name: OCROTA - regressão 3D
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Dependências
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
+          python -m pip install -r requirements.txt
+      - name: Testes unitários e fotografias
+        run: python -m unittest discover -v
+      - name: Referência estéreo
+        if: success() || failure()
+        run: python test_visao3d.py --out evidencias-base
+      - name: Perfis estéreo
+        if: success() || failure()
+        run: python test_quality.py
+      - name: Integração completa
+        if: success() || failure()
+        run: python validar_integracao.py --out evidencias-integracao
+      - name: Preservar evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocrota-regressao
+          path: |
+            evidencias-base/
+            quality-results/
+            evidencias-integracao/
+          if-no-files-found: warn
+          retention-days: 14
