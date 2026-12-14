@@ -1,0 +1,19 @@
+{
+  "scene": "Middlebury 2014 Motorcycle",
+  "unit_tests_passed": 4,
+  "vertices": 76448,
+  "valid_candidates": 148673,
+  "faces": 145414,
+  "rejected_layer": 979,
+  "rejected_depth": 2280,
+  "foreground_faces": 88706,
+  "step": 2,
+  "jump_m": 0.03,
+  "jump_rel": 0.03,
+  "intrinsics": [
+    994.978,
+    994.978,
+    311.193,
+    254.877
+  ]
+}

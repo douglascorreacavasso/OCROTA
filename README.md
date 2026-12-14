@@ -38,3 +38,7 @@ Exportação de nuvem de pontos RGB em metros (PLY) com intrínsecos explícitos
 ## Evolução 5 — 13/12/2026
 
 OCR espacial com coordenadas métricas, controle de confiança e dispersão de profundidade. Consulte [instruções, resultados e limitações](documentos/EVOLUCAO-05.md).
+
+## Evolução 6 — 13/12/2026
+
+Reconstrução de superfícies visíveis com triangulação que preserva camadas e rejeita saltos de profundidade. Consulte [documentação e testes](documentos/EVOLUCAO-06.md).
