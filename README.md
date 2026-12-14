@@ -58,3 +58,7 @@ Segmentação por continuidade de profundidade, com comparação visual, caixas 
 ## Evolução 10 — 14/12/2026
 
 Medições espaciais por região: centro XYZ, distância radial e axial e extensão visível. Consulte [instruções e validação](documentos/EVOLUCAO-10.md), incluindo erros máximos encontrados.
+
+## Evolução 11 — 14/12/2026
+
+Triagem de confiabilidade regional com revisão de medidas discrepantes. Ainda experimental: erros graves persistem mesmo nas regiões aceitas. [Relatório e reprodução](documentos/EVOLUCAO-11.md).

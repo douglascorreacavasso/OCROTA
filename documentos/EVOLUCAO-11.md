@@ -1,0 +1,10 @@
+# Evolução 11 — triagem de confiabilidade regional (14/12/2026)
+
+Novo módulo opcional: usa consistência estéreo esquerda/direita para triar regiões de profundidade. Exige por padrão 30 amostras confirmadas, cobertura de 60%, deslocamento entre medianas até 0,15 m e dispersão P10–P90 até 0,5 m. São heurísticas, não probabilidades de confiança. Regiões em revisão têm accepted_z_m=null, mantendo candidatos e motivos para auditoria. Verde no comparativo indica apenas passagem pelos filtros, não garantia de acerto; amarelo indica revisão. Requer imagens retificadas e calibração.
+
+Exemplo: python confianca3d.py esquerda.png direita.png --focal-px 994.978 --baseline-m 0.193001 --offset-px 31.086 --out resultado-confianca
+Calibração exclusiva do exemplo Motorcycle. Saídas: JSON, arrays e imagem comparativa. O motor anterior não foi modificado.
+
+Testes locais: 3/3 testes unitários aprovados. Benchmark com fotografia real Motorcycle e reprodução local dos parâmetros SGBM, segmentação e consistência dos motores anteriores (não checkout integral): 27 regiões, 14 passaram os filtros, 13 em revisão. A referência é a mediana de Z de referência nos pixels válidos de cada região (mínimo 30). Erro absoluto médio de todas antes: 0,41287 m; das 14 aceitas antes: 0,21030 m; das mesmas 14 depois: 0,21199 m. Maior erro antes geral: 2,80518 m; maior erro depois entre aceitas: 2,22560 m. A exclusão de regiões reduz o erro agregado do subconjunto, mas não melhora a precisão das mesmas regiões; o pior erro residual permanece grave. Não é solução homologada para correção de distâncias. O protocolo desta rodada usa mediana estimada de toda a região e mediana de referência dos pixels disponíveis, diferente da comparação de suporte comum da evolução 10.
+
+Reprodução proposta via python benchmark_confianca.py, que usa os módulos do repositório. Esta CLI integrada não foi executada nesta rodada; o benchmark local reproduziu as operações com cópias das rotinas. Não houve nova homologação monocular, outras cenas ou regressão integral. Reverter este commit remove apenas esta evolução.

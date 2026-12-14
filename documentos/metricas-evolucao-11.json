@@ -1,0 +1,27 @@
+{
+  "scene": "Middlebury Motorcycle",
+  "regions": 27,
+  "accepted": 14,
+  "review": 13,
+  "reference_regions": 27,
+  "all_before": {
+    "mean": 0.4128713872697618,
+    "median": 0.01755976676940918,
+    "maximum": 2.8051793575286865
+  },
+  "accepted_before": {
+    "mean": 0.21030189309801375,
+    "median": 0.0088043212890625,
+    "maximum": 2.213963031768799
+  },
+  "accepted_after": {
+    "mean": 0.2119889429637364,
+    "median": 0.01065373420715332,
+    "maximum": 2.2255983352661133
+  },
+  "review_before": {
+    "mean": 0.6310231502239521,
+    "median": 0.03318595886230469,
+    "maximum": 2.8051793575286865
+  }
+}
