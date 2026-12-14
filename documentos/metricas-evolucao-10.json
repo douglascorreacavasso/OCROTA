@@ -1,0 +1,8 @@
+{
+  "scene": "Middlebury Motorcycle",
+  "regions_total": 27,
+  "regions_with_at_least_30_common_valid_pixels": 27,
+  "mean_absolute_region_median_z_error_m": 0.4133126205868191,
+  "median_absolute_region_median_z_error_m": 0.01958787441253662,
+  "max_absolute_region_median_z_error_m": 2.7999494075775146
+}

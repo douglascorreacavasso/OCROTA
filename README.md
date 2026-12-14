@@ -54,3 +54,7 @@ Reconstrução de superfícies visíveis com triangulação que preserva camadas
 ## Evolução 9 — 14/12/2026
 
 Segmentação por continuidade de profundidade, com comparação visual, caixas e estatísticas por região: `python regioes3d.py resultado3d`. [Instruções e limites](documentos/EVOLUCAO-09.md).
+
+## Evolução 10 — 14/12/2026
+
+Medições espaciais por região: centro XYZ, distância radial e axial e extensão visível. Consulte [instruções e validação](documentos/EVOLUCAO-10.md), incluindo erros máximos encontrados.
