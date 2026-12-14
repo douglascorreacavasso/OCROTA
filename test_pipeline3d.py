@@ -1,0 +1,47 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock,patch
+import numpy as np
+from pipeline3d import run
+
+
+class PipelineTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name);self.l=self.root/'a.png';self.r=self.root/'b.png'
+        self.l.write_bytes(b'left');self.r.write_bytes(b'right')
+        self.out=self.root/'out'
+        self.modules={name:SimpleNamespace(run=Mock()) for name in ('auto_fotometria','recuperacao3d','regioes3d','medidas3d','nuvem3d','malha3d')}
+        self.modules['ocr_espacial']=SimpleNamespace(report=Mock())
+        self.modules['visao3d']=SimpleNamespace(load_rgb=lambda p:np.zeros((40,128,3),np.uint8))
+    def execute(self,**kwargs):
+        with patch.dict(sys.modules,self.modules):
+            return run(self.l,self.r,self.out,100,100,60,20,.2,**kwargs)
+    def test_auto_and_manifest(self):
+        result=self.execute(ocr=True,lang='eng')
+        self.assertEqual(result['status'],'completed')
+        self.assertEqual(list(result['stages']),['depth','regions','measurements','cloud','mesh','ocr'])
+        self.assertEqual((self.out/'left.png').read_bytes(),b'left')
+        self.assertEqual(json.loads((self.out/'manifest.json').read_text())['status'],'completed')
+        self.modules['regioes3d'].run.assert_called_once_with(self.out/'profundidade',self.out/'regioes')
+        self.modules['ocr_espacial'].report.assert_called_once()
+        with self.assertRaises(FileExistsError): self.execute()
+    def test_recovery_and_failure(self):
+        self.modules['medidas3d'].run.side_effect=RuntimeError('measurement failed')
+        with self.assertRaisesRegex(RuntimeError,'measurement failed'):self.execute(mode='recovery')
+        manifest=json.loads((self.out/'manifest.json').read_text())
+        self.assertEqual(manifest['status'],'failed')
+        self.assertEqual(manifest['stages']['measurements']['status'],'failed')
+        self.modules['regioes3d'].run.assert_called_once_with(self.out/'profundidade'/'depois',self.out/'regioes')
+        self.modules['malha3d'].run.assert_not_called()
+    def test_duplicate_input(self):
+        self.r.write_bytes(self.l.read_bytes())
+        with self.assertRaisesRegex(ValueError,'Identical'):self.execute()
+        self.assertFalse(self.out.exists())
+
+
+if __name__=='__main__':unittest.main()

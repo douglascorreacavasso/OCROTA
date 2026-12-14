@@ -1,0 +1,89 @@
+"""Execute the existing calibrated stereo modules in one local, auditable run."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+from datetime import datetime, timezone
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024*1024), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
+        disparities=96, step=2, mode='auto', ocr=False, lang='por+eng'):
+    if not all(math.isfinite(x) for x in (fx,fy,cx,cy,baseline_m,offset_px,near_m)) or min(fx,fy,baseline_m,near_m)<=0:
+        raise ValueError('Invalid calibration.')
+    if not isinstance(disparities,int) or disparities<=0 or disparities%16 or not isinstance(step,int) or step<1:
+        raise ValueError('Invalid sampling or disparity range.')
+    if mode not in ('auto','recovery'):
+        raise ValueError('Invalid mode.')
+    left,right,out=map(lambda p:Path(p).resolve(),(left,right,out))
+    if left==right or not left.is_file() or not right.is_file():
+        raise ValueError('Two distinct input image files required.')
+    sources={k:{'path':str(p),'sha256':digest(p)} for k,p in [('left',left),('right',right)]}
+    if sources['left']['sha256']==sources['right']['sha256']:
+        raise ValueError('Identical stereo input files.')
+    out.mkdir(parents=True,exist_ok=False)
+    manifest={'status':'running','started_utc':datetime.now(timezone.utc).isoformat(),
+              'inputs':sources,'mode':mode,'calibration':dict(fx=fx,fy=fy,cx=cx,cy=cy,baseline_m=baseline_m,offset_px=offset_px,near_m=near_m),
+              'disparities':disparities,'step':step,'ocr':ocr,'lang':lang if ocr else None,'stages':{}}
+    def save():
+        temp=out/'manifest.tmp'; temp.write_text(json.dumps(manifest,indent=2,allow_nan=False),encoding='utf-8');temp.replace(out/'manifest.json')
+    def stage(name, task):
+        manifest['stages'][name]={'status':'running'};save()
+        try:
+            task()
+        except Exception as exc:
+            manifest['stages'][name]={'status':'failed','error':str(exc)};raise
+        manifest['stages'][name]={'status':'completed'};save()
+    save()
+    try:
+        import auto_fotometria,recuperacao3d,regioes3d,medidas3d,nuvem3d,malha3d
+        # Private working snapshots: all later stages use the same input bytes.
+        import shutil
+        for key,p in [('left',left),('right',right)]:
+            dst=out/(key+p.suffix.lower());shutil.copyfile(p,dst)
+            if digest(dst)!=sources[key]['sha256']:
+                raise ValueError('Input changed during copy.')
+            sources[key]['snapshot']=dst.name
+        l=out/sources['left']['snapshot'];r=out/sources['right']['snapshot']
+        from visao3d import load_rgb
+        a,b=load_rgb(l),load_rgb(r)
+        if a.shape!=b.shape or a.shape[1]<=disparities+21 or a.shape[0]<21:
+            raise ValueError('Pair dimensions do not support selected disparity range.')
+        opts=dict(disparities=disparities,focal_px=fx,baseline_m=baseline_m,offset_px=offset_px,near_m=near_m)
+        depth=out/'profundidade'
+        if mode=='auto':
+            stage('depth',lambda:auto_fotometria.run(l,r,depth,**opts))
+        else:
+            stage('depth',lambda:recuperacao3d.run(l,r,depth,**opts));depth=depth/'depois'
+        intr=(fx,fy,cx,cy)
+        stage('regions',lambda:regioes3d.run(depth,out/'regioes'))
+        stage('measurements',lambda:medidas3d.run(depth,out/'regioes',out/'medidas',*intr))
+        stage('cloud',lambda:nuvem3d.run(depth,out/'nuvem',*intr,step))
+        stage('mesh',lambda:malha3d.run(depth,out/'malha',*intr,step))
+        if ocr:
+            import ocr_espacial
+            stage('ocr',lambda:ocr_espacial.report(depth,out/'ocr',*intr,lang=lang))
+        manifest['status']='completed'
+    except (Exception, KeyboardInterrupt) as exc:
+        manifest['status']='failed';manifest['error']=str(exc) or type(exc).__name__;raise
+    finally:
+        manifest['finished_utc']=datetime.now(timezone.utc).isoformat();save()
+    return manifest
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('left');p.add_argument('right');p.add_argument('--out',required=True)
+    for key in ('fx','fy','cx','cy','baseline-m'):p.add_argument('--'+key,type=float,required=True)
+    p.add_argument('--offset-px',type=float,default=0.);p.add_argument('--near-m',type=float,default=3.)
+    p.add_argument('--disparities',type=int,default=96);p.add_argument('--step',type=int,default=2)
+    p.add_argument('--mode',choices=['auto','recovery'],default='auto');p.add_argument('--ocr',action='store_true');p.add_argument('--lang',default='por+eng')
+    print(json.dumps(run(**vars(p.parse_args())),indent=2))
