@@ -110,3 +110,7 @@ Medição interativa de vértices no visualizador local: profundidade Z, distân
 ## Evolução 23 — 14/12/2026
 
 Histórico de medições A–B e exportação JSON/CSV com identificação SHA-256 do modelo. [Instruções e limites](documentos/EVOLUCAO-23.md).
+
+## Evolução 24 — 14/12/2026
+
+Superfícies triangulares em janela desktop CPU com z-buffer, filtros e rotação: `python superficies_local.py malha.ply`. [Validação e limites](documentos/EVOLUCAO-24.md).

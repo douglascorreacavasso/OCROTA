@@ -50,7 +50,15 @@ class App:
         self.status=tk.StringVar(value='Pronto. Informe a calibração do par de câmeras.');ttk.Label(panel,textvariable=self.status,wraplength=680).grid(row=15,columnspan=3,sticky='w')
         self.detail=tk.Text(panel,height=7,bg='#13283b',fg='#bde9ed',relief='flat',state='disabled');self.detail.grid(row=16,columnspan=3,sticky='nsew',pady=8);panel.rowconfigure(16,weight=1)
         ttk.Button(panel,text='Visualizador 3D local',command=self.open_viewer).grid(row=17,columnspan=3,sticky='ew')
+        ttk.Button(panel,text='Superfícies 3D locais',command=self.open_surface).grid(row=18,columnspan=3,sticky='ew',pady=4)
         root.protocol('WM_DELETE_WINDOW',self.close)
+    def open_surface(self):
+        args=[sys.executable,str(Path(__file__).with_name('superficies_local.py'))]
+        if self.proc is None and self.out:
+            model=self.out/'malha'/'malha.ply'
+            if model.is_file():args.append(str(model))
+        try:subprocess.Popen(args,shell=False)
+        except OSError as exc:messagebox.showerror('OCROTA',str(exc))
     def open_viewer(self):
         args=[sys.executable,str(Path(__file__).with_name('visualizador_local.py'))]
         if self.proc is None and self.out:
