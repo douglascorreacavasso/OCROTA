@@ -82,3 +82,7 @@ Seleção automática opcional de perfil de iluminação por cobertura, com rela
 ## Evolução 16 — 14/12/2026
 
 Consenso fotométrico opcional por pixel com mapa de origem e votos. Não substitui a seleção global: a cobertura cai e o erro em suporte comum pode aumentar. [Resultados e limites](documentos/EVOLUCAO-16.md).
+
+## Evolução 17 — 14/12/2026
+
+Recuperação conservadora opcional de lacunas, preservando disparidades válidas e exigindo concordância local. [Resultados e limites](documentos/EVOLUCAO-17.md).
