@@ -20,7 +20,10 @@ jobs:
       - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
       - run: python -m pip install numpy opencv-python-headless Pillow scikit-image==0.25.2 transformers==4.51.3
       - run: python programa/ferramentas/neural_smoke.py
+      - run: python programa/testes/test_visao3d.py --mono --offline --out neural-reference
       - uses: actions/upload-artifact@v4
         with:
           name: neural-smoke
-          path: neural-smoke-output/
+          path: |
+            neural-smoke-output/
+            neural-reference/
