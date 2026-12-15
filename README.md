@@ -169,3 +169,6 @@ Bancada neural separada: definir PYTHONPATH=programa/motores e executar `python 
 
 ## Rodada 7 — registro automático de vistas ordenadas
 `python programa/motores/registrar_multivista.py vistas.json --out poses.json` aceita manifesto multivista sem matrizes, com vistas métricas ordenadas e sobrepostas, intrínsecos conhecidos e declaração de cena estática. Reutiliza ORB/PnP e validação por profundidade do VOTRA (commit 92fdb351b863de8eb3001cc6f07ce01681712633); adapta importações locais. Produz manifesto para multivista.py apenas se toda a cadeia for aceita. Não é registro global desordenado, não corrige deriva, não fecha ciclos. Teste integrado de três imagens renderizadas e rejeição sem publicar saída.
+
+## Rodada 8 — contorno subpixel por campo contínuo
+`python programa/motores/contorno_subpixel.py distancia_m.npy --level 3.0 --mask mascara.png --out iso.json` interpola isolinhas por marching squares nos valores observados; para profundidade, representa cruzamento do nível de Z, não contorno anatômico garantido. Rejeita campos binários/constantes e exclui regiões desconhecidas; marca caminhos abertos. Testa 100 círculos analíticos deslocados/fracionários e lacunas. Precisão analítica em pixels não equivale à precisão óptica ou métrica de fotografias reais.
