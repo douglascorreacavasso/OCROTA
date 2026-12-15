@@ -1,0 +1,20 @@
+{
+  "project": "OCROTA",
+  "python_paths": [
+    "programa/motores"
+  ],
+  "code_dirs": [
+    "programa/motores"
+  ],
+  "tools": {
+    "Mesa OCROTA": "iniciar_ocrota",
+    "Pipeline estéreo": "pipeline3d",
+    "Registro de vistas": "registrar_multivista",
+    "Fusão de vistas": "multivista",
+    "Contornos subpixel": "contorno_subpixel",
+    "Classificação de materiais": "vision_common.material",
+    "Experiências verificadas": "vision_common.experience",
+    "Cobertura 360": "vision_common.coverage",
+    "Teste 4K/8K": "vision_common.hires"
+  }
+}
