@@ -56,7 +56,7 @@ Confirm-Version '0.1.1'
 Invoke-Setup $old '04-downgrade.log' @() $false
 Confirm-Version '0.1.1'
 # Run real frozen program, not source imports.
-python validar_pacote.py (Join-Path $target 'OCROTA.exe') --out (Join-Path $logs 'aplicativo')
+python programa/ferramentas/validar_pacote.py (Join-Path $target 'OCROTA.exe') --out (Join-Path $logs 'aplicativo')
 if ($LASTEXITCODE -ne 0) { throw 'Installed application validation failed' }
 $uninstaller = Join-Path $target 'unins000.exe'
 if (-not (Test-Path $uninstaller)) { throw 'Uninstaller missing' }
