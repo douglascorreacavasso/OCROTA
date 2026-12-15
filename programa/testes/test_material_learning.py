@@ -25,6 +25,7 @@ class MaterialTests(unittest.TestCase):
                 for j in range(3):
                     x.append(features(crop(i,group*100+i*10+j)));y.append(i);g.append(str(group))
         m=fit(x,y,g,["4"])
+        self.assertEqual(m["materials"],list(MATERIALS))
         self.assertEqual(m["report"]["validation_examples"],12)
         self.assertGreaterEqual(m["report"]["accuracy"],.9)
         self.assertFalse(m["report"]["deployment_approved"])

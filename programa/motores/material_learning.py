@@ -64,7 +64,7 @@ def fit(x,y,groups,validation_groups,epochs=250,seed=17):
     pred=_softmax(np.tanh(x[hold]@w+b)@v+c).argmax(axis=1)
     cm=np.zeros((4,4),int);np.add.at(cm,(y[hold],pred),1)
     accuracy=float((pred==y[hold]).mean())
-    model=dict(feature_version=FEATURE_VERSION,roles=list(MATERIALS),w=w.tolist(),b=b.tolist(),v=v.tolist(),c=c.tolist(),
+    model=dict(feature_version=FEATURE_VERSION,materials=list(MATERIALS),w=w.tolist(),b=b.tolist(),v=v.tolist(),c=c.tolist(),
                report=dict(train_examples=int(train.sum()),validation_examples=int(hold.sum()),
                            validation_groups=sorted(set(groups[hold].tolist())),accuracy=accuracy,
                            confusion_matrix=cm.tolist(),epochs=epochs,seed=seed,
