@@ -1,19 +1,17 @@
 name: OCROTA - candidato instalador único Windows
 on:
   push:
-    branches: ['ptsa/instalador-unico-20261215']
-    paths:
-      - 'instaladores/**'
-      - '.github/workflows/installer-candidate.yml'
+    branches: ['ptsa/estrutura-ocrota-20261215']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   installer:
     runs-on: windows-latest
     timeout-minutes: 40
     env:
       PYTHONUTF8: '1'
+      PYTHONPATH: 'programa/motores;programa/testes;programa/ferramentas'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,7 +22,7 @@ jobs:
           python -m pip install -r requirements.txt "pyinstaller>=6.10,<7"
           python -m unittest -v test_desktop_runtime test_ocrota_app
       - name: Compilar aplicativo congelado
-        run: python build_desktop.py
+        run: python programa/ferramentas/build_desktop.py
       - name: Compilar e verificar instalador único
         shell: pwsh
         run: ./instaladores/testar_instalador.ps1
@@ -41,3 +39,20 @@ jobs:
           name: OCROTA-installer-windows-x64-candidate
           path: dist/installer/Instalar_Windows.exe
           if-no-files-found: error
+
+      - name: Registrar instalador real na raiz da branch
+        if: github.ref == 'refs/heads/ptsa/estrutura-ocrota-20261215'
+        shell: pwsh
+        run: |
+          $exe = Get-Item dist/installer/Instalar_Windows.exe
+          if ($exe.Length -gt 95000000) { throw 'Installer exceeds root size limit' }
+          Copy-Item $exe.FullName Instalar_Windows.exe
+          $hash = (Get-FileHash Instalar_Windows.exe -Algorithm SHA256).Hash.ToLower()
+          @{version='0.1.1'; os='windows'; arch='x64'; artifact='Instalar_Windows.exe'; sha256=$hash; bytes=$exe.Length; status='candidato_testado_ci'; source_commit=$env:GITHUB_SHA} | ConvertTo-Json | Set-Content -Encoding utf8 release.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Instalar_Windows.exe release.json
+          git commit -m "Publicar candidato OCROTA apos testes Windows"
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin HEAD:refs/heads/ptsa/estrutura-ocrota-20261215
+          if ($LASTEXITCODE -ne 0) { throw 'Push failed' }
