@@ -52,6 +52,28 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(result['status'],'completed')
         self.assertEqual(list(result['stages'])[0],'stereo_diagnostic')
         self.modules['auto_fotometria'].run.assert_called_once()
+    def test_alignment_adjusts_intrinsics(self):
+        def fake(l,r,out,disparities):
+            out.mkdir();(out/'esquerda.png').write_bytes(b'aligned-left');(out/'direita.png').write_bytes(b'aligned-right')
+            return dict(status='corrected',reason='integer_vertical_translation',crop_left_top_px=4,output_height=36)
+        self.modules['alinhamento_estereo']=SimpleNamespace(run=Mock(side_effect=fake))
+        self.modules['visao3d'].load_rgb=lambda path:np.zeros((36 if path.parent.name=='alinhamento' else 40,128,3),np.uint8)
+        result=self.execute(align_stereo=True)
+        self.assertEqual(result['calibration']['cy'],20)
+        self.assertEqual(result['effective_calibration']['cy'],16)
+        self.assertEqual(list(result['stages'])[0],'stereo_alignment')
+        self.assertEqual(result['effective_inputs']['left']['path'],'alinhamento/esquerda.png')
+        self.modules['auto_fotometria'].run.assert_called_once()
+        self.assertEqual(self.modules['auto_fotometria'].run.call_args.args[0],self.out/'alinhamento'/'esquerda.png')
+        self.modules['nuvem3d'].run.assert_called_once_with(self.out/'profundidade',self.out/'nuvem',100,100,60,16,2)
+        self.assertEqual(self.l.read_bytes(),b'left')
+    def test_alignment_rejects(self):
+        self.modules['alinhamento_estereo']=SimpleNamespace(run=Mock(return_value=dict(status='review',reason='not_vertical_only')))
+        with self.assertRaisesRegex(ValueError,'not_vertical_only'):self.execute(align_stereo=True)
+        data=json.loads((self.out/'manifest.json').read_text())
+        self.assertEqual(data['status'],'failed')
+        self.assertEqual(data['stages']['stereo_alignment']['status'],'failed')
+        self.modules['auto_fotometria'].run.assert_not_called()
     def test_duplicate_input(self):
         self.r.write_bytes(self.l.read_bytes())
         with self.assertRaisesRegex(ValueError,'Identical'):self.execute()

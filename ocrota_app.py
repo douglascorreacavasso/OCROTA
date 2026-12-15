@@ -10,7 +10,7 @@ from tkinter import ttk, filedialog, messagebox
 FIELDS = ('left','right','out','fx','fy','cx','cy','baseline_m','offset_px','near_m')
 
 
-def command(values, mode='auto', ocr=False, lang='por+eng'):
+def command(values, mode='auto', ocr=False, lang='por+eng', stereo_policy='off'):
     l,r,o = (Path(values[k]).expanduser().resolve() for k in FIELDS[:3])
     if not all(values[k].strip() for k in FIELDS[:3]) or not l.is_file() or not r.is_file() or l==r or o.exists():
         raise ValueError('Informe duas imagens distintas e uma pasta de saída nova.')
@@ -21,6 +21,9 @@ def command(values, mode='auto', ocr=False, lang='por+eng'):
         raise ValueError('Modo ou idioma inválido.')
     args=[sys.executable,str(Path(__file__).with_name('pipeline3d.py')),str(l),str(r),'--out',str(o),'--mode',mode]
     for k,v in nums.items(): args.extend(['--'+k.replace('_','-'),str(v)])
+    if stereo_policy not in ('off','check','correct'):raise ValueError('Política estéreo inválida.')
+    if stereo_policy=='check':args.append('--strict-stereo')
+    if stereo_policy=='correct':args.append('--align-stereo')
     if ocr: args.extend(['--ocr','--lang',lang.strip()])
     return args,o
 
@@ -28,7 +31,7 @@ def command(values, mode='auto', ocr=False, lang='por+eng'):
 class App:
     def __init__(self,root):
         self.root=root; self.proc=None; self.log=None; self.out=None
-        root.title('OCROTA | Laboratório de visão 3D'); root.minsize(750,630)
+        root.title('OCROTA | Laboratório de visão 3D'); root.minsize(750,760)
         root.configure(bg='#0c1725'); style=ttk.Style(root);style.theme_use('clam')
         style.configure('TFrame',background='#0c1725');style.configure('TLabel',background='#0c1725',foreground='#e4f3ff');style.configure('TCheckbutton',background='#0c1725',foreground='#e4f3ff');style.configure('TButton',padding=7);style.configure('Title.TLabel',font=('TkDefaultFont',20,'bold'),foreground='#52ead0')
         panel=ttk.Frame(root,padding=20);panel.pack(fill='both',expand=True);panel.columnconfigure(1,weight=1)
@@ -46,12 +49,17 @@ class App:
         ttk.Label(panel,text='Modo').grid(row=12,column=0,sticky='w');mode=ttk.Combobox(panel,textvariable=self.mode,values=('auto','recovery'),state='readonly');mode.grid(row=12,column=1,sticky='ew',padx=8);self.entries.append(mode)
         check=ttk.Checkbutton(panel,text='OCR espacial',variable=self.ocr);check.grid(row=13,column=0,sticky='w');self.entries.append(check)
         lang=ttk.Entry(panel,textvariable=self.lang);lang.grid(row=13,column=1,sticky='ew',padx=8);self.entries.append(lang)
-        self.start=ttk.Button(panel,text='Processar imagens',command=self.launch);self.start.grid(row=14,columnspan=3,sticky='ew',pady=12)
-        self.status=tk.StringVar(value='Pronto. Informe a calibração do par de câmeras.');ttk.Label(panel,textvariable=self.status,wraplength=680).grid(row=15,columnspan=3,sticky='w')
-        self.detail=tk.Text(panel,height=7,bg='#13283b',fg='#bde9ed',relief='flat',state='disabled');self.detail.grid(row=16,columnspan=3,sticky='nsew',pady=8);panel.rowconfigure(16,weight=1)
-        ttk.Button(panel,text='Visualizador 3D local',command=self.open_viewer).grid(row=17,columnspan=3,sticky='ew')
-        ttk.Button(panel,text='Superfícies 3D locais',command=self.open_surface).grid(row=18,columnspan=3,sticky='ew',pady=4)
-        ttk.Button(panel,text='Explorar regiões',command=self.open_regions).grid(row=19,columnspan=3,sticky='ew',pady=4)
+        self.stereo_policy=tk.StringVar(value='off')
+        ttk.Label(panel,text='Validação estéreo').grid(row=14,column=0,sticky='w')
+        policy=ttk.Combobox(panel,textvariable=self.stereo_policy,values=('off','check','correct'),state='readonly')
+        policy.grid(row=14,column=1,sticky='ew',padx=8);self.entries.append(policy)
+        ttk.Label(panel,text='off: original • check: validar • correct: corrigir translação vertical').grid(row=15,columnspan=3,sticky='w',pady=3)
+        self.start=ttk.Button(panel,text='Processar imagens',command=self.launch);self.start.grid(row=16,columnspan=3,sticky='ew',pady=12)
+        self.status=tk.StringVar(value='Pronto. Informe a calibração do par de câmeras.');ttk.Label(panel,textvariable=self.status,wraplength=680).grid(row=17,columnspan=3,sticky='w')
+        self.detail=tk.Text(panel,height=7,bg='#13283b',fg='#bde9ed',relief='flat',state='disabled');self.detail.grid(row=18,columnspan=3,sticky='nsew',pady=8);panel.rowconfigure(18,weight=1)
+        ttk.Button(panel,text='Visualizador 3D local',command=self.open_viewer).grid(row=19,columnspan=3,sticky='ew')
+        ttk.Button(panel,text='Superfícies 3D locais',command=self.open_surface).grid(row=20,columnspan=3,sticky='ew',pady=4)
+        ttk.Button(panel,text='Explorar regiões',command=self.open_regions).grid(row=21,columnspan=3,sticky='ew',pady=4)
         root.protocol('WM_DELETE_WINDOW',self.close)
     def open_regions(self):
         if self.proc is not None:
@@ -91,7 +99,7 @@ class App:
     def launch(self):
         if self.proc is not None:return
         try:
-            args,self.out=command({k:v.get() for k,v in self.fields.items()},self.mode.get(),self.ocr.get(),self.lang.get())
+            args,self.out=command({k:v.get() for k,v in self.fields.items()},self.mode.get(),self.ocr.get(),self.lang.get(),self.stereo_policy.get())
             import tempfile
             self.log=tempfile.TemporaryFile(mode='w+b')
             self.proc=subprocess.Popen(args,stdout=self.log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,shell=False)
@@ -105,7 +113,14 @@ class App:
         manifest=self.out/'manifest.json'; data={}
         try:data=json.loads(manifest.read_text(encoding='utf-8'))
         except (OSError,ValueError):pass
-        if data:self.show('\n'.join(f"{name}: {info['status']}" for name,info in data.get('stages',{}).items()))
+        if data:
+            lines=[f"{name}: {info['status']}" for name,info in data.get('stages',{}).items()]
+            alignment=data.get('stereo_alignment')
+            if alignment:
+                lines.append('Alinhamento: '+alignment['status']+' | '+alignment['reason'])
+                if data.get('effective_calibration'):
+                    lines.append(f"Centro Y efetivo: {data['effective_calibration']['cy']:.3f} px")
+            self.show('\n'.join(lines))
         if rc is None:self.root.after(300,self.poll);return
         self.log.seek(0,2);self.log.seek(max(0,self.log.tell()-6000));tail=self.log.read().decode('utf-8',errors='replace');self.log.close();self.log=None;self.proc=None
         ok=rc==0 and data.get('status')=='completed'

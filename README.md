@@ -134,3 +134,7 @@ Diagnóstico preventivo de alinhamento e direção do par estéreo. `python diag
 ## Evolução 29 — 14/12/2026
 
 Correção opcional de translação vertical inteira com pós-verificação e recorte comum: `python alinhamento_estereo.py esquerda.png direita.png --out par-alinhado`. [Validação e limites](documentos/EVOLUCAO-29.md).
+
+## Evolução 30 — 15/12/2026
+
+Alinhamento estéreo opcional na interface e no pipeline, com atualização do centro vertical e rastreabilidade. [Instruções e limites](documentos/EVOLUCAO-30.md).

@@ -15,6 +15,13 @@ class CommandTests(unittest.TestCase):
         Path(self.v['out']).mkdir()
         with self.assertRaises(ValueError):command(self.v)
         with self.assertRaises(ValueError):command(dict(self.v,out='',right=self.v['left']))
+    def test_stereo_policy(self):
+        for policy,flag in [('check','--strict-stereo'),('correct','--align-stereo')]:
+            args,_=command(self.v,stereo_policy=policy)
+            self.assertIn(flag,args)
+        args,_=command(self.v)
+        self.assertNotIn('--strict-stereo',args);self.assertNotIn('--align-stereo',args)
+        with self.assertRaises(ValueError):command(self.v,stereo_policy='bad')
     def test_calibration(self):
         for k,v in [('fx','nan'),('baseline_m','0'),('near_m','-1')]:
             with self.assertRaises(ValueError):command(dict(self.v,**{k:v}))

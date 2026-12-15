@@ -31,6 +31,9 @@ jobs:
       - name: Integração completa
         if: success() || failure()
         run: python validar_integracao.py --out evidencias-integracao
+      - name: Integração do alinhamento estéreo
+        if: success() || failure()
+        run: python validar_alinhamento_integrado.py --out evidencias-alinhamento-integrado
       - name: Preservar evidências
         if: always()
         uses: actions/upload-artifact@v4
@@ -40,5 +43,6 @@ jobs:
             evidencias-base/
             quality-results/
             evidencias-integracao/
+            evidencias-alinhamento-integrado/
           if-no-files-found: warn
           retention-days: 14

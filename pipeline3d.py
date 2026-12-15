@@ -16,7 +16,7 @@ def digest(path):
 
 
 def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
-        disparities=96, step=2, mode='auto', ocr=False, lang='por+eng', strict_stereo=False):
+        disparities=96, step=2, mode='auto', ocr=False, lang='por+eng', strict_stereo=False, align_stereo=False):
     if not all(math.isfinite(x) for x in (fx,fy,cx,cy,baseline_m,offset_px,near_m)) or min(fx,fy,baseline_m,near_m)<=0:
         raise ValueError('Invalid calibration.')
     if not isinstance(disparities,int) or disparities<=0 or disparities%16 or not isinstance(step,int) or step<1:
@@ -32,7 +32,7 @@ def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
     out.mkdir(parents=True,exist_ok=False)
     manifest={'status':'running','started_utc':datetime.now(timezone.utc).isoformat(),
               'inputs':sources,'mode':mode,'calibration':dict(fx=fx,fy=fy,cx=cx,cy=cy,baseline_m=baseline_m,offset_px=offset_px,near_m=near_m),
-              'disparities':disparities,'step':step,'strict_stereo':strict_stereo,'ocr':ocr,'lang':lang if ocr else None,'stages':{}}
+              'disparities':disparities,'step':step,'strict_stereo':strict_stereo,'align_stereo':align_stereo,'ocr':ocr,'lang':lang if ocr else None,'stages':{}}
     def save():
         temp=out/'manifest.tmp'; temp.write_text(json.dumps(manifest,indent=2,allow_nan=False),encoding='utf-8');temp.replace(out/'manifest.json')
     def stage(name, task):
@@ -57,6 +57,26 @@ def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
         a,b=load_rgb(l),load_rgb(r)
         if a.shape!=b.shape or a.shape[1]<=disparities+21 or a.shape[0]<21:
             raise ValueError('Pair dimensions do not support selected disparity range.')
+        if align_stereo:
+            from alinhamento_estereo import run as align_pair
+            def align_inputs():
+                nonlocal l,r,cy
+                target=out/'alinhamento'
+                report=align_pair(l,r,target,disparities)
+                manifest['stereo_alignment']=report
+                if report['status'] not in ('corrected','unchanged'):
+                    raise ValueError('Stereo alignment: '+report['reason'])
+                # Both images are cropped, never rescaled. Only the left principal
+                # point's vertical coordinate changes in downstream geometry.
+                l,r=target/'esquerda.png',target/'direita.png'
+                aa,bb=load_rgb(l),load_rgb(r)
+                top=report['crop_left_top_px'];height=report['output_height']
+                if aa.shape!=bb.shape or aa.shape!=(height,a.shape[1],3) or height<21 or not 0<=top<=a.shape[0]-height:
+                    raise ValueError('Invalid aligned image dimensions.')
+                cy-=top
+                manifest['effective_calibration']=dict(manifest['calibration'],cy=cy)
+                manifest['effective_inputs']={k:{'path':str(q.relative_to(out)),'sha256':digest(q)} for k,q in [('left',l),('right',r)]}
+            stage('stereo_alignment',align_inputs)
         if strict_stereo:
             from diagnostico_estereo import run as check_pair
             def preflight():
@@ -65,6 +85,9 @@ def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
                 if report['status']!='compatible':
                     raise ValueError('Stereo diagnostic: '+', '.join(report['reasons']))
             stage('stereo_diagnostic',preflight)
+        if not align_stereo:
+            manifest['effective_calibration']=dict(manifest['calibration'])
+            manifest['effective_inputs']={k:{'path':str(q.relative_to(out)),'sha256':digest(q)} for k,q in [('left',l),('right',r)]}
         opts=dict(disparities=disparities,focal_px=fx,baseline_m=baseline_m,offset_px=offset_px,near_m=near_m)
         depth=out/'profundidade'
         if mode=='auto':
@@ -95,4 +118,5 @@ if __name__=='__main__':
     p.add_argument('--disparities',type=int,default=96);p.add_argument('--step',type=int,default=2)
     p.add_argument('--mode',choices=['auto','recovery'],default='auto');p.add_argument('--ocr',action='store_true');p.add_argument('--lang',default='por+eng')
     p.add_argument('--strict-stereo',action='store_true',help='Require a compatible heuristic stereo diagnostic before reconstruction.')
+    p.add_argument('--align-stereo',action='store_true',help='Attempt conservative vertical alignment; stop if incompatible.')
     print(json.dumps(run(**vars(p.parse_args())),indent=2))

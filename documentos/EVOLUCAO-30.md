@@ -1,0 +1,9 @@
+# Evolução 30 — alinhamento estéreo integrado
+
+A interface principal apresenta três políticas: off (fluxo anterior, padrão), check (diagnóstico obrigatório da evolução 28) e correct (correção conservadora da evolução 29). O comando `pipeline3d.py --align-stereo` processa o par alinhado, recusa pares não compatíveis e ajusta automaticamente o centro vertical cy de acordo com o recorte superior esquerdo. A calibração original permanece no manifesto, e effective_calibration registra a utilizada. effective_inputs registra caminhos relativos e SHA-256 dos arquivos efetivamente processados. É possível combinar --align-stereo e --strict-stereo para repetir o diagnóstico sobre o par recortado. A interface exibe a decisão e o cy efetivo. Não altera as imagens de entrada nem a calibração física da câmera.
+
+A correção assume translação vertical inteira e uniforme da imagem; não é retificação angular, não substitui calibração, pode falhar em pares pouco texturizados e não garante exatidão física. Mantém o comportamento anterior por padrão. O programa deve receber parâmetros válidos da câmera para o par original. Os produtos derivados pertencem ao referencial da fotografia esquerda recortada.
+
+Validação confirmada antes desta evolução: GitHub Actions run 49445699204, 81 testes aprovados e integração estéreo/OCR dos dois modos. Foram adicionados três testes unitários (dois da orquestração, um da política da interface) e uma validação integrada com o par real Motorcycle, deslocamentos artificiais +4 e -4 px, teste de rejeição, verificação de intrínsecos, hashes e mapas gerados. O CI foi configurado para executar a nova validação e preservar evidências. Os resultados do novo commit precisam ser consultados no GitHub Actions; nenhum resultado de execução novo é presumido. A GUI completa, Windows/macOS e instaladores ainda não foram homologados.
+
+Comando de teste: python validar_alinhamento_integrado.py --out evidencias-alinhamento-integrado.
