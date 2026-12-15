@@ -158,3 +158,5 @@ Integração opcional: acrescente `--contours` ao CLI de `programa/motores/pipel
 
 ## Candidato PTSA rodada 3 — integração desktop de contornos
 A janela local agora inclui a caixa opcional "Exportar contornos", combinável com OCR e política estéreo. A opção passa --contours ao pipeline e a etapa aparece no manifesto e painel de progresso já existentes. O build PyInstaller inclui o motor de contornos. O teste de montagem de argumentos verifica opção ativada/desativada e combinação com OCR/alinhamento. A validação de interface gráfica e do novo pacote precisa ser comprovada separadamente; o instalador 0.1.1 anterior não foi substituído.
+
+Bancada neural separada: definir PYTHONPATH=programa/motores e executar `python programa/ferramentas/neural_smoke.py`. Baixa explicitamente Depth Anything V2 público, usa fotografia pública empacotada, verifica inferência relativa, máscara, exportação e ausência de metros artificiais. Gera imagens reais de saída e JSON; não é validação de exatidão ou geometria física. Depende de rede e pesos externos.
