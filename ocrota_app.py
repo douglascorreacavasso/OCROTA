@@ -32,7 +32,7 @@ def command(values, mode='auto', ocr=False, lang='por+eng', stereo_policy='off')
 class App:
     def __init__(self,root):
         self.root=root; self.proc=None; self.log=None; self.out=None
-        root.title('OCROTA | Laboratório de visão 3D'); root.minsize(750,760)
+        root.title('OCROTA | Laboratório de visão 3D'); root.minsize(750,670)
         root.configure(bg='#0c1725'); style=ttk.Style(root);style.theme_use('clam')
         style.configure('TFrame',background='#0c1725');style.configure('TLabel',background='#0c1725',foreground='#e4f3ff');style.configure('TCheckbutton',background='#0c1725',foreground='#e4f3ff');style.configure('TButton',padding=7);style.configure('Title.TLabel',font=('TkDefaultFont',20,'bold'),foreground='#52ead0')
         panel=ttk.Frame(root,padding=20);panel.pack(fill='both',expand=True);panel.columnconfigure(1,weight=1)
@@ -58,9 +58,10 @@ class App:
         self.start=ttk.Button(panel,text='Processar imagens',command=self.launch);self.start.grid(row=16,columnspan=3,sticky='ew',pady=12)
         self.status=tk.StringVar(value='Pronto. Informe a calibração do par de câmeras.');ttk.Label(panel,textvariable=self.status,wraplength=680).grid(row=17,columnspan=3,sticky='w')
         self.detail=tk.Text(panel,height=7,bg='#13283b',fg='#bde9ed',relief='flat',state='disabled');self.detail.grid(row=18,columnspan=3,sticky='nsew',pady=8);panel.rowconfigure(18,weight=1)
-        ttk.Button(panel,text='Visualizador 3D local',command=self.open_viewer).grid(row=19,columnspan=3,sticky='ew')
-        ttk.Button(panel,text='Superfícies 3D locais',command=self.open_surface).grid(row=20,columnspan=3,sticky='ew',pady=4)
-        ttk.Button(panel,text='Explorar regiões',command=self.open_regions).grid(row=21,columnspan=3,sticky='ew',pady=4)
+        tools=ttk.Frame(panel);tools.grid(row=19,columnspan=3,sticky='ew',pady=4)
+        for column,(label,action) in enumerate((('Visualizador 3D local',self.open_viewer),('Superfícies 3D locais',self.open_surface),('Explorar regiões',self.open_regions))):
+            tools.columnconfigure(column,weight=1)
+            ttk.Button(tools,text=label,command=action).grid(row=0,column=column,sticky='ew',padx=3)
         root.protocol('WM_DELETE_WINDOW',self.close)
     def open_regions(self):
         if self.proc is not None:

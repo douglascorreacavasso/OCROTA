@@ -142,3 +142,7 @@ Alinhamento estéreo opcional na interface e no pipeline, com atualização do c
 ## Evolução 31 — 15/12/2026
 
 Distribuição Windows portátil experimental via PyInstaller. O [workflow Windows](../../actions/workflows/windows.yml) disponibiliza o pacote somente após validar o executável. [Instruções e limites](documentos/EVOLUCAO-31.md).
+
+## Evolução 32 — 15/12/2026
+
+Correção do teste de caminhos Windows, validação da janela real e exportação de regiões no pacote congelado. [Detalhes e limitações](documentos/EVOLUCAO-32.md).

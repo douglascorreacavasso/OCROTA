@@ -26,8 +26,11 @@ jobs:
         run: python -m unittest -v test_desktop_runtime test_ocrota_app
       - name: Compilar executável portátil
         run: python build_desktop.py
-      - name: Validar executável real
-        run: python validar_pacote.py dist/OCROTA/OCROTA.exe --out evidencias-windows
+      - name: Validar executável real em pasta com espaços
+        run: |
+          New-Item -ItemType Directory -Path "pacote teste" | Out-Null
+          Copy-Item -Recurse dist/OCROTA "pacote teste/OCROTA"
+          python validar_pacote.py "pacote teste/OCROTA/OCROTA.exe" --out evidencias-windows
       - name: Incluir instruções
         run: Copy-Item documentos/USO-WINDOWS.txt dist/OCROTA/LEIA-ME.txt
       - name: Publicar pacote somente após testes

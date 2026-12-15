@@ -1,0 +1,7 @@
+# Evolução 32 — correção da homologação Windows e teste da janela
+
+O workflow Windows da evolução 31 falhou antes da compilação (run 49462081742): o teste comparava a string do caminho temporário curto do Windows (RUNNER~1) com a versão normalizada por Path.resolve() (runneradmin). A aplicação já normalizava corretamente os caminhos; o erro estava na asserção. Agora o teste compara caminhos resolvidos, incluindo as duas entradas e a saída. Foi incluído um caso com espaços e caracteres acentuados.
+
+A validação do pacote foi ampliada: executa a cópia do executável em uma pasta com espaços, abre e fecha a janela Tk real com o modo interno --smoke-gui, verifica o dispatch das ferramentas, executa o processamento estéreo e exporta uma região real em PNG RGBA e JSON, conferindo a área. A janela principal teve seus três botões de visualização agrupados em uma linha para reduzir a altura mínima. Nenhum motor de profundidade foi alterado.
+
+Evidência confirmada da evolução 31: 89 testes Linux aprovados e todos os testes de integração, incluindo alinhamento, OCR e rejeição do par inválido (run 49462081740). A compilação Windows da evolução 31 não aconteceu, pois o teste falhou antes dela. A nova compilação e os novos testes ainda precisam ser confirmados; não há executável aprovado nesta rodada até o CI concluir. A abertura da janela não constitui teste de todos os cliques, do layout em múltiplas resoluções ou de OCR no pacote. Mantém distribuição portátil, sem assinatura ou instalador completo; Tesseract externo para OCR e monocular fora do pacote.

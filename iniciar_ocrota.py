@@ -9,6 +9,7 @@ def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
     parser=argparse.ArgumentParser(description='OCROTA desktop')
     parser.add_argument('--tool', choices=TOOLS)
+    parser.add_argument('--smoke-gui', action='store_true', help=argparse.SUPPRESS)
     if argv[:1]==['--tool']:
         args=parser.parse_args(argv[:2])
         if len(argv)<2:parser.error('Informe a ferramenta.')
@@ -19,11 +20,21 @@ def main(argv=None):
         finally:
             sys.argv=old
         return
-    parser.parse_args(argv)
+    options=parser.parse_args(argv)
     import tkinter as tk
     from ocrota_app import App
     root=tk.Tk()
-    App(root)
+    app=App(root)
+    if options.smoke_gui:
+        try:
+            root.update_idletasks()
+            root.update()
+            assert root.winfo_exists() and app.start.winfo_ismapped()
+            assert app.stereo_policy.get()=='off'
+            print('OCROTA desktop window created successfully',flush=True)
+        finally:
+            root.destroy()
+        return
     root.mainloop()
 
 
