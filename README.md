@@ -150,3 +150,6 @@ Correção do teste de caminhos Windows, validação da janela real e exportaç�
 ## Organização interna — PTSA
 
 `programa/motores/` concentra os módulos Python; `programa/interface/` contém visualizadores HTML; `programa/testes/` contém regressões; `programa/ferramentas/` contém builds, benchmarks e validação. Para desenvolvimento, defina PYTHONPATH com os três diretórios Python (separador `;` no Windows e `:` no Linux) antes dos comandos de teste. A raiz mantém index, instalador oficial quando aprovado, documentação e requisitos.
+
+## Candidato PTSA — contornos visíveis
+Módulo programa/motores/contornos_visiveis.py: extrai caminhos, buracos, caixa e área exata em pixels de cada componente de figura da máscara 0/127/255; sinaliza bordas junto ao desconhecido ou ao limite da imagem. CLI: python programa/motores/contornos_visiveis.py resultado3d/mascara.png --out contornos.json. Não prova geometria física completa, não converte pixels em metros e não preenche áreas desconhecidas. Teste: PYTHONPATH=programa/motores python -m unittest discover -s programa/testes -p test_contornos_visiveis.py -v. 100 máscaras controladas com buraco e região desconhecida. Integração ao instalador ainda não recompilada.
