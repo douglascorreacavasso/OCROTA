@@ -16,7 +16,7 @@ def digest(path):
 
 
 def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
-        disparities=96, step=2, mode='auto', ocr=False, lang='por+eng', strict_stereo=False, align_stereo=False, contours=False, material_model=None, material_threshold=.8):
+        disparities=96, step=2, mode='auto', ocr=False, lang='por+eng', strict_stereo=False, align_stereo=False, contours=False, material_model=None, material_threshold=.8, structure=False):
     if not all(math.isfinite(x) for x in (fx,fy,cx,cy,baseline_m,offset_px,near_m)) or min(fx,fy,baseline_m,near_m)<=0:
         raise ValueError('Invalid calibration.')
     if not isinstance(disparities,int) or disparities<=0 or disparities%16 or not isinstance(step,int) or step<1:
@@ -32,7 +32,7 @@ def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
     out.mkdir(parents=True,exist_ok=False)
     manifest={'status':'running','started_utc':datetime.now(timezone.utc).isoformat(),
               'inputs':sources,'mode':mode,'calibration':dict(fx=fx,fy=fy,cx=cx,cy=cy,baseline_m=baseline_m,offset_px=offset_px,near_m=near_m),
-              'disparities':disparities,'step':step,'strict_stereo':strict_stereo,'align_stereo':align_stereo,'ocr':ocr,'lang':lang if ocr else None,'contours':contours,'stages':{}}
+              'disparities':disparities,'step':step,'strict_stereo':strict_stereo,'align_stereo':align_stereo,'ocr':ocr,'lang':lang if ocr else None,'contours':contours,'structure':structure,'stages':{}}
     def save():
         temp=out/'manifest.tmp'; temp.write_text(json.dumps(manifest,indent=2,allow_nan=False),encoding='utf-8');temp.replace(out/'manifest.json')
     def stage(name, task):
@@ -102,6 +102,17 @@ def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
                 report=trace(cv2.imread(str(depth/'mascara.png'),cv2.IMREAD_GRAYSCALE))
                 (out/'contornos.json').write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8')
             stage('visible_contours',export_contours)
+        if structure:
+            from vision_common.structure import export,read
+            import numpy as np
+            from PIL import Image
+            def analyze_structure():
+                rgb=read(depth/'antes.png')
+                z=np.load(depth/'distancia_m.npy',allow_pickle=False)
+                with Image.open(depth/'mascara.png') as im: mask=np.array(im.convert("L"))
+                z=np.where(mask!=127,z,np.nan)
+                export(rgb,out/'estrutura',depth=z,intrinsics=intr,mask=mask==255)
+            stage('structure',analyze_structure)
         if material_model is not None:
             from vision_common.annotate import load
             model=load(material_model)
@@ -132,5 +143,5 @@ if __name__=='__main__':
     p.add_argument('--strict-stereo',action='store_true',help='Require a compatible heuristic stereo diagnostic before reconstruction.')
     p.add_argument('--align-stereo',action='store_true',help='Attempt conservative vertical alignment; stop if incompatible.')
     p.add_argument('--contours',action='store_true',help='Export visible foreground contours and unknown boundaries.')
-    p.add_argument('--material-model');p.add_argument('--material-threshold',type=float,default=.8)
+    p.add_argument('--structure',action='store_true');p.add_argument('--material-model');p.add_argument('--material-threshold',type=float,default=.8)
     print(json.dumps(run(**vars(p.parse_args())),indent=2))
