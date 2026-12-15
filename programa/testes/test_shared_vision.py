@@ -50,7 +50,7 @@ class SharedVisionTests(unittest.TestCase):
             self.assertEqual(len(b["records"]),36)
             m=experience.train(b,["session-2"])
             self.assertGreaterEqual(m["report"]["accuracy"],.9)
-            self.assertEqual(m["experience_projects"],list(experience.PROJECTS))
+            self.assertEqual(m["experience_projects"],sorted(experience.PROJECTS))
             self.assertFalse(m["report"]["deployment_approved"])
             bad=json.loads(json.dumps(bundles[0]));bad["records"][0]["material"]=MATERIALS[(MATERIALS.index(bad["records"][0]["material"])+1)%4]
             with self.assertRaises(ValueError):experience.merge([bundles[0],bad])
