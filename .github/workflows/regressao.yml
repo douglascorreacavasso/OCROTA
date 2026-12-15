@@ -1,7 +1,7 @@
 name: OCROTA - regressão 3D
 on:
   push:
-    branches: [main]
+    branches: [main, 'ptsa/estrutura-ocrota-20261215']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -10,6 +10,8 @@ jobs:
   regression:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      PYTHONPATH: programa/motores:programa/testes:programa/ferramentas
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,19 +23,19 @@ jobs:
           sudo apt-get install -y tesseract-ocr tesseract-ocr-eng python3-tk
           python -m pip install -r requirements.txt
       - name: Testes unitários e fotografias
-        run: python -m unittest discover -v
+        run: python -m unittest discover -s programa/testes -v
       - name: Referência estéreo
         if: success() || failure()
-        run: python test_visao3d.py --out evidencias-base
+        run: python programa/testes/test_visao3d.py --out evidencias-base
       - name: Perfis estéreo
         if: success() || failure()
-        run: python test_quality.py
+        run: python programa/testes/test_quality.py
       - name: Integração completa
         if: success() || failure()
-        run: python validar_integracao.py --out evidencias-integracao
+        run: python programa/ferramentas/validar_integracao.py --out evidencias-integracao
       - name: Integração do alinhamento estéreo
         if: success() || failure()
-        run: python validar_alinhamento_integrado.py --out evidencias-alinhamento-integrado
+        run: python programa/ferramentas/validar_alinhamento_integrado.py --out evidencias-alinhamento-integrado
       - name: Preservar evidências
         if: always()
         uses: actions/upload-artifact@v4
