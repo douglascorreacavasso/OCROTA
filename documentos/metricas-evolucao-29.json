@@ -1,0 +1,68 @@
+{
+  "scene": "Motorcycle",
+  "perturbations": "artificial",
+  "cases": [
+    {
+      "case": "original",
+      "status": "unchanged",
+      "shift": 0,
+      "before_coverage": 0.8286208684607631,
+      "after_coverage": 0.8286208684607631,
+      "before_mae_px": 1.1184520721435547,
+      "after_mae_px": 1.1184520721435547
+    },
+    {
+      "case": "right_down4",
+      "status": "corrected",
+      "shift": 4,
+      "before_coverage": 0.47599709679030777,
+      "after_coverage": 0.8282727959261034,
+      "before_mae_px": 4.548519611358643,
+      "after_mae_px": 1.1264597177505493,
+      "common_before_mae_px": 4.3088698387146,
+      "common_after_mae_px": 1.0235923528671265
+    },
+    {
+      "case": "right_up4",
+      "status": "corrected",
+      "shift": -4,
+      "before_coverage": 0.47203111505402245,
+      "after_coverage": 0.8290317084491237,
+      "before_mae_px": 4.436473369598389,
+      "after_mae_px": 1.1209906339645386,
+      "common_before_mae_px": 4.125432968139648,
+      "common_after_mae_px": 1.0799006223678589
+    },
+    {
+      "case": "right_down8",
+      "status": "corrected",
+      "shift": 8,
+      "before_coverage": 0.3527000228250269,
+      "after_coverage": 0.8279259757699,
+      "before_mae_px": 8.204556465148926,
+      "after_mae_px": 1.134644627571106,
+      "common_before_mae_px": 7.973937034606934,
+      "common_after_mae_px": 0.9756438732147217
+    },
+    {
+      "case": "right_down20",
+      "status": "review",
+      "reason": "shift_outside_limits"
+    },
+    {
+      "case": "rotation",
+      "status": "review",
+      "reason": "shift_outside_limits"
+    },
+    {
+      "case": "reversed",
+      "status": "review",
+      "reason": "not_vertical_only"
+    },
+    {
+      "case": "unrelated",
+      "status": "review",
+      "reason": "not_vertical_only"
+    }
+  ]
+}

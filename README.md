@@ -130,3 +130,7 @@ Exploração e exportação interativa de regiões geométricas visíveis, com p
 ## Evolução 28 — 14/12/2026
 
 Diagnóstico preventivo de alinhamento e direção do par estéreo. `python diagnostico_estereo.py esquerda.png direita.png --out diagnostico` ou `--strict-stereo` no pipeline. [Validação e limites](documentos/EVOLUCAO-28.md).
+
+## Evolução 29 — 14/12/2026
+
+Correção opcional de translação vertical inteira com pós-verificação e recorte comum: `python alinhamento_estereo.py esquerda.png direita.png --out par-alinhado`. [Validação e limites](documentos/EVOLUCAO-29.md).
