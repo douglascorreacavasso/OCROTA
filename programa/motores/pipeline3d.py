@@ -16,7 +16,7 @@ def digest(path):
 
 
 def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
-        disparities=96, step=2, mode='auto', ocr=False, lang='por+eng', strict_stereo=False, align_stereo=False, contours=False):
+        disparities=96, step=2, mode='auto', ocr=False, lang='por+eng', strict_stereo=False, align_stereo=False, contours=False, material_model=None, material_threshold=.8):
     if not all(math.isfinite(x) for x in (fx,fy,cx,cy,baseline_m,offset_px,near_m)) or min(fx,fy,baseline_m,near_m)<=0:
         raise ValueError('Invalid calibration.')
     if not isinstance(disparities,int) or disparities<=0 or disparities%16 or not isinstance(step,int) or step<1:
@@ -102,7 +102,12 @@ def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
                 report=trace(cv2.imread(str(depth/'mascara.png'),cv2.IMREAD_GRAYSCALE))
                 (out/'contornos.json').write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8')
             stage('visible_contours',export_contours)
-        stage('regions',lambda:regioes3d.run(depth,out/'regioes'))
+        if material_model is not None:
+            from vision_common.annotate import load
+            model=load(material_model)
+            stage('regions',lambda:regioes3d.run(depth,out/'regioes',material_model=model,material_threshold=material_threshold))
+        else:
+            stage('regions',lambda:regioes3d.run(depth,out/'regioes'))
         stage('measurements',lambda:medidas3d.run(depth,out/'regioes',out/'medidas',*intr))
         stage('cloud',lambda:nuvem3d.run(depth,out/'nuvem',*intr,step))
         stage('mesh',lambda:malha3d.run(depth,out/'malha',*intr,step))
@@ -127,4 +132,5 @@ if __name__=='__main__':
     p.add_argument('--strict-stereo',action='store_true',help='Require a compatible heuristic stereo diagnostic before reconstruction.')
     p.add_argument('--align-stereo',action='store_true',help='Attempt conservative vertical alignment; stop if incompatible.')
     p.add_argument('--contours',action='store_true',help='Export visible foreground contours and unknown boundaries.')
+    p.add_argument('--material-model');p.add_argument('--material-threshold',type=float,default=.8)
     print(json.dumps(run(**vars(p.parse_args())),indent=2))
