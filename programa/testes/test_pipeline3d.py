@@ -93,6 +93,20 @@ class PipelineTests(unittest.TestCase):
         report=json.loads((self.out/'manifest.json').read_text())
         self.assertEqual(report['stages']['visible_contours']['status'],'failed')
         self.modules['regioes3d'].run.assert_not_called()
+    def test_structure_stage(self):
+        from PIL import Image
+        def fake(l,r,out,**kwargs):
+            out.mkdir();a=np.full((40,128,3),160,np.uint8);a[:,64:]=75
+            Image.fromarray(a).save(out/'antes.png')
+            Image.fromarray(np.full(a.shape[:2],255,np.uint8)).save(out/'mascara.png')
+            np.save(out/'distancia_m.npy',np.full(a.shape[:2],2.,np.float32))
+        self.modules['auto_fotometria'].run.side_effect=fake
+        r=self.execute(structure=True)
+        self.assertEqual(r['stages']['structure']['status'],'completed')
+        report=json.loads((self.out/'estrutura'/'mesh_evidence.json').read_text())
+        self.assertEqual(report['surface']['kind'],'planar_candidate')
+        self.assertFalse(report['geometry_observations'])
+        self.assertTrue(report['appearance_observations'])
     def test_duplicate_input(self):
         self.r.write_bytes(self.l.read_bytes())
         with self.assertRaisesRegex(ValueError,'Identical'):self.execute()
