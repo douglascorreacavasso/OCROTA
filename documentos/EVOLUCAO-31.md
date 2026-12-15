@@ -1,0 +1,7 @@
+# Evolução 31 — distribuição Windows portátil
+
+Nova entrada iniciar_ocrota.py e roteamento restrito de subprocessos. Em código-fonte usa Python e os scripts anteriores; em pacote congelado usa o próprio executável com --tool e uma lista fechada de quatro ferramentas. A interface principal mantém os mesmos comandos e políticas. Em Windows congelado, os subprocessos iniciados pelo laboratório não criam consoles adicionais.
+
+build_desktop.py cria uma distribuição PyInstaller onedir. O workflow windows.yml compila em Windows, executa testes de roteamento, valida o executável com fotografia real e só publica o pacote portátil se essas etapas forem bem-sucedidas. O teste do pacote verifica dispatch das três ferramentas auxiliares via --help, pipeline real com diagnóstico e alinhamento, manifesto, mapa métrico, nuvem e malha. Não testa cliques ou desenho das janelas. Evidências são preservadas mesmo em falha. O pacote é uma pasta ZIP, não instalador, sem assinatura digital. OCR depende de Tesseract e idiomas externos; monocular e pesos não incluídos. O console principal permanece aberto. Não há homologação macOS/Linux congelados.
+
+Regressão anterior confirmada: run 49461156068, 84 testes aprovados, integração estéreo e OCR original, alinhamento original/+4/-4 e rejeição de par inválido. O novo build e seus testes precisam ser confirmados no GitHub Actions. Não se afirma existência de um executável aprovado antes da conclusão do workflow.

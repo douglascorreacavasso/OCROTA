@@ -1,0 +1,12 @@
+OCROTA — PACOTE PORTÁTIL WINDOWS (experimental)
+
+Extraia o ZIP completo em uma pasta de sua escolha.
+Abra OCROTA.exe; mantenha a pasta _internal ao lado do executável.
+Não exige instalação de Python para os módulos empacotados.
+A janela de console do executável principal pode permanecer aberta: não a feche durante o processamento.
+O pacote é unsigned (sem assinatura digital). Confira a origem no repositório oficial.
+O processamento estéreo é local. Forneça imagens retificadas e calibração real.
+OCR opcional: exige Tesseract instalado separadamente e acessível no PATH,
+além dos idiomas selecionados (por+eng por padrão). Sem OCR, não é necessário.
+O motor monocular com pesos externos não faz parte desta distribuição.
+Não é um instalador MSI/Setup. Nenhuma configuração é feita automaticamente no sistema.

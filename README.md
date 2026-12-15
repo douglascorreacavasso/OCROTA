@@ -138,3 +138,7 @@ Correção opcional de translação vertical inteira com pós-verificação e re
 ## Evolução 30 — 15/12/2026
 
 Alinhamento estéreo opcional na interface e no pipeline, com atualização do centro vertical e rastreabilidade. [Instruções e limites](documentos/EVOLUCAO-30.md).
+
+## Evolução 31 — 15/12/2026
+
+Distribuição Windows portátil experimental via PyInstaller. O [workflow Windows](../../actions/workflows/windows.yml) disponibiliza o pacote somente após validar o executável. [Instruções e limites](documentos/EVOLUCAO-31.md).

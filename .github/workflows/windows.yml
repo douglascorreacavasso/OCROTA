@@ -1,0 +1,49 @@
+name: OCROTA - pacote Windows
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.py'
+      - 'requirements*.txt'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Dependências de compilação
+        run: python -m pip install -r requirements.txt "pyinstaller>=6.10,<7"
+      - name: Testes de roteamento desktop
+        run: python -m unittest -v test_desktop_runtime test_ocrota_app
+      - name: Compilar executável portátil
+        run: python build_desktop.py
+      - name: Validar executável real
+        run: python validar_pacote.py dist/OCROTA/OCROTA.exe --out evidencias-windows
+      - name: Incluir instruções
+        run: Copy-Item documentos/USO-WINDOWS.txt dist/OCROTA/LEIA-ME.txt
+      - name: Publicar pacote somente após testes
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCROTA-Windows-x64-portatil
+          path: dist/OCROTA/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preservar evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCROTA-Windows-evidencias
+          path: |
+            evidencias-windows/
+            build/OCROTA/warn-OCROTA.txt
+          if-no-files-found: warn
+          retention-days: 14

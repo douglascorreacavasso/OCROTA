@@ -6,6 +6,7 @@ import sys
 import tkinter as tk
 from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
+from desktop_runtime import tool_command, child_options
 
 FIELDS = ('left','right','out','fx','fy','cx','cy','baseline_m','offset_px','near_m')
 
@@ -19,7 +20,7 @@ def command(values, mode='auto', ocr=False, lang='por+eng', stereo_policy='off')
         raise ValueError('Calibração inválida.')
     if mode not in ('auto','recovery') or (ocr and not lang.strip()):
         raise ValueError('Modo ou idioma inválido.')
-    args=[sys.executable,str(Path(__file__).with_name('pipeline3d.py')),str(l),str(r),'--out',str(o),'--mode',mode]
+    args=[*tool_command('pipeline3d'),str(l),str(r),'--out',str(o),'--mode',mode]
     for k,v in nums.items(): args.extend(['--'+k.replace('_','-'),str(v)])
     if stereo_policy not in ('off','check','correct'):raise ValueError('Política estéreo inválida.')
     if stereo_policy=='check':args.append('--strict-stereo')
@@ -70,22 +71,22 @@ class App:
         if (depth/'depois'/'resultado.json').is_file():depth=depth/'depois'
         if not (depth/'resultado.json').is_file() or not (regions/'regioes.npy').is_file():
             messagebox.showerror('OCROTA','Pasta sem resultado de profundidade e regiões.');return
-        args=[sys.executable,str(Path(__file__).with_name('explorar_regioes.py')),str(depth),str(regions)]
-        try:subprocess.Popen(args,shell=False)
+        args=[*tool_command('explorar_regioes'),str(depth),str(regions)]
+        try:subprocess.Popen(args,shell=False,**child_options())
         except OSError as exc:messagebox.showerror('OCROTA',str(exc))
     def open_surface(self):
-        args=[sys.executable,str(Path(__file__).with_name('superficies_local.py'))]
+        args=[*tool_command('superficies_local')]
         if self.proc is None and self.out:
             model=self.out/'malha'/'malha.ply'
             if model.is_file():args.append(str(model))
-        try:subprocess.Popen(args,shell=False)
+        try:subprocess.Popen(args,shell=False,**child_options())
         except OSError as exc:messagebox.showerror('OCROTA',str(exc))
     def open_viewer(self):
-        args=[sys.executable,str(Path(__file__).with_name('visualizador_local.py'))]
+        args=[*tool_command('visualizador_local')]
         if self.proc is None and self.out:
             model=self.out/'malha'/'malha.ply'
             if model.is_file():args.append(str(model))
-        try:subprocess.Popen(args,shell=False)
+        try:subprocess.Popen(args,shell=False,**child_options())
         except OSError as exc:messagebox.showerror('OCROTA',str(exc))
     def pick(self,key):
         if key=='out':
@@ -102,7 +103,7 @@ class App:
             args,self.out=command({k:v.get() for k,v in self.fields.items()},self.mode.get(),self.ocr.get(),self.lang.get(),self.stereo_policy.get())
             import tempfile
             self.log=tempfile.TemporaryFile(mode='w+b')
-            self.proc=subprocess.Popen(args,stdout=self.log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,shell=False)
+            self.proc=subprocess.Popen(args,stdout=self.log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,shell=False,**child_options())
         except (ValueError,OSError) as exc:
             if self.log:self.log.close();self.log=None
             messagebox.showerror('OCROTA',str(exc));return
