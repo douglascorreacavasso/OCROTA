@@ -10,7 +10,7 @@ MOTORES=ROOT/'programa'/'motores'
 def build():
     hidden=('pipeline3d','visualizador_local','superficies_local','explorar_regioes',
             'auto_fotometria','recuperacao3d','regioes3d','medidas3d','nuvem3d',
-            'malha3d','ocr_espacial','ocr_camadas','diagnostico_estereo','alinhamento_estereo')
+            'malha3d','ocr_espacial','ocr_camadas','diagnostico_estereo','alinhamento_estereo','contornos_visiveis')
     args=[sys.executable,'-m','PyInstaller','--noconfirm','--clean','--onedir','--console',
           '--name','OCROTA','--exclude-module','torch','--exclude-module','transformers',
           '--exclude-module','skimage','--exclude-module','matplotlib']
