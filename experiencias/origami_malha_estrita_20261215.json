@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-15",
+  "origin": "https://github.com/douglascorreacavasso/ORIGAMI/blob/853953e3d65f759ea674151b0925b7068f8a9a4b/auditoria/mascaras_contato_v1_2026-12-15.json",
+  "baseline": {
+    "file": "programa/motores/malha3d.py",
+    "blob": "e88776237c5e290e2d57e6fb7642a1db545ee2fb",
+    "executed_fragment": "build_mesh, 1967 caracteres",
+    "fnv1a": "0142e657"
+  },
+  "candidate_commit": "aac3d4ba7c2697d9e9c2f8dd767812f53babc8e5",
+  "test_commit": "a473bf425886f1c178dcde1a26bec626d64a0b25",
+  "runtime": "Python/NumPy 2.3.5; baseline function reproduced verbatim and checksum matched; candidate executed locally",
+  "scenarios": 300,
+  "summary": {
+    "plane": {
+      "scenarios": 60,
+      "before_faces": 18010,
+      "after_faces": 18010,
+      "before_stripe_crossing": 1226,
+      "after_stripe_crossing": 1226
+    },
+    "unknown": {
+      "scenarios": 60,
+      "before_faces": 18010,
+      "after_faces": 16784,
+      "before_stripe_crossing": 1226,
+      "after_stripe_crossing": 0
+    },
+    "missing": {
+      "scenarios": 60,
+      "before_faces": 18010,
+      "after_faces": 16784,
+      "before_stripe_crossing": 1226,
+      "after_stripe_crossing": 0
+    },
+    "other_layer": {
+      "scenarios": 60,
+      "before_faces": 18010,
+      "after_faces": 16784,
+      "before_stripe_crossing": 1226,
+      "after_stripe_crossing": 0
+    },
+    "depth_jump": {
+      "scenarios": 60,
+      "before_faces": 18010,
+      "after_faces": 16784,
+      "before_stripe_crossing": 1226,
+      "after_stripe_crossing": 0
+    }
+  },
+  "invalid_stripe_crossing_before": 4904,
+  "invalid_stripe_crossing_after": 0,
+  "valid_plane_faces_preserved": 18010,
+  "training": "experience_only_algorithmic_candidate_no_neural_training",
+  "scope": "Synthetic calibrated-coordinate inputs, not real calibrated photos. Optional conservative full-cell guard can remove usable triangles near boundaries. No production integration or inference of hidden geometry. Baseline unchanged."
+}
