@@ -126,3 +126,7 @@ Regularização experimental de picos isolados no mapa métrico, preservando cam
 ## Evolução 27 — 14/12/2026
 
 Exploração e exportação interativa de regiões geométricas visíveis, com profundidade métrica ou relativa. [Validação e limites](documentos/EVOLUCAO-27.md).
+
+## Evolução 28 — 14/12/2026
+
+Diagnóstico preventivo de alinhamento e direção do par estéreo. `python diagnostico_estereo.py esquerda.png direita.png --out diagnostico` ou `--strict-stereo` no pipeline. [Validação e limites](documentos/EVOLUCAO-28.md).

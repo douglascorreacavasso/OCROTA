@@ -38,6 +38,20 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(manifest['stages']['measurements']['status'],'failed')
         self.modules['regioes3d'].run.assert_called_once_with(self.out/'profundidade'/'depois',self.out/'regioes')
         self.modules['malha3d'].run.assert_not_called()
+    def test_strict_stereo_rejects(self):
+        self.modules['diagnostico_estereo']=SimpleNamespace(run=Mock(return_value={'status':'review','reasons':['vertical_misalignment']}))
+        with self.assertRaisesRegex(ValueError,'vertical_misalignment'):self.execute(strict_stereo=True)
+        manifest=json.loads((self.out/'manifest.json').read_text())
+        self.assertEqual(manifest['status'],'failed')
+        self.assertEqual(manifest['stages']['stereo_diagnostic']['status'],'failed')
+        self.assertEqual(manifest['stereo_diagnostic']['status'],'review')
+        self.modules['auto_fotometria'].run.assert_not_called()
+    def test_strict_stereo_accepts(self):
+        self.modules['diagnostico_estereo']=SimpleNamespace(run=Mock(return_value={'status':'compatible','reasons':[]}))
+        result=self.execute(strict_stereo=True)
+        self.assertEqual(result['status'],'completed')
+        self.assertEqual(list(result['stages'])[0],'stereo_diagnostic')
+        self.modules['auto_fotometria'].run.assert_called_once()
     def test_duplicate_input(self):
         self.r.write_bytes(self.l.read_bytes())
         with self.assertRaisesRegex(ValueError,'Identical'):self.execute()

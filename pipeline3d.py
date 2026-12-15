@@ -16,7 +16,7 @@ def digest(path):
 
 
 def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
-        disparities=96, step=2, mode='auto', ocr=False, lang='por+eng'):
+        disparities=96, step=2, mode='auto', ocr=False, lang='por+eng', strict_stereo=False):
     if not all(math.isfinite(x) for x in (fx,fy,cx,cy,baseline_m,offset_px,near_m)) or min(fx,fy,baseline_m,near_m)<=0:
         raise ValueError('Invalid calibration.')
     if not isinstance(disparities,int) or disparities<=0 or disparities%16 or not isinstance(step,int) or step<1:
@@ -32,7 +32,7 @@ def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
     out.mkdir(parents=True,exist_ok=False)
     manifest={'status':'running','started_utc':datetime.now(timezone.utc).isoformat(),
               'inputs':sources,'mode':mode,'calibration':dict(fx=fx,fy=fy,cx=cx,cy=cy,baseline_m=baseline_m,offset_px=offset_px,near_m=near_m),
-              'disparities':disparities,'step':step,'ocr':ocr,'lang':lang if ocr else None,'stages':{}}
+              'disparities':disparities,'step':step,'strict_stereo':strict_stereo,'ocr':ocr,'lang':lang if ocr else None,'stages':{}}
     def save():
         temp=out/'manifest.tmp'; temp.write_text(json.dumps(manifest,indent=2,allow_nan=False),encoding='utf-8');temp.replace(out/'manifest.json')
     def stage(name, task):
@@ -57,6 +57,14 @@ def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
         a,b=load_rgb(l),load_rgb(r)
         if a.shape!=b.shape or a.shape[1]<=disparities+21 or a.shape[0]<21:
             raise ValueError('Pair dimensions do not support selected disparity range.')
+        if strict_stereo:
+            from diagnostico_estereo import run as check_pair
+            def preflight():
+                report=check_pair(l,r,out/'diagnostico',disparities)
+                manifest['stereo_diagnostic']=report
+                if report['status']!='compatible':
+                    raise ValueError('Stereo diagnostic: '+', '.join(report['reasons']))
+            stage('stereo_diagnostic',preflight)
         opts=dict(disparities=disparities,focal_px=fx,baseline_m=baseline_m,offset_px=offset_px,near_m=near_m)
         depth=out/'profundidade'
         if mode=='auto':
@@ -86,4 +94,5 @@ if __name__=='__main__':
     p.add_argument('--offset-px',type=float,default=0.);p.add_argument('--near-m',type=float,default=3.)
     p.add_argument('--disparities',type=int,default=96);p.add_argument('--step',type=int,default=2)
     p.add_argument('--mode',choices=['auto','recovery'],default='auto');p.add_argument('--ocr',action='store_true');p.add_argument('--lang',default='por+eng')
+    p.add_argument('--strict-stereo',action='store_true',help='Require a compatible heuristic stereo diagnostic before reconstruction.')
     print(json.dumps(run(**vars(p.parse_args())),indent=2))
