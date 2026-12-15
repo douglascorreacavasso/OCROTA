@@ -31,6 +31,7 @@ class RegisterTests(unittest.TestCase):
             self.assertAlmostEqual(r["views"][2]["world_from_camera"][0][3],-16*2/220,delta=.075)
             f=run(root/"poses.json",root/"fusion",.08,4)
             self.assertGreater(f["multiple_view_voxels"],0)
+            self.assertEqual(f["registration_basis_declared"],"ordered_adjacent_metric_pose")
     def test_rejection_does_not_publish(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);spec=self.fixture(root,True)

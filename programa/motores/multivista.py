@@ -43,7 +43,8 @@ def run(manifest,out,voxel_m=.025,step=2,max_voxels=250000):
     try:
         total=fusion.export_ply(staging/"observados.ply")
         shared=fusion.export_ply(staging/"multivista.ply",2)
-        report=dict(units="m",pose_basis="user_supplied_world_from_camera",
+        report=dict(units="m",pose_basis="manifest_supplied_world_from_camera",
+                    registration_basis_declared=spec.get("registration_basis","external_or_manual"),
                     static_scene_declared=True,voxel_m=voxel_m,views=rows,
                     observed_voxels=total,multiple_view_voxels=shared,
                     hidden_surfaces="not_reconstructed",registration_accuracy="not_established")
