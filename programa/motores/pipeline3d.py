@@ -16,7 +16,7 @@ def digest(path):
 
 
 def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
-        disparities=96, step=2, mode='auto', ocr=False, lang='por+eng', strict_stereo=False, align_stereo=False):
+        disparities=96, step=2, mode='auto', ocr=False, lang='por+eng', strict_stereo=False, align_stereo=False, contours=False):
     if not all(math.isfinite(x) for x in (fx,fy,cx,cy,baseline_m,offset_px,near_m)) or min(fx,fy,baseline_m,near_m)<=0:
         raise ValueError('Invalid calibration.')
     if not isinstance(disparities,int) or disparities<=0 or disparities%16 or not isinstance(step,int) or step<1:
@@ -32,7 +32,7 @@ def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
     out.mkdir(parents=True,exist_ok=False)
     manifest={'status':'running','started_utc':datetime.now(timezone.utc).isoformat(),
               'inputs':sources,'mode':mode,'calibration':dict(fx=fx,fy=fy,cx=cx,cy=cy,baseline_m=baseline_m,offset_px=offset_px,near_m=near_m),
-              'disparities':disparities,'step':step,'strict_stereo':strict_stereo,'align_stereo':align_stereo,'ocr':ocr,'lang':lang if ocr else None,'stages':{}}
+              'disparities':disparities,'step':step,'strict_stereo':strict_stereo,'align_stereo':align_stereo,'ocr':ocr,'lang':lang if ocr else None,'contours':contours,'stages':{}}
     def save():
         temp=out/'manifest.tmp'; temp.write_text(json.dumps(manifest,indent=2,allow_nan=False),encoding='utf-8');temp.replace(out/'manifest.json')
     def stage(name, task):
@@ -95,6 +95,13 @@ def run(left, right, out, fx, fy, cx, cy, baseline_m, offset_px=0., near_m=3.,
         else:
             stage('depth',lambda:recuperacao3d.run(l,r,depth,**opts));depth=depth/'depois'
         intr=(fx,fy,cx,cy)
+        if contours:
+            from contornos_visiveis import trace
+            import cv2
+            def export_contours():
+                report=trace(cv2.imread(str(depth/'mascara.png'),cv2.IMREAD_GRAYSCALE))
+                (out/'contornos.json').write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8')
+            stage('visible_contours',export_contours)
         stage('regions',lambda:regioes3d.run(depth,out/'regioes'))
         stage('measurements',lambda:medidas3d.run(depth,out/'regioes',out/'medidas',*intr))
         stage('cloud',lambda:nuvem3d.run(depth,out/'nuvem',*intr,step))
@@ -119,4 +126,5 @@ if __name__=='__main__':
     p.add_argument('--mode',choices=['auto','recovery'],default='auto');p.add_argument('--ocr',action='store_true');p.add_argument('--lang',default='por+eng')
     p.add_argument('--strict-stereo',action='store_true',help='Require a compatible heuristic stereo diagnostic before reconstruction.')
     p.add_argument('--align-stereo',action='store_true',help='Attempt conservative vertical alignment; stop if incompatible.')
+    p.add_argument('--contours',action='store_true',help='Export visible foreground contours and unknown boundaries.')
     print(json.dumps(run(**vars(p.parse_args())),indent=2))

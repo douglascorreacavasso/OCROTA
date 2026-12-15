@@ -153,3 +153,5 @@ Correção do teste de caminhos Windows, validação da janela real e exportaç�
 
 ## Candidato PTSA — contornos visíveis
 Módulo programa/motores/contornos_visiveis.py: extrai caminhos, buracos, caixa e área exata em pixels de cada componente de figura da máscara 0/127/255; sinaliza bordas junto ao desconhecido ou ao limite da imagem. CLI: python programa/motores/contornos_visiveis.py resultado3d/mascara.png --out contornos.json. Não prova geometria física completa, não converte pixels em metros e não preenche áreas desconhecidas. Teste: PYTHONPATH=programa/motores python -m unittest discover -s programa/testes -p test_contornos_visiveis.py -v. 100 máscaras controladas com buraco e região desconhecida. Integração ao instalador ainda não recompilada.
+
+Integração opcional: acrescente `--contours` ao CLI de `programa/motores/pipeline3d.py`; produz contornos.json e registra etapa visible_contours no manifesto, incluindo falhas explícitas. O fluxo padrão permanece inalterado. Novo teste de integração verifica exportação e falha quando a máscara não existe. O instalador 0.1.1 permanece anterior a este código.
