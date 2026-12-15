@@ -3,7 +3,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[2]
+MOTORES=ROOT/'programa'/'motores'
 
 
 def build():
@@ -14,7 +15,7 @@ def build():
           '--name','OCROTA','--exclude-module','torch','--exclude-module','transformers',
           '--exclude-module','skimage','--exclude-module','matplotlib']
     for module in hidden:args.extend(['--hidden-import',module])
-    subprocess.run([*args,'iniciar_ocrota.py'],cwd=ROOT,check=True)
+    subprocess.run([*args,'--paths',str(MOTORES),str(MOTORES/'iniciar_ocrota.py')],cwd=ROOT,check=True)
 
 
 if __name__=='__main__':build()
