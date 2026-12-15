@@ -8,10 +8,10 @@ A versão inicial da branch main continha somente .gitignore e .gitattributes. E
 
 Python 3.10–3.12, ambiente virtual recomendado. Instale `python -m pip install -r requirements.txt`. Para o modo de fotografia única, instale também `python -m pip install -r requirements-mono.txt`.
 
-- Uma fotografia / single photo: `python visao3d.py foto.jpg --out resultado-mono`. Depth Anything V2 Small, CPU ou CUDA disponível; download inicial dos pesos, sem enviar a foto para um serviço remoto. Depois, use `--offline` com o modelo em cache.
-- Duas fotos estéreo retificadas / rectified stereo: `python visao3d.py esquerda.png --right direita.png --out resultado-stereo`. Para metros, informe `--focal-px`, `--baseline-m` e, se necessário, `--offset-px` (cx direita menos cx esquerda). `--near-m` define o corte de primeiro plano em metros. Ajuste `--num-disparities` conforme o par.
-- Teste real reproduzível / real-image benchmark: `python test_visao3d.py --out test-results`.
-- Teste monocular adicional / optional monocular validation: `python test_visao3d.py --mono --out test-mono`.
+- Uma fotografia / single photo: `python programa/motores/visao3d.py foto.jpg --out resultado-mono`. Depth Anything V2 Small, CPU ou CUDA disponível; download inicial dos pesos, sem enviar a foto para um serviço remoto. Depois, use `--offline` com o modelo em cache.
+- Duas fotos estéreo retificadas / rectified stereo: `python programa/motores/visao3d.py esquerda.png --right direita.png --out resultado-stereo`. Para metros, informe `--focal-px`, `--baseline-m` e, se necessário, `--offset-px` (cx direita menos cx esquerda). `--near-m` define o corte de primeiro plano em metros. Ajuste `--num-disparities` conforme o par.
+- Teste real reproduzível / real-image benchmark: `python programa/testes/test_visao3d.py --out test-results`.
+- Teste monocular adicional / optional monocular validation: `python programa/testes/test_visao3d.py --mono --out test-mono`.
 
 Use uma pasta de saída diferente para cada análise. As saídas incluem original, mapa de proximidade, máscara (0 fundo, 255 figura, 127 desconhecido), sobreposição azul/verde, figura transparente, comparativo, arrays NumPy e JSON com área e caixa aparente em pixels. A distância em metros só é emitida com estéreo calibrado. A figura é uma camada próxima, não uma segmentação semântica de pessoas/objetos. Regiões sem disparidade válida permanecem desconhecidas; o mapa monocular é relativo, normalizado por foto, e não é confiável para medir metros ou tamanho físico. O limiar automático Otsu é heurístico e pode falhar em cenas complexas.
 
@@ -25,11 +25,11 @@ Rollback: reverta o commit de introdução do módulo; os arquivos anteriores pe
 
 ## Evolução 2 — 13/12/2026
 
-Controle opcional de consistência estéreo `--lr-tolerance`, inspeção de regiões `--roi` e comparação de perfis com `python test_quality.py`. Consulte [relatório da evolução 2](documentos/EVOLUCAO-02.md) e [métricas](documentos/metricas-evolucao-02.json).
+Controle opcional de consistência estéreo `--lr-tolerance`, inspeção de regiões `--roi` e comparação de perfis com `python programa/testes/test_quality.py`. Consulte [relatório da evolução 2](documentos/EVOLUCAO-02.md) e [métricas](documentos/metricas-evolucao-02.json).
 
 ## Evolução 3 — 13/12/2026
 
-OCR local associado às camadas de profundidade: `python ocr_camadas.py resultado3d --out resultado-ocr --lang por+eng` (requer Tesseract instalado). Teste: `python -m unittest -v test_ocr_camadas`. Consulte [documentação](documentos/EVOLUCAO-03.md) e [métricas](documentos/metricas-evolucao-03.json).
+OCR local associado às camadas de profundidade: `python programa/motores/ocr_camadas.py resultado3d --out resultado-ocr --lang por+eng` (requer Tesseract instalado). Teste: `python -m unittest -v test_ocr_camadas`. Consulte [documentação](documentos/EVOLUCAO-03.md) e [métricas](documentos/metricas-evolucao-03.json).
 
 ## Evolução 4 — 13/12/2026
 
@@ -45,15 +45,15 @@ Reconstrução de superfícies visíveis com triangulação que preserva camadas
 
 ## Evolução 7 — 14/12/2026
 
-[Visualizador local 3D](visualizador.html): abra arquivos PLY do OCROTA, gire a nuvem e isole figura ou fundo sem enviar dados. [Instruções e testes](documentos/EVOLUCAO-07.md).
+[Visualizador local 3D](programa/interface/visualizador.html): abra arquivos PLY do OCROTA, gire a nuvem e isole figura ou fundo sem enviar dados. [Instruções e testes](documentos/EVOLUCAO-07.md).
 
 ## Evolução 8 — 14/12/2026
 
-[Visualizador experimental de superfícies](superficies.html) com WebGL 2, validação de faces e seleção de camadas. Importação verificada; renderização aguarda homologação em dispositivo com WebGL 2. [Relatório](documentos/EVOLUCAO-08.md).
+[Visualizador experimental de superfícies](programa/interface/superficies.html) com WebGL 2, validação de faces e seleção de camadas. Importação verificada; renderização aguarda homologação em dispositivo com WebGL 2. [Relatório](documentos/EVOLUCAO-08.md).
 
 ## Evolução 9 — 14/12/2026
 
-Segmentação por continuidade de profundidade, com comparação visual, caixas e estatísticas por região: `python regioes3d.py resultado3d`. [Instruções e limites](documentos/EVOLUCAO-09.md).
+Segmentação por continuidade de profundidade, com comparação visual, caixas e estatísticas por região: `python programa/motores/regioes3d.py resultado3d`. [Instruções e limites](documentos/EVOLUCAO-09.md).
 
 ## Evolução 10 — 14/12/2026
 
@@ -77,7 +77,7 @@ Pré-processamento opcional de exposição para estéreo, por percentis ou CLAHE
 
 ## Evolução 15 — 14/12/2026
 
-Seleção automática opcional de perfil de iluminação por cobertura, com relatório de decisão. `python auto_fotometria.py esquerda.png direita.png`. [Validação e limites](documentos/EVOLUCAO-15.md).
+Seleção automática opcional de perfil de iluminação por cobertura, com relatório de decisão. `python programa/motores/auto_fotometria.py esquerda.png direita.png`. [Validação e limites](documentos/EVOLUCAO-15.md).
 
 ## Evolução 16 — 14/12/2026
 
@@ -89,7 +89,7 @@ Recuperação conservadora opcional de lacunas, preservando disparidades válida
 
 ## Evolução 18 — 14/12/2026
 
-Diagnóstico e compensação experimental de diferenças de nitidez estéreo: `python nitidez3d.py esquerda.png direita.png`. Maior cobertura sob desfoque desigual, com compromisso de precisão. [Resultados e limites](documentos/EVOLUCAO-18.md).
+Diagnóstico e compensação experimental de diferenças de nitidez estéreo: `python programa/motores/nitidez3d.py esquerda.png direita.png`. Maior cobertura sob desfoque desigual, com compromisso de precisão. [Resultados e limites](documentos/EVOLUCAO-18.md).
 
 ## Evolução 19 — 14/12/2026
 
@@ -97,11 +97,11 @@ Execução unificada dos motores locais com manifesto, cópias de entrada verifi
 
 ## Evolução 20 — 14/12/2026
 
-Interface desktop local: `python ocrota_app.py`. Configura o par estéreo e acompanha a execução do pipeline. Regressão da evolução 19 confirmada no GitHub Actions. [Instruções e validação](documentos/EVOLUCAO-20.md).
+Interface desktop local: `python programa/motores/ocrota_app.py`. Configura o par estéreo e acompanha a execução do pipeline. Regressão da evolução 19 confirmada no GitHub Actions. [Instruções e validação](documentos/EVOLUCAO-20.md).
 
 ## Evolução 21 — 14/12/2026
 
-Visualizador desktop nativo de pontos: `python visualizador_local.py modelo.ply`, também acessível pela interface principal. Sem dependência de WebGL. [Validação e limites](documentos/EVOLUCAO-21.md).
+Visualizador desktop nativo de pontos: `python programa/motores/visualizador_local.py modelo.ply`, também acessível pela interface principal. Sem dependência de WebGL. [Validação e limites](documentos/EVOLUCAO-21.md).
 
 ## Evolução 22 — 14/12/2026
 
@@ -113,7 +113,7 @@ Histórico de medições A–B e exportação JSON/CSV com identificação SHA-2
 
 ## Evolução 24 — 14/12/2026
 
-Superfícies triangulares em janela desktop CPU com z-buffer, filtros e rotação: `python superficies_local.py malha.ply`. [Validação e limites](documentos/EVOLUCAO-24.md).
+Superfícies triangulares em janela desktop CPU com z-buffer, filtros e rotação: `python programa/motores/superficies_local.py malha.ply`. [Validação e limites](documentos/EVOLUCAO-24.md).
 
 ## Evolução 25 — 14/12/2026
 
@@ -129,11 +129,11 @@ Exploração e exportação interativa de regiões geométricas visíveis, com p
 
 ## Evolução 28 — 14/12/2026
 
-Diagnóstico preventivo de alinhamento e direção do par estéreo. `python diagnostico_estereo.py esquerda.png direita.png --out diagnostico` ou `--strict-stereo` no pipeline. [Validação e limites](documentos/EVOLUCAO-28.md).
+Diagnóstico preventivo de alinhamento e direção do par estéreo. `python programa/motores/diagnostico_estereo.py esquerda.png direita.png --out diagnostico` ou `--strict-stereo` no pipeline. [Validação e limites](documentos/EVOLUCAO-28.md).
 
 ## Evolução 29 — 14/12/2026
 
-Correção opcional de translação vertical inteira com pós-verificação e recorte comum: `python alinhamento_estereo.py esquerda.png direita.png --out par-alinhado`. [Validação e limites](documentos/EVOLUCAO-29.md).
+Correção opcional de translação vertical inteira com pós-verificação e recorte comum: `python programa/motores/alinhamento_estereo.py esquerda.png direita.png --out par-alinhado`. [Validação e limites](documentos/EVOLUCAO-29.md).
 
 ## Evolução 30 — 15/12/2026
 
@@ -146,3 +146,7 @@ Distribuição Windows portátil experimental via PyInstaller. O [workflow Windo
 ## Evolução 32 — 15/12/2026
 
 Correção do teste de caminhos Windows, validação da janela real e exportação de regiões no pacote congelado. [Detalhes e limitações](documentos/EVOLUCAO-32.md).
+
+## Organização interna — PTSA
+
+`programa/motores/` concentra os módulos Python; `programa/interface/` contém visualizadores HTML; `programa/testes/` contém regressões; `programa/ferramentas/` contém builds, benchmarks e validação. Para desenvolvimento, defina PYTHONPATH com os três diretórios Python (separador `;` no Windows e `:` no Linux) antes dos comandos de teste. A raiz mantém index, instalador oficial quando aprovado, documentação e requisitos.
