@@ -15,7 +15,7 @@ New-Item -ItemType Directory -Force $logs | Out-Null
 
 function Build-Setup([string]$Version, [string]$Name) {
     Set-Content -LiteralPath (Join-Path $payload 'package-version.txt') -Value $Version -Encoding ascii
-    & $compiler "/DPackageVersion=$Version" "/DOutputFile=$Name" 'instaladores\ocrota.iss'
+    & $compiler "/DPackageVersion=$Version" "/DOutputFile=$Name" 'instaladores\ocrota.iss' | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "ISCC failed: $Version" }
     $file = Join-Path $root "dist\installer\$Name.exe"
     if (-not (Test-Path $file -PathType Leaf)) { throw "Missing installer: $file" }
