@@ -479,6 +479,51 @@
       ],
       "rule": "Preservar contagem e direção dos padrões, separar acabamento de pigmento, usar densidade geométrica e frequências progressivas, informar resolução realmente produzida e não confundir síntese com detalhe observado.",
       "status": "candidate_rule"
+    },
+    {
+      "id": "studio_v18",
+      "type": "episode",
+      "label": "Identidade do material, escala física, superfícies independentes e luz coerente",
+      "status": "partial",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/877d140641a3f72d0d1beed278fe332fca1a085c/docs/TEXTURAS_V18_SUPERFICIES.md",
+      "metrics": {
+        "active_material_candidates": 10,
+        "verified_local_maps": 60,
+        "stone_prior": 5,
+        "stone_new_candidates": 2,
+        "stone_quarantined": 2,
+        "local_checks": 5,
+        "nominal_board_width_m": 0.1,
+        "nominal_totem_height_m": 2.85,
+        "full_object_renders": 16,
+        "detail_panels": 12
+      },
+      "limits": "Feedback do usuário rejeita V17 como madeira, favorece argila. Novas receitas candidatas ainda não homologadas; apenas 512px; renders CPU independentes. Fogo estático, refração de tela aproximada; efeito no WebGL e instalador pendentes."
+    },
+    {
+      "id": "material_identity",
+      "type": "lesson",
+      "label": "Qualidade visual não equivale a identidade do material",
+      "tags": [
+        "texture",
+        "patterns",
+        "qa"
+      ],
+      "rule": "Se usuário identificar argila em receita de madeira, rejeitar rótulo madeira, preservar evidência e reaproveitar separadamente como argila/lama; não apagar versões.",
+      "status": "candidate_rule"
+    },
+    {
+      "id": "metric_surface",
+      "type": "lesson",
+      "label": "Superfície deve respeitar escala física e limites geométricos",
+      "tags": [
+        "texture",
+        "geometry",
+        "patterns",
+        "lighting"
+      ],
+      "rule": "Medir dimensão e largura do padrão em unidades físicas, atribuir materiais por face ou seção, separar material óptico e efeitos de fogo, usar a mesma direção para sombra e iluminação; excluir recortes contaminados.",
+      "status": "candidate_rule"
     }
   ],
   "edges": [
@@ -756,6 +801,36 @@
       "from": "multiscale_surface",
       "to": "period",
       "relation": "informs"
+    },
+    {
+      "from": "studio_v17",
+      "to": "studio_v18",
+      "relation": "before"
+    },
+    {
+      "from": "studio_v18",
+      "to": "material_identity",
+      "relation": "supports"
+    },
+    {
+      "from": "studio_v18",
+      "to": "metric_surface",
+      "relation": "supports"
+    },
+    {
+      "from": "material_identity",
+      "to": "gate",
+      "relation": "requires"
+    },
+    {
+      "from": "metric_surface",
+      "to": "multiscale_surface",
+      "relation": "informs"
+    },
+    {
+      "from": "metric_surface",
+      "to": "shadow",
+      "relation": "requires"
     }
   ],
   "training_status": "experience_graph_persisted_no_neural_weights_updated",
