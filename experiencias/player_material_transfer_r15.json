@@ -1,0 +1,67 @@
+{
+  "schema": "player.material.transfer/1",
+  "date": "2026-12-16",
+  "status": "partial",
+  "user_feedback": "R14 rotation distorted pillar; wooden back must reuse extracted wood; goal is transferable texture tools, not image cutouts.",
+  "methods": [
+    "reviewed material-only patches",
+    "perspective and cylinder rectification",
+    "OTA reviewed ROI",
+    "MRC pattern measurements",
+    "OCROTA sphere deprojection",
+    "mirror periodization",
+    "broad-shading attenuation",
+    "seeded spectral residual",
+    "material-space UV sampling",
+    "separate parametric meshes",
+    "receiver shadow map"
+  ],
+  "materials": [
+    "wood",
+    "metal",
+    "carved stone",
+    "Celtic ornament",
+    "turquoise sample",
+    "flame palette"
+  ],
+  "additional_materials": [
+    "wood",
+    "brick",
+    "concrete",
+    "metal",
+    "fabric",
+    "stone",
+    "ground",
+    "tiles"
+  ],
+  "maps": [
+    "color_estimate",
+    "normal_estimate",
+    "height_estimate",
+    "roughness_prior",
+    "metallic_prior"
+  ],
+  "map_size": 512,
+  "tests_passed": 8,
+  "mesh_triangles": {
+    "shield": 712320,
+    "pillar": 155544,
+    "altar": 324432,
+    "cabinet": 308220
+  },
+  "limitations": [
+    "not full reproduction of fourteen panels",
+    "reference-conditioned, mirror symmetry, estimated channels",
+    "vertex color and height preview, no full PBR shader, UV export or topology certification",
+    "turquoise sample small; flame palette not physical material; procedural spatial particles",
+    "rear inferred",
+    "CIS not executed; Studio renderer inherited, not separate application run",
+    "desktop/installer/GEP integration pending; no neural training"
+  ],
+  "blobs": {
+    "material": "de9ef79ab21d4b8104c62926a0e9fb33c5b4a9c1",
+    "mesh": "e570421eb0ab3ef4989e9b6c3b8602ffbdc3383d",
+    "tests": "80193d1a74745ac010808c75cdde05c407242004",
+    "renderer": "4cbd50f4893ad0f82b9980a92bb74c6eb51a83b5"
+  }
+}

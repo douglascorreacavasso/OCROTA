@@ -19,7 +19,8 @@
     "r12_perception",
     "studio_v12_guided",
     "r13_volume",
-    "r14_class_volume"
+    "r14_class_volume",
+    "r15_material_transfer"
   ],
   "nodes": [
     {
@@ -574,6 +575,21 @@
         "fx_outside_solid": 1609
       },
       "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/e1c10d9ed1315ea47e591b83e1712c9b1b5e76bb/experiencias/player_class_volume_r14.json"
+    },
+    {
+      "id": "r15_material_transfer",
+      "type": "experiment",
+      "label": "R15 · materiais reutilizáveis e UV",
+      "status": "partial",
+      "detail": "Separação material/forma. Madeira aplicada nas duas faces e caixas; pilar de revolução, base e capitel independentes. 6 amostras/efeitos e 8 materiais históricos transferidos. Mapas estimados, não PBR medido. Sem homologação integral. Deprojeção de esfera e cilindro; aplicar textura no espaço do material, não em uma silhueta deformada. Funções históricas executadas localmente, não aplicativo completo.",
+      "metrics": {
+        "map_size": 512,
+        "samples_effects": 6,
+        "prior_materials": 8,
+        "tests_passed": 8,
+        "mixed_objects": 2
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/437ab8a276e2498698d1b3f28a9f54998b3a05de/experiencias/player_material_transfer_r15.json"
     }
   ],
   "edges": [
@@ -1091,6 +1107,41 @@
       "source": "ocrota",
       "target": "r14_class_volume",
       "relation": "informs"
+    },
+    {
+      "source": "r14_class_volume",
+      "target": "r15_material_transfer",
+      "relation": "informs"
+    },
+    {
+      "source": "r51",
+      "target": "r15_material_transfer",
+      "relation": "informs"
+    },
+    {
+      "source": "ota",
+      "target": "r15_material_transfer",
+      "relation": "informs"
+    },
+    {
+      "source": "ocrota",
+      "target": "r15_material_transfer",
+      "relation": "informs"
+    },
+    {
+      "source": "mrc",
+      "target": "r15_material_transfer",
+      "relation": "informs"
+    },
+    {
+      "source": "studio",
+      "target": "r15_material_transfer",
+      "relation": "informs"
+    },
+    {
+      "source": "guard",
+      "target": "r15_material_transfer",
+      "relation": "constrains"
     }
   ]
 }
