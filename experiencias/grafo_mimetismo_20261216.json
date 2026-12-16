@@ -273,6 +273,42 @@
         "mean_shade_delta": 0.04869672298431396
       },
       "limits": "Geometria e albedo estimado preservados; receptor hipotético; nenhum teste independente de fidelidade ou viewport."
+    },
+    {
+      "id": "studio_v12",
+      "type": "episode",
+      "label": "Contorno em sombra, inclinação, emissão e partículas separadas",
+      "status": "partial",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/62094cadfb76d6b68c7494a9f583ad6962a6c27b/docs/MIMETISMO_V12_LUZ_EMISSAO.md",
+      "metrics": {
+        "tests_passed": 5,
+        "objects_reprocessed": 4,
+        "triangles": 121972,
+        "added_solid_pixels": [
+          3237,
+          3336,
+          102,
+          442
+        ],
+        "emission_candidate_pixels": 1249
+      },
+      "limits": "Guias manuais, luz ambígua em 2 de 3 sólidos, 2.5D, sem validação independente ou integração ao viewport."
+    },
+    {
+      "id": "emission",
+      "type": "lesson",
+      "label": "Emissão e partículas não são volume opaco",
+      "tags": [
+        "emission",
+        "shadow",
+        "texture",
+        "ota",
+        "mrc",
+        "ocrota",
+        "player"
+      ],
+      "rule": "Separar máscara opaca e camada emissiva translúcida; não converter partículas em faces ou sombras opacas. Não tratar pixel escuro como fundo sem suporte geométrico.",
+      "status": "candidate_rule"
     }
   ],
   "edges": [
@@ -420,6 +456,31 @@
       "from": "studio_v11",
       "to": "gate",
       "relation": "warns"
+    },
+    {
+      "from": "studio_v11",
+      "to": "studio_v12",
+      "relation": "before"
+    },
+    {
+      "from": "studio_v12",
+      "to": "curves",
+      "relation": "supports"
+    },
+    {
+      "from": "studio_v12",
+      "to": "shadow",
+      "relation": "supports"
+    },
+    {
+      "from": "studio_v12",
+      "to": "emission",
+      "relation": "supports"
+    },
+    {
+      "from": "emission",
+      "to": "gate",
+      "relation": "requires"
     }
   ],
   "training_status": "experience_graph_persisted_no_neural_weights_updated",
