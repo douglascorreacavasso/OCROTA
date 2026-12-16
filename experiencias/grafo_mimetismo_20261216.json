@@ -309,6 +309,49 @@
       ],
       "rule": "Separar máscara opaca e camada emissiva translúcida; não converter partículas em faces ou sombras opacas. Não tratar pixel escuro como fundo sem suporte geométrico.",
       "status": "candidate_rule"
+    },
+    {
+      "id": "studio_v13",
+      "type": "episode",
+      "label": "Rastreio subespecializado: matriz de bordas, tensor de linhas, emissão e 36 hipóteses de luz",
+      "status": "partial",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/fa730aa0fd10ee2fe622ba1ab9bd1f62f477dc01/docs/MIMETISMO_V13_RASTREIOS.md",
+      "metrics": {
+        "tests_passed": 5,
+        "objects_reprocessed": 4,
+        "triangles": 121559,
+        "light_ambiguous": 3,
+        "particle_candidate_pixels": 501,
+        "edge_pairs": [
+          [
+            0.146971315,
+            0.171331823
+          ],
+          [
+            0.791467011,
+            1.084860563
+          ],
+          [
+            0.174907148,
+            0.242770806
+          ]
+        ]
+      },
+      "limits": "Sementes manuais V12; candidato de contorno livre gerou entalhes; discos usam ajuste elíptico; emissão combinada com V12; sem máscara verdadeira ou validação de luz, sem integração viewport."
+    },
+    {
+      "id": "tracking_specialists",
+      "type": "lesson",
+      "label": "Rastreios especializados com matriz e rejeição",
+      "tags": [
+        "curves",
+        "patterns",
+        "lighting",
+        "emission",
+        "qa"
+      ],
+      "rule": "Usar matriz local de evidência e custo por classe; limitar desvios; registrar incerteza; não promover ganho local a fidelidade integral.",
+      "status": "candidate_rule"
     }
   ],
   "edges": [
@@ -479,6 +522,31 @@
     },
     {
       "from": "emission",
+      "to": "gate",
+      "relation": "requires"
+    },
+    {
+      "from": "studio_v12",
+      "to": "studio_v13",
+      "relation": "before"
+    },
+    {
+      "from": "studio_v13",
+      "to": "tracking_specialists",
+      "relation": "supports"
+    },
+    {
+      "from": "studio_v13",
+      "to": "shadow",
+      "relation": "warns"
+    },
+    {
+      "from": "studio_v13",
+      "to": "emission",
+      "relation": "supports"
+    },
+    {
+      "from": "tracking_specialists",
       "to": "gate",
       "relation": "requires"
     }
