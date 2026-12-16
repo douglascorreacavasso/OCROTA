@@ -1,0 +1,248 @@
+{
+  "schema": "development.learning.graph/1",
+  "id": "player-materials-r1-r51",
+  "recorded": "2026-12-16",
+  "owner": "OCROTA",
+  "scope": "Experiências de desenvolvimento; evidências históricas reportadas, sem novo treino de pesos.",
+  "neural_weights_updated": false,
+  "focus": [
+    "ocrota",
+    "r4",
+    "seam",
+    "r51",
+    "guard"
+  ],
+  "nodes": [
+    {
+      "id": "project",
+      "type": "project",
+      "label": "PLAYER · evolução de malhas e materiais",
+      "status": "partial",
+      "detail": "14 painéis fornecidos pelo usuário; bateria de aprovação limitada às oito esferas R5.1. Demais objetos e funcionalidades permanecem abertos."
+    },
+    {
+      "id": "r1",
+      "type": "experiment",
+      "label": "R1 · referência 32×32",
+      "status": "rejected",
+      "detail": "60 recortes, 360 mapas estimados, nenhum idêntico; perda de resolução, sombras embutidas.",
+      "metrics": {
+        "crops": 60,
+        "maps": 360,
+        "ssim_mean": 0.6338,
+        "mae_rgb": 11.7579
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/d4d5827a45e2a650295bddee4507129440bacd56/documentos/PLAYER_BENCHMARK_MIMETISMO_VISUAL_R1.md"
+    },
+    {
+      "id": "r2",
+      "type": "experiment",
+      "label": "R2 · procedural",
+      "status": "rejected",
+      "detail": "13 recortes, 468 variantes; receitas genéricas, sem reprodução fiel das estruturas.",
+      "metrics": {
+        "crops": 13,
+        "variants": 468,
+        "ssim_mean": 0.24649,
+        "mae_rgb": 30.5516
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/74e248f815c7427ef0188999e208bbd2df657bfa/documentos/PLAYER_BENCHMARK_MIMETISMO_VISUAL_R1.md"
+    },
+    {
+      "id": "r3",
+      "type": "experiment",
+      "label": "R3 · OTA",
+      "status": "rejected",
+      "detail": "GrabCut em 60 regiões: 30 com cobertura abaixo de 15%; máscara de objeto não é máscara de material. Síntese espectral melhorou estatísticas, piorou posição dos detalhes.",
+      "metrics": {
+        "crops": 60,
+        "low_coverage": 30,
+        "median_coverage": 0.181,
+        "comparison_n": 11,
+        "gradient_error_before": 6.3513,
+        "gradient_error_after": 1.4124,
+        "pixel_mae_before": 9.2038,
+        "pixel_mae_after": 30.337
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/ff3756567a761ff2d176266f0276015660620470/documentos/PLAYER_OTA_MIMETISMO_R3.md"
+    },
+    {
+      "id": "ota",
+      "type": "method",
+      "label": "OTA · observação nativa",
+      "status": "partial",
+      "detail": "ROI revisada, quantis e orientação; não inferir material físico ou profundidade métrica.",
+      "source": "https://github.com/douglascorreacavasso/OTA/blob/d3a4c462c01668f8b63535063094b5f615eeb632/ota/surface_observation.py"
+    },
+    {
+      "id": "ocrota",
+      "type": "method",
+      "label": "OCROTA · deprojeção",
+      "status": "partial",
+      "detail": "Curvatura esférica assumida e observação da superfície; sem calibração, profundidade não medida.",
+      "source": "https://github.com/douglascorreacavasso/OCROTA/blob/ec7725ae7d513edd514b9a59397542455f54d026/programa/motores/material_curvature.py"
+    },
+    {
+      "id": "mrc",
+      "type": "method",
+      "label": "MRC · padrões",
+      "status": "partial",
+      "detail": "Autocorrelação, direção, periodicidade; harmônicos podem confundir frequência fundamental.",
+      "source": "https://github.com/douglascorreacavasso/MRC/blob/2dd8a29d1cc51da90e77254dd5967c7002586b3e/programa/ferramentas/padroes_textura.py"
+    },
+    {
+      "id": "r4",
+      "type": "experiment",
+      "label": "R4 · duas camadas",
+      "status": "rejected",
+      "detail": "8 esferas; 7.835 candidatos; índice combinado melhorou em 6/8, MAE piorou. Faltavam luz, sombra e relevo local.",
+      "metrics": {
+        "candidates": 7835,
+        "improved": 6,
+        "total": 8,
+        "mae_before": 18.6943,
+        "mae_after": 19.2724,
+        "ssim_before": 0.26918,
+        "ssim_after": 0.28351
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/162ac7f1ee5be95855b27e0623f4799216c7520f/documentos/PLAYER_OCROTA_MRC_R4.md"
+    },
+    {
+      "id": "studio",
+      "type": "method",
+      "label": "Studio Games · baseline V8",
+      "status": "partial",
+      "detail": "Cascata de resíduos e deslocamento radial, código reutilizado; mesma vista e referência condicionada, não geração independente.",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/42081883c846576241043757362121f45aa7165c/docs/MIMETISMO_V8_CASCATA.md"
+    },
+    {
+      "id": "r5",
+      "type": "experiment",
+      "label": "R5 · luz, sombra e relevo",
+      "status": "partial",
+      "detail": "8 esferas; normais geométricas, autossombra e relevo local, 5 passagens; comparação ajustada sobre a própria vista.",
+      "metrics": {
+        "materials": 8,
+        "mae_r4": 19.929839,
+        "mae_studio": 4.02657,
+        "mae_r5": 1.777389,
+        "ssim_r5": 0.991045,
+        "triangles": 1287936,
+        "brick_triangles": 261120
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/c3ea368a6d71cca95cf5345c5826fb2a029f0872/documentos/PLAYER_RELIEF_R5.md"
+    },
+    {
+      "id": "seam",
+      "type": "failure",
+      "label": "Faixa lateral",
+      "status": "corrected",
+      "detail": "Dobra espelhada ±1,36 rad; amostras rasantes geravam descontinuidade. Corrigir apenas faixa angular, não apagar detalhes centrais."
+    },
+    {
+      "id": "r51",
+      "type": "checkpoint",
+      "label": "R5.1 · malhas",
+      "status": "conditional_user_approval",
+      "detail": "Aprovação visual do usuário condicionada à correção lateral; correção aplicada. Não é certificação integral, física ou de superfícies ocultas.",
+      "metrics": {
+        "materials": 8,
+        "tests_reported_passed": 10,
+        "seam_gradient_reduction": 0.9097,
+        "observed_kept_max_change": 0
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/2b1174bdcf0bc7b82a33c59bac8da1f557add934/documentos/PLAYER_R5_1_CHECKPOINT_MALHAS.md"
+    },
+    {
+      "id": "guard",
+      "type": "rule",
+      "label": "Preservar checkpoint",
+      "status": "active",
+      "detail": "Não substituir o R5.1 sem testes de regressão. Não misturar métricas de mesma vista com certificação 3D; guardar falhas e resultados negativos."
+    },
+    {
+      "id": "next",
+      "type": "task",
+      "label": "Demais bancadas",
+      "status": "pending",
+      "detail": "Auditar execução real de física, NPC, animação, exportação, persistência, iluminação de cena, integração de motores e instalador. Validar em separado."
+    }
+  ],
+  "edges": [
+    {
+      "source": "project",
+      "target": "r1",
+      "relation": "contains"
+    },
+    {
+      "source": "r1",
+      "target": "r2",
+      "relation": "led_to"
+    },
+    {
+      "source": "r2",
+      "target": "r3",
+      "relation": "led_to"
+    },
+    {
+      "source": "ota",
+      "target": "r3",
+      "relation": "contributed_to"
+    },
+    {
+      "source": "r3",
+      "target": "r4",
+      "relation": "led_to"
+    },
+    {
+      "source": "ocrota",
+      "target": "r4",
+      "relation": "contributed_to"
+    },
+    {
+      "source": "mrc",
+      "target": "r4",
+      "relation": "contributed_to"
+    },
+    {
+      "source": "r4",
+      "target": "r5",
+      "relation": "led_to"
+    },
+    {
+      "source": "studio",
+      "target": "r5",
+      "relation": "baseline_for"
+    },
+    {
+      "source": "r5",
+      "target": "seam",
+      "relation": "revealed"
+    },
+    {
+      "source": "seam",
+      "target": "r51",
+      "relation": "corrected_by"
+    },
+    {
+      "source": "r5",
+      "target": "r51",
+      "relation": "refined_by"
+    },
+    {
+      "source": "r51",
+      "target": "guard",
+      "relation": "protected_by"
+    },
+    {
+      "source": "guard",
+      "target": "next",
+      "relation": "constrains"
+    },
+    {
+      "source": "project",
+      "target": "next",
+      "relation": "contains"
+    }
+  ]
+}
