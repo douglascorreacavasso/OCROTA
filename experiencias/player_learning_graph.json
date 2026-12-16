@@ -3,14 +3,19 @@
   "id": "player-materials-r1-r51",
   "recorded": "2026-12-16",
   "owner": "OCROTA",
-  "scope": "Experiências de desenvolvimento; evidências históricas reportadas, sem novo treino de pesos.",
+  "scope": "Retrospectiva R1–R5.1 e Studio V3–V11, arquitetura e física do PLAYER, resultados históricos por caso; não treino neural. Foco local: Deprojeção e geometria; períodos e relevo são hipóteses, profundidade não medida. R4 executado com módulo OCROTA.",
   "neural_weights_updated": false,
   "focus": [
     "ocrota",
     "r4",
     "seam",
     "r51",
-    "guard"
+    "guard",
+    "r5",
+    "curves",
+    "depth",
+    "lesson_seam",
+    "historical_cases"
   ],
   "nodes": [
     {
@@ -166,6 +171,338 @@
       "label": "Demais bancadas",
       "status": "pending",
       "detail": "Auditar execução real de física, NPC, animação, exportação, persistência, iluminação de cena, integração de motores e instalador. Validar em separado."
+    },
+    {
+      "id": "physics_sensor_sweep",
+      "type": "experiment",
+      "label": "Física 3D · sensores contínuos",
+      "status": "corrected",
+      "detail": "Sensores de moedas, perigos e chegada agora seguem segmentos reais do deslocamento AABB, sem atravessar obstáculos. Temporizador não fica suspenso por respawn. Testes locais V8; sem dinâmica de corpos rotativos ou validação visual.",
+      "metrics": {
+        "crossing_scenarios": 500,
+        "new_checks": 1010,
+        "world_checks": 173,
+        "contact_checks": 320
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/8f93a8b5acb12610ccffaaad4b3158ff46b89a3a/documentos/PLAYER_FISICA_SENSORES.md"
+    },
+    {
+      "id": "studio_v3",
+      "type": "episode",
+      "label": "Receitas procedurais e calibração",
+      "status": "rejected",
+      "detail": "Mesmas referências; não mede geometria. · Métricas históricas: {\"mean_rgb_mae\":[34.8,33.31,25.06],\"materials\":8,\"reference_images\":14}",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/9bd616d86bf781fd2639b230caa2b2eae2df0630/docs/reference-mimicry-benchmark.json",
+      "metrics": {
+        "materials": 8,
+        "reference_images": 14
+      }
+    },
+    {
+      "id": "studio_v5",
+      "type": "episode",
+      "label": "OTA: bandas e orientação",
+      "status": "rejected",
+      "detail": "V5 reduz erro de cor, mas piora bordas em relação a V4. · Métricas históricas: {\"mean_rgb_mae\":[24.85,32.775,22.734],\"band_relative_error\":[0.349,0.197,0.356],\"edge_relative_error\":[0.273,0.18,0.461]}",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/304f1c5eb14ae36f8184720740426a986dc7e097/docs/reference-ota-v5.json"
+    },
+    {
+      "id": "studio_v7",
+      "type": "episode",
+      "label": "OCROTA + MRC e relevo radial",
+      "status": "partial",
+      "detail": "Reutilização de pixels; hipótese esférica; sem validação independente. · Métricas históricas: {\"mean_rgb_mae\":[22.7325,14.475,6.3825],\"maps\":48}",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/0618baa3a1d8f2cafc4d99a8b94a4b3888a0024d/docs/reference-ocrota-mrc-v7.json",
+      "metrics": {
+        "maps": 48
+      }
+    },
+    {
+      "id": "studio_v8",
+      "type": "episode",
+      "label": "Três camadas residuais",
+      "status": "partial",
+      "detail": "Superfície 2.5D; sem confirmação do verso. · Métricas históricas: {\"mean_rgb_mae\":[6.20177,5.41478,4.44761,3.88084],\"crops\":25}",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/42081883c846576241043757362121f45aa7165c/docs/MIMETISMO_V8_CASCATA.md",
+      "metrics": {
+        "crops": 25
+      }
+    },
+    {
+      "id": "studio_v9",
+      "type": "episode",
+      "label": "Curvas, normais e sombra dinâmica",
+      "status": "partial",
+      "detail": "Resposta à luz não equivale a fidelidade; relatório histórico. · Métricas históricas: {\"objects\":25,\"triangles\":620800,\"relight_responses\":25,\"mean_rgb_light_difference\":18.8547,\"self_shadow_contribution\":0.5343,\"tests_passed\":3}",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/95552db8a23bd424290c02e0670363d93313e509/docs/MIMETISMO_V9_CURVAS_SOMBRAS.md",
+      "metrics": {
+        "objects": 25,
+        "triangles": 620800,
+        "relight_responses": 25,
+        "mean_rgb_light_difference": 18.8547,
+        "self_shadow_contribution": 0.5343,
+        "tests_passed": 3
+      }
+    },
+    {
+      "id": "feedback",
+      "type": "feedback",
+      "label": "Feedback do usuário: curvas e sombreamento falham; V7 avaliada visualmente em 80–90%",
+      "status": "partial",
+      "detail": "Avaliação visual, não medida de fidelidade; V9 recebeu pedido de continuidade, não aprovação integral."
+    },
+    {
+      "id": "curves",
+      "type": "lesson",
+      "label": "Curvas e contornos",
+      "status": "pending",
+      "detail": "Preservar furos, contorno subpixel e continuidade de tangentes; auditar silhueta separadamente. · Tags: curves, geometry, ocrota"
+    },
+    {
+      "id": "shadow",
+      "type": "lesson",
+      "label": "Sombra não é pigmentação",
+      "status": "pending",
+      "detail": "Separar albedo, normais, altura, luz e oclusão; testar luz invertida. · Tags: shadow, lighting, mrc, ota"
+    },
+    {
+      "id": "period",
+      "type": "lesson",
+      "label": "Periodicidade fundamental",
+      "status": "pending",
+      "detail": "Testar harmônicos e sub-harmônicos antes de fixar repetição. · Tags: pattern, texture, mrc"
+    },
+    {
+      "id": "lesson_seam",
+      "type": "lesson",
+      "label": "Emendas e faixa rasante",
+      "status": "pending",
+      "detail": "Refinar só faixa defeituosa, preservar amostra observada e marcar área estimada. · Tags: texture, geometry, player"
+    },
+    {
+      "id": "cascade",
+      "type": "lesson",
+      "label": "Cascata com checkpoints",
+      "status": "pending",
+      "detail": "Cada motor consome saída anterior; rejeitar regressão estrutural mesmo com ganho RGB. · Tags: cascade, cis, studio"
+    },
+    {
+      "id": "depth",
+      "type": "lesson",
+      "label": "Profundidade desconhecida",
+      "status": "pending",
+      "detail": "Separar prior geométrico de profundidade medida; verso desconhecido continua desconhecido. · Tags: depth, ocrota, ota"
+    },
+    {
+      "id": "gate",
+      "type": "lesson",
+      "label": "Homologação multivariada",
+      "status": "pending",
+      "detail": "Exigir métricas independentes de geometria, sombra, borda e aparência; teste ausente bloqueia promoção. · Tags: qa, studio, player"
+    },
+    {
+      "id": "studio_v10",
+      "type": "episode",
+      "label": "Alcance de sombra dependente de geometria e resolução",
+      "status": "partial",
+      "detail": "Candidato offline, mesmos campos de altura; sem verdade de referência para sombras reais. · Métricas históricas: {\"tests_passed\":3,\"objects_reprocessed\":25,\"mean_shadow_delta\":0.053768955990672114}",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/e123c0e30dc39c136ccf0907d10c412f208aac9b/docs/MIMETISMO_V10_SOMBRAS.md",
+      "metrics": {
+        "tests_passed": 3,
+        "objects_reprocessed": 25,
+        "mean_shadow_delta": 0.053768955990672114
+      }
+    },
+    {
+      "id": "studio_v11",
+      "type": "episode",
+      "label": "Iluminação de área, oclusão local e receptor de sombras",
+      "status": "partial",
+      "detail": "Geometria e albedo estimado preservados; receptor hipotético; nenhum teste independente de fidelidade ou viewport. · Métricas históricas: {\"tests_passed\":4,\"objects_reprocessed\":25,\"objects_with_receiver_shadow\":24,\"objects_with_ao\":25,\"mean_shade_delta\":0.04869672298431396}",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/c96158d22ef4282bb77164cd273eb20e054f2e17/docs/MIMETISMO_V11_LUZ.md",
+      "metrics": {
+        "tests_passed": 4,
+        "objects_reprocessed": 25,
+        "objects_with_receiver_shadow": 24,
+        "objects_with_ao": 25,
+        "mean_shade_delta": 0.04869672298431396
+      }
+    },
+    {
+      "id": "historical_cases",
+      "type": "evidence",
+      "label": "Evidências individuais R1–R5",
+      "status": "active",
+      "detail": "102 linhas de evidência em cinco tabelas; 60 recortes R1/OTA, 13 receitas R2, 13 amostras R3, 8 casos R4, 8 R5. São linhas de etapas diferentes, não objetos únicos; resultados rejeitados e aceitos apenas por índice preservados.",
+      "metrics": {
+        "rows": 102,
+        "reference_crops": 60,
+        "procedural_cases": 13,
+        "ota_patches": 13,
+        "r4_materials": 8,
+        "r5_materials": 8
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_texture_evidence_r1_r51.json"
+    },
+    {
+      "id": "material_brick",
+      "type": "material_experience",
+      "label": "Material · brick",
+      "status": "partial",
+      "detail": "R4: gate composto aceitou candidato; sem homologação. Períodos MRC alvo [29,49]; R5: período em outra resolução [58,99], profundidade relativa 0.45; comparação mesma vista, não material físico medido.",
+      "metrics": {
+        "r4_mae": 16.29535,
+        "studio_mae": 4.513916,
+        "r5_mae": 1.803591,
+        "r5_ssim": 0.986262,
+        "triangles": 261120,
+        "shadowed_fraction": 0.275454
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_texture_evidence_r1_r51.json"
+    },
+    {
+      "id": "material_concrete",
+      "type": "material_experience",
+      "label": "Material · concrete",
+      "status": "partial",
+      "detail": "R4: gate composto rejeitou candidato; sem homologação. Períodos MRC alvo [null,38]; R5: período em outra resolução [null,75], profundidade relativa 0.45; comparação mesma vista, não material físico medido.",
+      "metrics": {
+        "r4_mae": 11.368642,
+        "studio_mae": 2.168195,
+        "r5_mae": 0.749891,
+        "r5_ssim": 0.995446,
+        "triangles": 146688,
+        "shadowed_fraction": 0.216408
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_texture_evidence_r1_r51.json"
+    },
+    {
+      "id": "material_fabric",
+      "type": "material_experience",
+      "label": "Material · fabric",
+      "status": "partial",
+      "detail": "R4: gate composto rejeitou candidato; sem homologação. Períodos MRC alvo [7,6]; R5: período em outra resolução [14,12], profundidade relativa 0.45; comparação mesma vista, não material físico medido.",
+      "metrics": {
+        "r4_mae": 29.384905,
+        "studio_mae": 8.051845,
+        "r5_mae": 2.874427,
+        "r5_ssim": 0.991359,
+        "triangles": 146688,
+        "shadowed_fraction": 0.217025
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_texture_evidence_r1_r51.json"
+    },
+    {
+      "id": "material_ground",
+      "type": "material_experience",
+      "label": "Material · ground",
+      "status": "partial",
+      "detail": "R4: gate composto aceitou candidato; sem homologação. Períodos MRC alvo [null,null]; R5: período em outra resolução [null,null], profundidade relativa 0.45; comparação mesma vista, não material físico medido.",
+      "metrics": {
+        "r4_mae": 20.440897,
+        "studio_mae": 3.311395,
+        "r5_mae": 1.53007,
+        "r5_ssim": 0.992046,
+        "triangles": 146688,
+        "shadowed_fraction": 0.227048
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_texture_evidence_r1_r51.json"
+    },
+    {
+      "id": "material_metal",
+      "type": "material_experience",
+      "label": "Material · metal",
+      "status": "partial",
+      "detail": "R4: gate composto aceitou candidato; sem homologação. Períodos MRC alvo [6,null]; R5: período em outra resolução [40,74], profundidade relativa 0.45; comparação mesma vista, não material físico medido.",
+      "metrics": {
+        "r4_mae": 24.265335,
+        "studio_mae": 3.759005,
+        "r5_mae": 2.626337,
+        "r5_ssim": 0.984322,
+        "triangles": 146688,
+        "shadowed_fraction": 0.213063
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_texture_evidence_r1_r51.json"
+    },
+    {
+      "id": "material_stone",
+      "type": "material_experience",
+      "label": "Material · stone",
+      "status": "partial",
+      "detail": "R4: gate composto aceitou candidato; sem homologação. Períodos MRC alvo [25,61]; R5: período em outra resolução [25,71], profundidade relativa 0.45; comparação mesma vista, não material físico medido.",
+      "metrics": {
+        "r4_mae": 24.73854,
+        "studio_mae": 4.63938,
+        "r5_mae": 2.435876,
+        "r5_ssim": 0.990138,
+        "triangles": 146688,
+        "shadowed_fraction": 0.258727
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_texture_evidence_r1_r51.json"
+    },
+    {
+      "id": "material_tiles",
+      "type": "material_experience",
+      "label": "Material · tiles",
+      "status": "partial",
+      "detail": "R4: gate composto aceitou candidato; sem homologação. Períodos MRC alvo [61,5]; R5: período em outra resolução [12,13], profundidade relativa 0.45; comparação mesma vista, não material físico medido.",
+      "metrics": {
+        "r4_mae": 19.967038,
+        "studio_mae": 3.611166,
+        "r5_mae": 1.507422,
+        "r5_ssim": 0.993298,
+        "triangles": 146688,
+        "shadowed_fraction": 0.2259
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_texture_evidence_r1_r51.json"
+    },
+    {
+      "id": "material_wood",
+      "type": "material_experience",
+      "label": "Material · wood",
+      "status": "partial",
+      "detail": "R4: gate composto aceitou candidato; sem homologação. Períodos MRC alvo [null,38]; R5: período em outra resolução [null,61], profundidade relativa 0.45; comparação mesma vista, não material físico medido.",
+      "metrics": {
+        "r4_mae": 12.978007,
+        "studio_mae": 2.157662,
+        "r5_mae": 0.691497,
+        "r5_ssim": 0.995491,
+        "triangles": 146688,
+        "shadowed_fraction": 0.222819
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_texture_evidence_r1_r51.json"
+    },
+    {
+      "id": "player_p02",
+      "type": "experiment",
+      "label": "PLAYER · arquitetura P02",
+      "status": "partial",
+      "detail": "Migração conservadora, original preservado, revisão otimista e undo/redo. Sem compilador universal ou equivalência de runtime.",
+      "metrics": {
+        "checks": 22,
+        "stress_edits": 500
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/41c6d3fa6a4467fd84edf8cfb0398f69d29bdf7c/documentos/PLAYER_ABSOLUTE_P02_INCREMENTO.md"
+    },
+    {
+      "id": "player_p03",
+      "type": "experiment",
+      "label": "PLAYER · bancada P03",
+      "status": "partial",
+      "detail": "Persistência isolada, checkpoint e edição de cenas; prévia esquemática, não render 3D profissional.",
+      "metrics": {
+        "new_checks": 7,
+        "previous_checks": 22
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/6eb4e3abde0ab335766d46dd9e803cc404c87796/documentos/PLAYER_ABSOLUTE_P03_BANCADA.md"
+    },
+    {
+      "id": "cis_transfer",
+      "type": "method",
+      "label": "CIS · transferência de lições",
+      "status": "pending",
+      "detail": "CIS recebeu registros de cascata e auditoria visual. Não há execução de seu motor comprovada nas rodadas PLAYER R1–R5.1; conhecimento externo, não treino próprio.",
+      "source": "https://github.com/douglascorreacavasso/CIS/commit/a6250a492c06335c7b35d12f34b1329b9e45996b"
     }
   ],
   "edges": [
@@ -243,6 +580,336 @@
       "source": "project",
       "target": "next",
       "relation": "contains"
+    },
+    {
+      "source": "next",
+      "target": "physics_sensor_sweep",
+      "relation": "investigated"
+    },
+    {
+      "source": "guard",
+      "target": "physics_sensor_sweep",
+      "relation": "constrains"
+    },
+    {
+      "source": "studio_v3",
+      "target": "studio_v5",
+      "relation": "before"
+    },
+    {
+      "source": "studio_v5",
+      "target": "studio_v7",
+      "relation": "before"
+    },
+    {
+      "source": "studio_v7",
+      "target": "studio_v8",
+      "relation": "before"
+    },
+    {
+      "source": "studio_v8",
+      "target": "studio_v9",
+      "relation": "before"
+    },
+    {
+      "source": "r4",
+      "target": "r5",
+      "relation": "before"
+    },
+    {
+      "source": "r5",
+      "target": "r51",
+      "relation": "before"
+    },
+    {
+      "source": "studio_v8",
+      "target": "r5",
+      "relation": "baseline_for"
+    },
+    {
+      "source": "studio_v9",
+      "target": "curves",
+      "relation": "supports"
+    },
+    {
+      "source": "studio_v9",
+      "target": "shadow",
+      "relation": "supports"
+    },
+    {
+      "source": "studio_v5",
+      "target": "gate",
+      "relation": "warns"
+    },
+    {
+      "source": "studio_v7",
+      "target": "depth",
+      "relation": "warns"
+    },
+    {
+      "source": "r4",
+      "target": "period",
+      "relation": "supports"
+    },
+    {
+      "source": "r51",
+      "target": "lesson_seam",
+      "relation": "supports"
+    },
+    {
+      "source": "r5",
+      "target": "shadow",
+      "relation": "supports"
+    },
+    {
+      "source": "studio_v8",
+      "target": "cascade",
+      "relation": "supports"
+    },
+    {
+      "source": "feedback",
+      "target": "curves",
+      "relation": "requests"
+    },
+    {
+      "source": "feedback",
+      "target": "shadow",
+      "relation": "requests"
+    },
+    {
+      "source": "curves",
+      "target": "gate",
+      "relation": "requires"
+    },
+    {
+      "source": "shadow",
+      "target": "gate",
+      "relation": "requires"
+    },
+    {
+      "source": "lesson_seam",
+      "target": "gate",
+      "relation": "requires"
+    },
+    {
+      "source": "depth",
+      "target": "gate",
+      "relation": "requires"
+    },
+    {
+      "source": "period",
+      "target": "cascade",
+      "relation": "informs"
+    },
+    {
+      "source": "cascade",
+      "target": "gate",
+      "relation": "requires"
+    },
+    {
+      "source": "studio_v9",
+      "target": "studio_v10",
+      "relation": "before"
+    },
+    {
+      "source": "studio_v10",
+      "target": "shadow",
+      "relation": "supports"
+    },
+    {
+      "source": "studio_v10",
+      "target": "gate",
+      "relation": "supports"
+    },
+    {
+      "source": "studio_v10",
+      "target": "studio_v11",
+      "relation": "before"
+    },
+    {
+      "source": "studio_v11",
+      "target": "shadow",
+      "relation": "supports"
+    },
+    {
+      "source": "studio_v11",
+      "target": "gate",
+      "relation": "warns"
+    },
+    {
+      "source": "r1",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r2",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r3",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r4",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r5",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r4",
+      "target": "material_brick",
+      "relation": "tested_material"
+    },
+    {
+      "source": "r5",
+      "target": "material_brick",
+      "relation": "refined_material"
+    },
+    {
+      "source": "material_brick",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r4",
+      "target": "material_concrete",
+      "relation": "tested_material"
+    },
+    {
+      "source": "r5",
+      "target": "material_concrete",
+      "relation": "refined_material"
+    },
+    {
+      "source": "material_concrete",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r4",
+      "target": "material_fabric",
+      "relation": "tested_material"
+    },
+    {
+      "source": "r5",
+      "target": "material_fabric",
+      "relation": "refined_material"
+    },
+    {
+      "source": "material_fabric",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r4",
+      "target": "material_ground",
+      "relation": "tested_material"
+    },
+    {
+      "source": "r5",
+      "target": "material_ground",
+      "relation": "refined_material"
+    },
+    {
+      "source": "material_ground",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r4",
+      "target": "material_metal",
+      "relation": "tested_material"
+    },
+    {
+      "source": "r5",
+      "target": "material_metal",
+      "relation": "refined_material"
+    },
+    {
+      "source": "material_metal",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r4",
+      "target": "material_stone",
+      "relation": "tested_material"
+    },
+    {
+      "source": "r5",
+      "target": "material_stone",
+      "relation": "refined_material"
+    },
+    {
+      "source": "material_stone",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r4",
+      "target": "material_tiles",
+      "relation": "tested_material"
+    },
+    {
+      "source": "r5",
+      "target": "material_tiles",
+      "relation": "refined_material"
+    },
+    {
+      "source": "material_tiles",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "r4",
+      "target": "material_wood",
+      "relation": "tested_material"
+    },
+    {
+      "source": "r5",
+      "target": "material_wood",
+      "relation": "refined_material"
+    },
+    {
+      "source": "material_wood",
+      "target": "historical_cases",
+      "relation": "has_case_evidence"
+    },
+    {
+      "source": "project",
+      "target": "player_p02",
+      "relation": "contains"
+    },
+    {
+      "source": "player_p02",
+      "target": "player_p03",
+      "relation": "led_to"
+    },
+    {
+      "source": "player_p03",
+      "target": "r1",
+      "relation": "before"
+    },
+    {
+      "source": "guard",
+      "target": "player_p03",
+      "relation": "constrains"
+    },
+    {
+      "source": "cascade",
+      "target": "cis_transfer",
+      "relation": "transfer_candidate"
+    },
+    {
+      "source": "historical_cases",
+      "target": "cis_transfer",
+      "relation": "external_evidence"
     }
   ]
 }
