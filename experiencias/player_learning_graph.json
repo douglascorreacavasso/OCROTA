@@ -15,7 +15,9 @@
     "curves",
     "depth",
     "lesson_seam",
-    "historical_cases"
+    "historical_cases",
+    "r12_perception",
+    "studio_v12_guided"
   ],
   "nodes": [
     {
@@ -503,6 +505,41 @@
       "status": "pending",
       "detail": "CIS recebeu registros de cascata e auditoria visual. Não há execução de seu motor comprovada nas rodadas PLAYER R1–R5.1; conhecimento externo, não treino próprio.",
       "source": "https://github.com/douglascorreacavasso/CIS/commit/a6250a492c06335c7b35d12f34b1329b9e45996b"
+    },
+    {
+      "id": "r12_perception",
+      "type": "experiment",
+      "label": "R12 · contorno, luz e emissão",
+      "status": "partial",
+      "detail": "Quatro casos reavaliados; suporte revisado manual, pistas de luz/sombra, emissão separada do sólido e teste de direção com normais conhecidas. Ainda não é réplica 3D ou segmentação automática.",
+      "metrics": {
+        "cases": 4,
+        "tests_passed": 7,
+        "shield_missing": 24819,
+        "pillar_missing": 4085,
+        "disk_missing": 617,
+        "fx_candidates": 1572,
+        "fx_outside_solid": 1132
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/eadd73f4c52e9c8a7f783b9c1f6a567311054b4c/experiencias/player_perception_r12.json"
+    },
+    {
+      "id": "studio_v12_guided",
+      "type": "experiment",
+      "label": "Studio V12 · geometria guiada e emissão",
+      "status": "partial",
+      "detail": "Relatório upstream: quatro GLB 2.5D abertos, luz guiada, partículas separadas. Estimativa automática suficiente apenas no escudo (correlação 0,4562); ângulo 40,23° aparente sob hipótese ortográfica. Sem aprovação integral, sem viewport ou profundidade medida.",
+      "metrics": {
+        "tests_reported_passed": 5,
+        "objects": 4,
+        "triangles": 121972,
+        "emission_candidates": 1249,
+        "shield_mask_added": 3237,
+        "pillar_mask_added": 3336,
+        "flame_mask_added": 102,
+        "disk_mask_added": 442
+      },
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/62094cadfb76d6b68c7494a9f583ad6962a6c27b/docs/MIMETISMO_V12_LUZ_EMISSAO.md"
     }
   ],
   "edges": [
@@ -910,6 +947,56 @@
       "source": "historical_cases",
       "target": "cis_transfer",
       "relation": "external_evidence"
+    },
+    {
+      "source": "curves",
+      "target": "r12_perception",
+      "relation": "investigated"
+    },
+    {
+      "source": "shadow",
+      "target": "r12_perception",
+      "relation": "investigated"
+    },
+    {
+      "source": "depth",
+      "target": "r12_perception",
+      "relation": "investigated"
+    },
+    {
+      "source": "gate",
+      "target": "r12_perception",
+      "relation": "constrains"
+    },
+    {
+      "source": "studio_v11",
+      "target": "r12_perception",
+      "relation": "followed_by"
+    },
+    {
+      "source": "ota",
+      "target": "r12_perception",
+      "relation": "informs"
+    },
+    {
+      "source": "ocrota",
+      "target": "r12_perception",
+      "relation": "informs"
+    },
+    {
+      "source": "mrc",
+      "target": "r12_perception",
+      "relation": "informs"
+    },
+    {
+      "source": "studio_v11",
+      "target": "studio_v12_guided",
+      "relation": "followed_by"
+    },
+    {
+      "source": "studio_v12_guided",
+      "target": "r12_perception",
+      "relation": "parallel_evidence"
     }
   ]
 }

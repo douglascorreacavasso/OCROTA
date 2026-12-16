@@ -1,0 +1,79 @@
+{
+  "schema": "player.perception.experience/1",
+  "id": "player_r12_contour_light_fx",
+  "date": "2026-12-16",
+  "scope": "Four source-panel crops. Independent rerun of OCROTA GrabCut branch, compared with manually reviewed polygons. Not a new 3D replica or independently annotated ground truth.",
+  "cases": [
+    {
+      "name": "shield",
+      "crop": [
+        590,
+        10,
+        1069,
+        568
+      ],
+      "missing": 24819,
+      "extra": 404,
+      "reference_pixels": 198172,
+      "iou": 0.8729806220288454,
+      "reviewed_light": "upper right",
+      "limits": "tilt, rim thickness and hidden faces unresolved"
+    },
+    {
+      "name": "pillar",
+      "crop": [
+        498,
+        600,
+        615,
+        825
+      ],
+      "missing": 4085,
+      "extra": 224,
+      "reference_pixels": 11816,
+      "iou": 0.6421096345514951,
+      "limits": "A/B faces and top/bottom boundary reviewed; no metric face angle"
+    },
+    {
+      "name": "flame",
+      "crop": [
+        378,
+        235,
+        433,
+        360
+      ],
+      "missing": 59,
+      "extra": 859,
+      "reference_pixels": 1435,
+      "iou": 0.5998256320836965,
+      "fx_candidates": 1572,
+      "fx_outside_solid": 1132,
+      "limits": "warm pixels in explicit ROI; not validated particle ground truth or physical emission"
+    },
+    {
+      "name": "disk",
+      "crop": [
+        44,
+        290,
+        242,
+        486
+      ],
+      "missing": 617,
+      "extra": 116,
+      "reference_pixels": 26621,
+      "iou": 0.9725848075700341,
+      "reviewed_light": "upper left",
+      "limits": "inner relief, lower-right shadow and hidden depth unresolved"
+    }
+  ],
+  "test_passed": 7,
+  "neural_weights_updated": false,
+  "source_modules": {
+    "ocrota": "programa/motores/contour_observation.py",
+    "mrc": "programa/ferramentas/shadow_patterns.py",
+    "ota": "ota/material_appearance.py",
+    "studio": "scripts/lighting_v11.py",
+    "player": "PROGRAMA_V1/web/engines/scene_light.js"
+  },
+  "local_code_blob": "a550351aa451cbba95d4c70ced2c3833c4005338",
+  "local_test_blob": "c37d02398f176ee911e5f21912c6947b3864c150"
+}
