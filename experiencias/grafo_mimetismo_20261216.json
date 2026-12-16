@@ -352,6 +352,46 @@
       ],
       "rule": "Usar matriz local de evidência e custo por classe; limitar desvios; registrar incerteza; não promover ganho local a fidelidade integral.",
       "status": "candidate_rule"
+    },
+    {
+      "id": "studio_v14",
+      "type": "episode",
+      "label": "Fundo independente, sombra receptora, lateral e aura por residual",
+      "status": "partial",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/7e184ee8fb3d06698d7f8d77ae5d3c959805f36e/docs/MIMETISMO_V14_CENA.md",
+      "metrics": {
+        "tests_passed": 5,
+        "objects_reprocessed": 4,
+        "triangles": 123851,
+        "shield_added_pixels": 1187,
+        "shield_side_faces": 3500,
+        "pillar_removed_pixels": 69,
+        "emission_candidates": [
+          1228,
+          1520
+        ],
+        "visible_shadow_pixels": [
+          1344,
+          841,
+          59,
+          1125
+        ]
+      },
+      "limits": "Guias V13, arco e ROI manuais; plano e distância de receptor hipotéticos; fundo suave estimado, 2.5D, sem máscara verdadeira ou integração desktop."
+    },
+    {
+      "id": "scene_layers",
+      "type": "lesson",
+      "label": "Fundo, matéria opaca e emissão são camadas independentes",
+      "tags": [
+        "background",
+        "shadow",
+        "emission",
+        "geometry",
+        "qa"
+      ],
+      "rule": "Estimar fundo sem objeto; projetar sombra só de matéria opaca sobre receptor parametrizado; separar aura e partículas; validar continuidade da lateral e descontaminação de bordas.",
+      "status": "candidate_rule"
     }
   ],
   "edges": [
@@ -547,6 +587,31 @@
     },
     {
       "from": "tracking_specialists",
+      "to": "gate",
+      "relation": "requires"
+    },
+    {
+      "from": "studio_v13",
+      "to": "studio_v14",
+      "relation": "before"
+    },
+    {
+      "from": "studio_v14",
+      "to": "scene_layers",
+      "relation": "supports"
+    },
+    {
+      "from": "studio_v14",
+      "to": "shadow",
+      "relation": "supports"
+    },
+    {
+      "from": "studio_v14",
+      "to": "emission",
+      "relation": "supports"
+    },
+    {
+      "from": "scene_layers",
       "to": "gate",
       "relation": "requires"
     }
