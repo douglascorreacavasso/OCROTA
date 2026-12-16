@@ -449,6 +449,36 @@
       ],
       "rule": "Guardar cor intrínseca estimada, campo luminoso e emissão separadamente; não derivar AO de sombras fotografadas; testar luz invertida sobre os mesmos mapas; marcar hipótese ambígua e manter modos construção/teste separados.",
       "status": "candidate_rule"
+    },
+    {
+      "id": "studio_v17",
+      "type": "episode",
+      "label": "UV esférico, seis cursos horizontais, acabamento e síntese multiescala 8K",
+      "status": "partial",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/54582b223c8e51537ec8b0dd14a4cbcd2e265e0e/docs/TEXTURAS_V17_EXTREMO.md",
+      "metrics": {
+        "families": 4,
+        "levels": 10,
+        "renders": 40,
+        "mesh_checks": 12,
+        "n10_triangles_per_totem": 262656,
+        "wood_8k_maps_verified": 7,
+        "preview_maps_512": 28
+      },
+      "limits": "Detalhe sintetizado, não recuperado da imagem; bancada CPU; apenas madeira verificada 8K; gelo procedural e fogo híbrido sem simulação volumétrica; sem homologação instalador."
+    },
+    {
+      "id": "multiscale_surface",
+      "type": "lesson",
+      "label": "Orientação UV, estrutura macroscópica e microdetalhe são critérios distintos",
+      "tags": [
+        "texture",
+        "patterns",
+        "geometry",
+        "qa"
+      ],
+      "rule": "Preservar contagem e direção dos padrões, separar acabamento de pigmento, usar densidade geométrica e frequências progressivas, informar resolução realmente produzida e não confundir síntese com detalhe observado.",
+      "status": "candidate_rule"
     }
   ],
   "edges": [
@@ -706,6 +736,26 @@
       "from": "intrinsic_material",
       "to": "gate",
       "relation": "requires"
+    },
+    {
+      "from": "studio_v16",
+      "to": "studio_v17",
+      "relation": "before"
+    },
+    {
+      "from": "studio_v17",
+      "to": "multiscale_surface",
+      "relation": "supports"
+    },
+    {
+      "from": "multiscale_surface",
+      "to": "gate",
+      "relation": "requires"
+    },
+    {
+      "from": "multiscale_surface",
+      "to": "period",
+      "relation": "informs"
     }
   ],
   "training_status": "experience_graph_persisted_no_neural_weights_updated",
