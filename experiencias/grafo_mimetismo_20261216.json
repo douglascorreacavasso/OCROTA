@@ -392,6 +392,32 @@
       ],
       "rule": "Estimar fundo sem objeto; projetar sombra só de matéria opaca sobre receptor parametrizado; separar aura e partículas; validar continuidade da lateral e descontaminação de bordas.",
       "status": "candidate_rule"
+    },
+    {
+      "id": "studio_v15",
+      "type": "episode",
+      "label": "Extração e biblioteca de texturas condicionadas às referências",
+      "status": "partial",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/af943acfb1dff867195d3fd4f6655cb87b7abea0/docs/TEXTURAS_V15_BIBLIOTECA.md",
+      "metrics": {
+        "materials": 31,
+        "maps": 186,
+        "resolution": 512,
+        "rejected_samples": 1
+      },
+      "limits": "Amostras pequenas, PBR estimado, direitos não verificados; PNGs locais, não no GitHub; importador não homologado no desktop."
+    },
+    {
+      "id": "material_library",
+      "type": "lesson",
+      "label": "Separar materiais reutilizáveis de ornamentos únicos",
+      "tags": [
+        "texture",
+        "patterns",
+        "qa"
+      ],
+      "rule": "Guardar origem, resolução da amostra, mapas independentes e limitação de repetição; rejeitar recortes insuficientes e não confundir resolução interpolada com detalhe.",
+      "status": "candidate_rule"
     }
   ],
   "edges": [
@@ -612,6 +638,21 @@
     },
     {
       "from": "scene_layers",
+      "to": "gate",
+      "relation": "requires"
+    },
+    {
+      "from": "studio_v14",
+      "to": "studio_v15",
+      "relation": "before"
+    },
+    {
+      "from": "studio_v15",
+      "to": "material_library",
+      "relation": "supports"
+    },
+    {
+      "from": "material_library",
       "to": "gate",
       "relation": "requires"
     }
