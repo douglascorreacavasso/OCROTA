@@ -1,0 +1,54 @@
+{
+  "schema": "player.volume.experience/1",
+  "date": "2026-12-16",
+  "cases": [
+    {
+      "kind": "shield",
+      "vertices": 114598,
+      "triangles": 229192,
+      "volume_relative": 0.05789342522621155,
+      "depth_relative": 0.4037826955318451,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "kind": "pillar",
+      "vertices": 73292,
+      "triangles": 146580,
+      "volume_relative": 0.047904353588819504,
+      "depth_relative": 0.46907228231430054,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0
+    },
+    {
+      "kind": "banner",
+      "vertices": 14882,
+      "triangles": 29760,
+      "volume_relative": 0.0025225896388292313,
+      "depth_relative": 0.053289078176021576,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "spark_candidates": 3
+    },
+    {
+      "kind": "disk",
+      "vertices": 107740,
+      "triangles": 215476,
+      "volume_relative": 0.05943955108523369,
+      "depth_relative": 0.11459828913211823,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0
+    }
+  ],
+  "triangles": 621008,
+  "tests_passed": 6,
+  "scope": "R12 reviewed masks reused; relative closed volume prior, front vertex color from source, rear unknown. 3D CPU render with z-buffer; flame is separate 2D additive layer in two textured views, no solid geometry. Point-light fitting and deterministic motion tested only on calibrated synthetic samples. No automatic physical lighting, no full viewport/installer, no neural training.",
+  "failure_and_fix": "Initial marching-cubes run had very small faces (7 then 8 in shield). Subvoxel quantization of front/back, nonzero iso threshold, mild Taubin smoothing; final audit 0 tiny faces at 1e-12 area-vector threshold and 0 edges with incidence !=2. This is not a self-intersection audit.",
+  "source": "R12 player_perception_r12.json and local reviewed polygon report; shield UI arrows locally inpainted using manually localized region; no source imagery committed.",
+  "blobs": {
+    "volume": "3f51c4aa68e30585cc894506c6bec49330b8dd30",
+    "render": "7208959bf8df13f072c9f892493c5db8f0c13",
+    "light_fx": "7245e9cc5888a59913a701d6115af56e7e93b720",
+    "tests": "d550cb20bbd292f5f24d438eebe39680215774b1"
+  }
+}
