@@ -18,7 +18,8 @@
     "historical_cases",
     "r12_perception",
     "studio_v12_guided",
-    "r13_volume"
+    "r13_volume",
+    "r14_class_volume"
   ],
   "nodes": [
     {
@@ -557,6 +558,22 @@
         "spark_candidates": 3
       },
       "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/51888bd729348364813f55d55c69b175d0b123c1/experiencias/player_volume_r13.json"
+    },
+    {
+      "id": "r14_class_volume",
+      "type": "experiment",
+      "label": "R14 · regras por classe e receptores",
+      "status": "partial",
+      "detail": "four real crops, manually reviewed support and class selection; actual rendered solid volumes, projected source colors and synthetic backside; no measured depth, no recovered scene background. Shadow pixel count measures generated effect, not accuracy. Front-only FX composite with manual solid-mask flame exclusion. Other views show solid alone. R5.1 and R13 remain unchanged. No full desktop or GEP/weights update. Regras: pilar espelhado, escudo com verso de madeira e aro, disco de pedra lisa ou espelhada. Faixa lateral separada. Sem homologação visual; relevo e detalhes do aro permanecem estimados. Experiência externa do PLAYER; Pilar: espelhamento por seção; escudo: casca curva, aro lateral independente, verso sem boss; disco: espessura e verso opcional. Não executado o aplicativo OCROTA.",
+      "metrics": {
+        "objects": 4,
+        "triangles": 342528,
+        "watertight_models": 4,
+        "tests_passed": 4,
+        "fx_pixels": 1880,
+        "fx_outside_solid": 1609
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/e1c10d9ed1315ea47e591b83e1712c9b1b5e76bb/experiencias/player_class_volume_r14.json"
     }
   ],
   "edges": [
@@ -1038,6 +1055,41 @@
     {
       "source": "shadow",
       "target": "r13_volume",
+      "relation": "informs"
+    },
+    {
+      "source": "r13_volume",
+      "target": "r14_class_volume",
+      "relation": "informs"
+    },
+    {
+      "source": "r12_perception",
+      "target": "r14_class_volume",
+      "relation": "informs"
+    },
+    {
+      "source": "depth",
+      "target": "r14_class_volume",
+      "relation": "informs"
+    },
+    {
+      "source": "shadow",
+      "target": "r14_class_volume",
+      "relation": "informs"
+    },
+    {
+      "source": "guard",
+      "target": "r14_class_volume",
+      "relation": "constrains"
+    },
+    {
+      "source": "mrc",
+      "target": "r14_class_volume",
+      "relation": "informs"
+    },
+    {
+      "source": "ocrota",
+      "target": "r14_class_volume",
       "relation": "informs"
     }
   ]

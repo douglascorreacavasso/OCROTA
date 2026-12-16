@@ -1,0 +1,46 @@
+{
+  "schema": "player.class.rules/1",
+  "id": "r14_geometry_receiver",
+  "scope": "editable class priors, not verified rear geometry",
+  "rules": [
+    {
+      "kind": "pillar",
+      "geometry": "cylindrical shaft, diamond-section plinth and capital",
+      "rear": "mirror projected front per horizontal section",
+      "validation": "review continuity at seam and face proportions"
+    },
+    {
+      "kind": "shield",
+      "geometry": "curved shell with metal rim, separately modeled lateral thickness, outer boss only",
+      "rear": "wood procedural with metal rim or optional mirrored texture",
+      "validation": "rim width and shell curvature remain estimated"
+    },
+    {
+      "kind": "disk",
+      "geometry": "thick stone body with frontal relief",
+      "rear": "plain matching stone or optional mirror",
+      "validation": "do not infer relief on the rear as fact"
+    },
+    {
+      "kind": "banner",
+      "geometry": "thin cloth/pole proxy",
+      "rear": "mirror as hypothesis",
+      "fx": "warm excess alpha separate from solid, isolated particles retained",
+      "shadow": "wall attenuated by assumed fill; floor contact only emphasized"
+    }
+  ],
+  "lighting": {
+    "receiver": "hypothetical wall and floor; light-space depth test",
+    "light_direction": "guided",
+    "reflection": "not calibrated",
+    "emission": "2D frontal overlay only"
+  },
+  "limitations": [
+    "reviewed polygons required",
+    "source projected vertex colors",
+    "no verified rear surfaces or physical light position",
+    "no automatic object classification",
+    "no integration into desktop",
+    "no neural weights updated"
+  ]
+}

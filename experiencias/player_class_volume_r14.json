@@ -1,0 +1,47 @@
+{
+  "schema": "player.volume.experience/1",
+  "date": "2026-12-16",
+  "cases": [
+    {
+      "kind": "shield",
+      "triangles": 116160,
+      "watertight": true,
+      "volume_relative": 0.029838941262590183,
+      "receiver_shadow_pixels": 9641,
+      "side_shadow_pixels": 10320
+    },
+    {
+      "kind": "pillar",
+      "triangles": 115200,
+      "watertight": true,
+      "volume_relative": 0.034799489038041885,
+      "receiver_shadow_pixels": 13494,
+      "side_shadow_pixels": 10067
+    },
+    {
+      "kind": "banner",
+      "triangles": 69120,
+      "watertight": true,
+      "volume_relative": 0.0012884207261347406,
+      "receiver_shadow_pixels": 182,
+      "side_shadow_pixels": 50,
+      "fx_pixels": 1880,
+      "fx_outside_solid": 1609
+    },
+    {
+      "kind": "disk",
+      "triangles": 42048,
+      "watertight": true,
+      "volume_relative": 0.05235371236089362,
+      "receiver_shadow_pixels": 9589,
+      "side_shadow_pixels": 15545
+    }
+  ],
+  "tests_passed": 4,
+  "scope": "four real crops, manually reviewed support and class selection; actual rendered solid volumes, projected source colors and synthetic backside; no measured depth, no recovered scene background. Shadow pixel count measures generated effect, not accuracy. Front-only FX composite with manual solid-mask flame exclusion. Other views show solid alone. R5.1 and R13 remain unchanged. No full desktop or GEP/weights update.",
+  "local_blobs": {
+    "shape": "f8524daea8429d8ed954df2cb025794e357fc9b8",
+    "scene": "6a22b2f5d5252f74843dc10f7d03af588b1c35ac",
+    "tests": "9c24ac29ce5308d7acd1862073e047e53d885d76"
+  }
+}
