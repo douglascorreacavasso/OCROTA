@@ -418,6 +418,37 @@
       ],
       "rule": "Guardar origem, resolução da amostra, mapas independentes e limitação de repetição; rejeitar recortes insuficientes e não confundir resolução interpolada com detalhe.",
       "status": "candidate_rule"
+    },
+    {
+      "id": "studio_v16",
+      "type": "episode",
+      "label": "Separação de albedo, iluminação de referência e luz dinâmica",
+      "status": "partial",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/4df6665e992dde1412bc7fecdfa84da94914b388/docs/TEXTURAS_V16_ALBEDO.md",
+      "metrics": {
+        "materials": 31,
+        "maps": 186,
+        "geometry_conditioned": 8,
+        "ambiguous_local": 23,
+        "tests_passed": 4,
+        "shared_fit_gain": 0.6439843050588274,
+        "mean_relight_delta": 16.45698108012246
+      },
+      "limits": "Cor física absoluta e reflexos não identificados em foto única; albedos candidatos; prova offline não equivale ao viewport; sem atualização neural/instalador."
+    },
+    {
+      "id": "intrinsic_material",
+      "type": "lesson",
+      "label": "Material é independente da iluminação da cena",
+      "tags": [
+        "texture",
+        "lighting",
+        "shadow",
+        "patterns",
+        "qa"
+      ],
+      "rule": "Guardar cor intrínseca estimada, campo luminoso e emissão separadamente; não derivar AO de sombras fotografadas; testar luz invertida sobre os mesmos mapas; marcar hipótese ambígua e manter modos construção/teste separados.",
+      "status": "candidate_rule"
     }
   ],
   "edges": [
@@ -653,6 +684,26 @@
     },
     {
       "from": "material_library",
+      "to": "gate",
+      "relation": "requires"
+    },
+    {
+      "from": "studio_v15",
+      "to": "studio_v16",
+      "relation": "before"
+    },
+    {
+      "from": "studio_v16",
+      "to": "intrinsic_material",
+      "relation": "supports"
+    },
+    {
+      "from": "intrinsic_material",
+      "to": "shadow",
+      "relation": "informs"
+    },
+    {
+      "from": "intrinsic_material",
       "to": "gate",
       "relation": "requires"
     }
