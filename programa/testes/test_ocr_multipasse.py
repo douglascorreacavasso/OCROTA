@@ -1,4 +1,5 @@
 import unittest
+import subprocess
 from PIL import Image
 from ocr_multipasse import run
 
@@ -31,3 +32,9 @@ class MultipassTest(unittest.TestCase):
             if im.mode=="L" or im.width!=100: return []
             return [{"text":"abc","confidence":90,"box":[1,1,9,9]}]
         self.assertEqual(run(Image.new("RGB",(100,80)),recognizer=reader)["regions"][0]["status"],"single_pass")
+
+    def test_subprocess_timeout(self):
+        def reader(im,**kw): raise subprocess.TimeoutExpired("tesseract",120)
+        r=run(Image.new("RGB",(100,80)),recognizer=reader)
+        self.assertEqual(r["status"],"failed")
+        self.assertEqual(len(r["errors"]),3)

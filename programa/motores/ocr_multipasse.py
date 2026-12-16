@@ -1,5 +1,6 @@
 """Optional OCR multipass: exact-text agreement, original-coordinate evidence."""
 import math
+import subprocess
 from PIL import Image, ImageOps
 from ocr_camadas import recognize
 
@@ -31,7 +32,7 @@ def run(image, *, lang="por+eng", executable="tesseract", recognizer=None):
                 b=[math.floor(x0*w/frame.width),math.floor(y0*h/frame.height),
                    math.ceil(x1*w/frame.width),math.ceil(y1*h/frame.height)]
                 rows.append({"text":text,"confidence":score,"box":b,"pass":name})
-        except (RuntimeError,ValueError,KeyError,TypeError,TimeoutError,OSError) as exc:
+        except (RuntimeError,ValueError,KeyError,TypeError,TimeoutError,OSError,subprocess.TimeoutExpired) as exc:
             errors.append({"pass":name,"error":str(exc)}); continue
         completed.append(name)
         for row in rows:
