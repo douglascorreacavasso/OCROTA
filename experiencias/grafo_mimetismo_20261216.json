@@ -245,6 +245,19 @@
       ],
       "rule": "Exigir métricas independentes de geometria, sombra, borda e aparência; teste ausente bloqueia promoção.",
       "status": "candidate_rule"
+    },
+    {
+      "id": "studio_v10",
+      "type": "episode",
+      "label": "Alcance de sombra dependente de geometria e resolução",
+      "status": "partial",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/e123c0e30dc39c136ccf0907d10c412f208aac9b/docs/MIMETISMO_V10_SOMBRAS.md",
+      "metrics": {
+        "tests_passed": 3,
+        "objects_reprocessed": 25,
+        "mean_shadow_delta": 0.053768955990672114
+      },
+      "limits": "Candidato offline, mesmos campos de altura; sem verdade de referência para sombras reais."
     }
   ],
   "edges": [
@@ -362,6 +375,21 @@
       "from": "cascade",
       "to": "gate",
       "relation": "requires"
+    },
+    {
+      "from": "studio_v9",
+      "to": "studio_v10",
+      "relation": "before"
+    },
+    {
+      "from": "studio_v10",
+      "to": "shadow",
+      "relation": "supports"
+    },
+    {
+      "from": "studio_v10",
+      "to": "gate",
+      "relation": "supports"
     }
   ],
   "training_status": "experience_graph_persisted_no_neural_weights_updated",
