@@ -258,6 +258,21 @@
         "mean_shadow_delta": 0.053768955990672114
       },
       "limits": "Candidato offline, mesmos campos de altura; sem verdade de referência para sombras reais."
+    },
+    {
+      "id": "studio_v11",
+      "type": "episode",
+      "label": "Iluminação de área, oclusão local e receptor de sombras",
+      "status": "partial",
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/c96158d22ef4282bb77164cd273eb20e054f2e17/docs/MIMETISMO_V11_LUZ.md",
+      "metrics": {
+        "tests_passed": 4,
+        "objects_reprocessed": 25,
+        "objects_with_receiver_shadow": 24,
+        "objects_with_ao": 25,
+        "mean_shade_delta": 0.04869672298431396
+      },
+      "limits": "Geometria e albedo estimado preservados; receptor hipotético; nenhum teste independente de fidelidade ou viewport."
     }
   ],
   "edges": [
@@ -390,6 +405,21 @@
       "from": "studio_v10",
       "to": "gate",
       "relation": "supports"
+    },
+    {
+      "from": "studio_v10",
+      "to": "studio_v11",
+      "relation": "before"
+    },
+    {
+      "from": "studio_v11",
+      "to": "shadow",
+      "relation": "supports"
+    },
+    {
+      "from": "studio_v11",
+      "to": "gate",
+      "relation": "warns"
     }
   ],
   "training_status": "experience_graph_persisted_no_neural_weights_updated",
