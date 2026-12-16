@@ -1,0 +1,2 @@
+# R04 — leitura de microtexto
+ocr_microtexto.run usa recortes sobrepostos, contraste e ampliação configurável, reprojeta caixas e conserva divergências e possíveis cortes. Limita resolução, quantidade de recortes e ampliação; falhas explícitas. Não recupera informação ausente na imagem. Testes injetados com 100 casos e conflitos; ganho real de CER/WER, integração híbrida e GUI pendentes. Não altera OCR anterior. Rollback: reverter R04.
