@@ -28,7 +28,8 @@
     "Editor visual de transcrição": "vision_common.transcript_editor",
     "Revisão por interlocutor": "vision_common.speaker_review",
     "Rastreamento visual de movimento": "vision_common.motion_review",
-    "Reconstrução de superfície e textura": "vision_common.surface_reconstruction"
+    "Reconstrução de superfície e textura": "vision_common.surface_reconstruction",
+    "Multivistas, integração e aprendizagem": "vision_common.final_tools"
   },
   "native_tools": {
     "Mesa OCROTA": "iniciar_ocrota",
@@ -52,7 +53,8 @@
     "Editor visual de transcrição": "vision_common.transcript_editor",
     "Revisão por interlocutor": "vision_common.speaker_review",
     "Rastreamento visual de movimento": "vision_common.motion_review",
-    "Reconstrução de superfície e textura": "vision_common.surface_reconstruction"
+    "Reconstrução de superfície e textura": "vision_common.surface_reconstruction",
+    "Multivistas, integração e aprendizagem": "vision_common.final_tools"
   },
   "native_extra": [
     "visualizador_local",
