@@ -29,6 +29,13 @@ class CommandTests(unittest.TestCase):
         args,_=command(self.v)
         self.assertNotIn('--strict-stereo',args);self.assertNotIn('--align-stereo',args)
         with self.assertRaises(ValueError):command(self.v,stereo_policy='bad')
+    def test_contours_toggle(self):
+        args,_=command(self.v,contours=True,stereo_policy='correct',ocr=True)
+        self.assertIn('--contours',args)
+        self.assertIn('--align-stereo',args)
+        self.assertIn('--ocr',args)
+        args,_=command(self.v)
+        self.assertNotIn('--contours',args)
     def test_calibration(self):
         for k,v in [('fx','nan'),('baseline_m','0'),('near_m','-1')]:
             with self.assertRaises(ValueError):command(dict(self.v,**{k:v}))

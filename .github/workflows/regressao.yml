@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       PYTHONPATH: programa/motores:programa/testes:programa/ferramentas
@@ -20,10 +20,10 @@ jobs:
       - name: Dependências
         run: |
           sudo apt-get update
-          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng python3-tk
-          python -m pip install -r requirements.txt
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng python3-tk xvfb libportaudio2
+          python -m pip install -r requirements.txt av python-docx
       - name: Testes unitários e fotografias
-        run: python -m unittest discover -s programa/testes -v
+        run: xvfb-run -a python -m unittest discover -s programa/testes -v
       - name: Referência estéreo
         if: success() || failure()
         run: python programa/testes/test_visao3d.py --out evidencias-base
@@ -36,6 +36,9 @@ jobs:
       - name: Integração do alinhamento estéreo
         if: success() || failure()
         run: python programa/ferramentas/validar_alinhamento_integrado.py --out evidencias-alinhamento-integrado
+      - name: Fusão de duas vistas reais
+        if: success() || failure()
+        run: python programa/ferramentas/validar_multivista.py --out evidencias-multivista
       - name: Preservar evidências
         if: always()
         uses: actions/upload-artifact@v4
@@ -46,5 +49,6 @@ jobs:
             quality-results/
             evidencias-integracao/
             evidencias-alinhamento-integrado/
+            evidencias-multivista/
           if-no-files-found: warn
           retention-days: 14

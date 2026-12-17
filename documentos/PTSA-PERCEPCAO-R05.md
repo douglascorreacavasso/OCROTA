@@ -1,0 +1,2 @@
+# R05 — estrutura de tabelas, código e fórmulas
+ocr_estrutura.analyze agrupa palavras OCR por posição vertical e lacunas, propõe células e colunas recorrentes, preserva palavras/caixas e pontuação e sinaliza indícios literais de código/fórmula. Não interpreta fórmulas, não executa código, não reconstrói indentação com garantia, não resolve células mescladas ou tabelas complexas. Testes sintéticos de 100 tabelas, textos e limites; falta benchmark real de estrutura e integração ao OCR híbrido/GUI. Sem alterar o motor anterior. Rollback: reverter R05.
