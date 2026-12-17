@@ -1,0 +1,18 @@
+name: OCROTA real COLMAP and xatlas
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  multiview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: programa/motores
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-multiview.txt
+      - run: python -c "import pycolmap,xatlas; print(pycolmap.__version__)"
+      - run: python -m unittest discover -s programa/testes -p test_multiview_upstream.py -v
