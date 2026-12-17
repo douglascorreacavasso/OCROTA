@@ -26,7 +26,8 @@
     "Retomar áudio por blocos": "vision_common.speech_chunks",
     "Revisar transcrição (JSON)": "vision_common.transcript_review",
     "Editor visual de transcrição": "vision_common.transcript_editor",
-    "Revisão por interlocutor": "vision_common.speaker_review"
+    "Revisão por interlocutor": "vision_common.speaker_review",
+    "Rastreamento visual de movimento": "vision_common.motion_review"
   },
   "native_tools": {
     "Mesa OCROTA": "iniciar_ocrota",
@@ -48,7 +49,8 @@
     "Retomar áudio por blocos": "vision_common.speech_chunks",
     "Revisar transcrição (JSON)": "vision_common.transcript_review",
     "Editor visual de transcrição": "vision_common.transcript_editor",
-    "Revisão por interlocutor": "vision_common.speaker_review"
+    "Revisão por interlocutor": "vision_common.speaker_review",
+    "Rastreamento visual de movimento": "vision_common.motion_review"
   },
   "native_extra": [
     "visualizador_local",
