@@ -74,6 +74,39 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(data['status'],'failed')
         self.assertEqual(data['stages']['stereo_alignment']['status'],'failed')
         self.modules['auto_fotometria'].run.assert_not_called()
+    def test_contours_optional_stage(self):
+        import cv2
+        def fake(l,r,out,**kwargs):
+            out.mkdir()
+            mask=np.zeros((40,128),np.uint8)
+            mask[5:15,10:20]=255
+            mask[5:15,9]=127
+            self.assertTrue(cv2.imwrite(str(out/'mascara.png'),mask))
+        self.modules['auto_fotometria'].run.side_effect=fake
+        result=self.execute(contours=True)
+        self.assertEqual(result['stages']['visible_contours']['status'],'completed')
+        report=json.loads((self.out/'contornos.json').read_text())
+        self.assertEqual(report['regions'][0]['area_px'],100)
+        self.assertTrue(report['regions'][0]['touches_unknown'])
+    def test_contours_failure_is_explicit(self):
+        with self.assertRaises(ValueError):self.execute(contours=True)
+        report=json.loads((self.out/'manifest.json').read_text())
+        self.assertEqual(report['stages']['visible_contours']['status'],'failed')
+        self.modules['regioes3d'].run.assert_not_called()
+    def test_structure_stage(self):
+        from PIL import Image
+        def fake(l,r,out,**kwargs):
+            out.mkdir();a=np.full((40,128,3),160,np.uint8);a[:,64:]=75
+            Image.fromarray(a).save(out/'antes.png')
+            Image.fromarray(np.full(a.shape[:2],255,np.uint8)).save(out/'mascara.png')
+            np.save(out/'distancia_m.npy',np.full(a.shape[:2],2.,np.float32))
+        self.modules['auto_fotometria'].run.side_effect=fake
+        r=self.execute(structure=True)
+        self.assertEqual(r['stages']['structure']['status'],'completed')
+        report=json.loads((self.out/'estrutura'/'mesh_evidence.json').read_text())
+        self.assertEqual(report['surface']['kind'],'planar_candidate')
+        self.assertFalse(report['geometry_observations'])
+        self.assertTrue(report['appearance_observations'])
     def test_duplicate_input(self):
         self.r.write_bytes(self.l.read_bytes())
         with self.assertRaisesRegex(ValueError,'Identical'):self.execute()

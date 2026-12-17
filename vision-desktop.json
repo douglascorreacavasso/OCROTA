@@ -1,0 +1,65 @@
+{
+  "project": "OCROTA",
+  "python_paths": [
+    "programa/motores"
+  ],
+  "code_dirs": [
+    "programa/motores"
+  ],
+  "tools": {
+    "Mesa OCROTA": "iniciar_ocrota",
+    "Pipeline estéreo": "pipeline3d",
+    "Registro de vistas": "registrar_multivista",
+    "Fusão de vistas": "multivista",
+    "Contornos subpixel": "contorno_subpixel",
+    "Classificação de materiais": "vision_common.material",
+    "Experiências verificadas": "vision_common.experience",
+    "Cobertura 360": "vision_common.coverage",
+    "Teste 4K/8K": "vision_common.hires",
+    "Reconstrução orbital 360": "vision_common.orbit",
+    "Processar vídeos e fotos": "vision_common.media_mining",
+    "Estruturas, curvas e iluminação": "vision_common.structure",
+    "Memória estrutural e zoom": "vision_common.structure_memory",
+    "Preparar motor de transcrição": "vision_common.speech_setup",
+    "Recuperar transcrição": "vision_common.media_recovery",
+    "Consolidar documentos de um lote": "vision_common.batch_document",
+    "Retomar áudio por blocos": "vision_common.speech_chunks",
+    "Revisar transcrição (JSON)": "vision_common.transcript_review",
+    "Editor visual de transcrição": "vision_common.transcript_editor",
+    "Revisão por interlocutor": "vision_common.speaker_review",
+    "Rastreamento visual de movimento": "vision_common.motion_review",
+    "Reconstrução de superfície e textura": "vision_common.surface_reconstruction",
+    "Multivistas, integração e aprendizagem": "vision_common.final_tools"
+  },
+  "native_tools": {
+    "Mesa OCROTA": "iniciar_ocrota",
+    "Pipeline estéreo": "pipeline3d",
+    "Registro de vistas": "registrar_multivista",
+    "Fusão de vistas": "multivista",
+    "Contornos subpixel": "contorno_subpixel",
+    "Classificação de materiais": "vision_common.material",
+    "Experiências verificadas": "vision_common.experience",
+    "Cobertura 360": "vision_common.coverage",
+    "Teste 4K/8K": "vision_common.hires",
+    "Reconstrução orbital 360": "vision_common.orbit",
+    "Processar vídeos e fotos": "vision_common.media_mining",
+    "Estruturas, curvas e iluminação": "vision_common.structure",
+    "Memória estrutural e zoom": "vision_common.structure_memory",
+    "Preparar motor de transcrição": "vision_common.speech_setup",
+    "Recuperar transcrição": "vision_common.media_recovery",
+    "Consolidar documentos de um lote": "vision_common.batch_document",
+    "Retomar áudio por blocos": "vision_common.speech_chunks",
+    "Revisar transcrição (JSON)": "vision_common.transcript_review",
+    "Editor visual de transcrição": "vision_common.transcript_editor",
+    "Revisão por interlocutor": "vision_common.speaker_review",
+    "Rastreamento visual de movimento": "vision_common.motion_review",
+    "Reconstrução de superfície e textura": "vision_common.surface_reconstruction",
+    "Multivistas, integração e aprendizagem": "vision_common.final_tools"
+  },
+  "native_extra": [
+    "visualizador_local",
+    "superficies_local",
+    "explorar_regioes",
+    "perception_sdk"
+  ]
+}

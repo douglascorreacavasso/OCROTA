@@ -52,7 +52,7 @@ def regions(mask, depth, jump=.08, min_area=30, metric=False):
     return labels, rows
 
 
-def run(source,out,jump=None,min_area=30):
+def run(source,out,jump=None,min_area=30,material_model=None,material_threshold=.8):
     source,out = Path(source),Path(out)
     meta = json.loads((source/'resultado.json').read_text(encoding='utf-8'))
     kind = meta['distance_kind']
@@ -73,6 +73,9 @@ def run(source,out,jump=None,min_area=30):
     overlay[assigned] = (.45*rgb[assigned]+.55*palette[labels[assigned]]).astype(np.uint8)
     Image.fromarray(np.concatenate([rgb,overlay],axis=1)).save(out/'regioes_comparativo.png')
     np.save(out/'regioes.npy',labels)
+    if material_model is not None:
+        from vision_common.annotate import annotate
+        annotate(rgb,rows,material_model,material_threshold,labels)
     report = {'depth_kind':kind,'jump':jump,'min_area':min_area,'regions':rows,
               'unassigned_fraction':float((labels==0).mean())}
     (out/'regioes.json').write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8')
@@ -83,4 +86,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('source'); p.add_argument('--out',default='resultado-regioes')
     p.add_argument('--jump',type=float); p.add_argument('--min-area',type=int,default=30)
-    a=p.parse_args(); print(len(run(a.source,a.out,a.jump,a.min_area)['regions']),'regions')
+    p.add_argument('--material-model');p.add_argument('--material-threshold',type=float,default=.8)
+    a=p.parse_args()
+    from vision_common.annotate import load
+    print(len(run(a.source,a.out,a.jump,a.min_area,load(a.material_model) if a.material_model else None,a.material_threshold)['regions']),'regions')
