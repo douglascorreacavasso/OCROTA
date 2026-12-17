@@ -1,0 +1,67 @@
+{
+  "schema": "mimicry-experience-graph/1",
+  "id": "auditoria-interfaces-20261217-ocrota",
+  "date": "2026-12-17",
+  "owner": "Douglas Corrêa Cavasso",
+  "role": "OCROTA",
+  "nodes": [
+    {
+      "id": "capturas-49994877755",
+      "type": "evidence",
+      "label": "Observação de plano de tela",
+      "status": "observed",
+      "source": "https://github.com/douglascorreacavasso/Marketron/tree/evidencias/telas-49994877755/documentos/capturas/rodada-visual/",
+      "tags": [
+        "ui",
+        "qa"
+      ],
+      "metrics": {
+        "pesquisador": {
+          "segmentation": "full_plane",
+          "depth_kind": "visible_silhouette_prior_not_measured"
+        },
+        "criador": {
+          "segmentation": "full_plane",
+          "depth_kind": "visible_silhouette_prior_not_measured"
+        },
+        "publicador": {
+          "segmentation": "full_plane",
+          "depth_kind": "visible_silhouette_prior_not_measured"
+        },
+        "analista": {
+          "segmentation": "full_plane",
+          "depth_kind": "visible_silhouette_prior_not_measured"
+        },
+        "foton": {
+          "segmentation": "full_plane",
+          "depth_kind": "visible_silhouette_prior_not_measured"
+        },
+        "marketron": {
+          "segmentation": "full_plane",
+          "depth_kind": "visible_silhouette_prior_not_measured"
+        }
+      }
+    },
+    {
+      "id": "licao-interface",
+      "type": "lesson",
+      "label": "Observação de plano de tela",
+      "rule": "Uma captura plana deve usar modo plane, não reconstruir relevo físico por sombras ou cartões.",
+      "status": "candidate_rule",
+      "tags": [
+        "ui",
+        "qa"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "capturas-49994877755",
+      "to": "licao-interface",
+      "relation": "supports"
+    }
+  ],
+  "training_status": "not_neural_training",
+  "gep_status": "not_imported",
+  "promotion": "candidate"
+}
