@@ -16,3 +16,4 @@ jobs:
       - run: pip install -r requirements-multiview.txt
       - run: python -c "import pycolmap,xatlas; print(pycolmap.__version__)"
       - run: python -m unittest discover -s programa/testes -p test_multiview_upstream.py -v
+      - run: python -m unittest discover -s programa/testes -p test_colmap_denso.py -v
