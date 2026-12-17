@@ -24,7 +24,8 @@
     "Recuperar transcrição": "vision_common.media_recovery",
     "Consolidar documentos de um lote": "vision_common.batch_document",
     "Retomar áudio por blocos": "vision_common.speech_chunks",
-    "Revisar transcrição (JSON)": "vision_common.transcript_review"
+    "Revisar transcrição (JSON)": "vision_common.transcript_review",
+    "Editor visual de transcrição": "vision_common.transcript_editor"
   },
   "native_tools": {
     "Mesa OCROTA": "iniciar_ocrota",
@@ -44,7 +45,8 @@
     "Recuperar transcrição": "vision_common.media_recovery",
     "Consolidar documentos de um lote": "vision_common.batch_document",
     "Retomar áudio por blocos": "vision_common.speech_chunks",
-    "Revisar transcrição (JSON)": "vision_common.transcript_review"
+    "Revisar transcrição (JSON)": "vision_common.transcript_review",
+    "Editor visual de transcrição": "vision_common.transcript_editor"
   },
   "native_extra": [
     "visualizador_local",
