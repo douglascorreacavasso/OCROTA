@@ -7,5 +7,6 @@
     "*.exe"
   ],
   "prerelease": true,
-  "observacao": "Instalador único candidato."
+  "observacao": "Instalador único candidato.",
+  "revisao": 2
 }

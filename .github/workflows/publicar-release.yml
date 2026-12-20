@@ -17,33 +17,40 @@ concurrency:
   group: publicar-release
   cancel-in-progress: false
 jobs:
-  disparar-build:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Disparar o build do próprio repositório na main
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run "$(jq -r .fonte publicar.json)" --repo "$GITHUB_REPOSITORY" --ref main
   publicar:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
-      - name: Configuração e run de origem
+      - name: Build de origem (no push dispara o build da main e espera terminar)
         id: cfg
         env:
           GH_TOKEN: ${{ github.token }}
+          EVENTO: ${{ github.event_name }}
           RUN_ID: ${{ github.event.workflow_run.id }}
           RUN_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
+          FONTE=$(jq -r .fonte publicar.json)
           echo "artefato=$(jq -r .artefato publicar.json)" >> "$GITHUB_OUTPUT"
-          if [ -z "${RUN_ID:-}" ]; then
-            read -r RUN_ID RUN_SHA < <(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$(jq -r .fonte publicar.json)" --branch main --status success -L 1 --json databaseId,headSha -q '.[0] | "\(.databaseId) \(.headSha)"')
+          if [ "$EVENTO" = push ]; then
+            ANTES=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            gh workflow run "$FONTE" --repo "$GITHUB_REPOSITORY" --ref main
+            RUN_ID=""
+            for i in $(seq 1 30); do
+              sleep 10
+              RUN_ID=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$FONTE" --event workflow_dispatch -L 5 --json databaseId,createdAt -q "[.[] | select(.createdAt >= \"$ANTES\")][0].databaseId // empty")
+              [ -n "$RUN_ID" ] && break
+            done
+            test -n "$RUN_ID" || { echo "::error::o build disparado não apareceu"; exit 1; }
+            echo "::notice::acompanhando o build $RUN_ID"
+            gh run watch "$RUN_ID" --repo "$GITHUB_REPOSITORY" --interval 30 --exit-status > /dev/null || { echo "::error::o build $RUN_ID falhou; nada publicado"; exit 1; }
+            RUN_SHA=$(gh run view "$RUN_ID" --repo "$GITHUB_REPOSITORY" --json headSha -q .headSha)
+          elif [ -z "${RUN_ID:-}" ]; then
+            read -r RUN_ID RUN_SHA < <(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$FONTE" --branch main --status success -L 1 --json databaseId,headSha -q '.[0] | "\(.databaseId) \(.headSha)"')
           fi
           test -n "${RUN_ID:-}" || { echo "::error::nenhum build verde na main"; exit 1; }
           echo "run=$RUN_ID" >> "$GITHUB_OUTPUT"; echo "sha=$RUN_SHA" >> "$GITHUB_OUTPUT"
