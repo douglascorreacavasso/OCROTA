@@ -1,0 +1,11 @@
+{
+  "nome": "OCROTA",
+  "versao": "0.1.0",
+  "fonte": "installer-candidate.yml",
+  "artefato": "OCROTA-installer-windows-x64-candidate",
+  "arquivos": [
+    "*.exe"
+  ],
+  "prerelease": true,
+  "observacao": "Instalador único candidato."
+}

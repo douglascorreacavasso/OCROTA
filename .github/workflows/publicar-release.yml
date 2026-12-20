@@ -1,0 +1,80 @@
+name: Publicar Release
+# Publica como Release o instalador que o próprio workflow "OCROTA - candidato instalador único Windows" gerou na main, sem recompilar.
+# Nunca sobrescreve: para lançar outra, aumente "versao" no publicar.json e faça push.
+on:
+  push:
+    branches: [main]
+    paths: ['publicar.json']
+  workflow_run:
+    workflows: ['OCROTA - candidato instalador único Windows']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: publicar-release
+  cancel-in-progress: false
+jobs:
+  disparar-build:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Disparar o build do próprio repositório na main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run "$(jq -r .fonte publicar.json)" --repo "$GITHUB_REPOSITORY" --ref main
+  publicar:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configuração e run de origem
+        id: cfg
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          echo "artefato=$(jq -r .artefato publicar.json)" >> "$GITHUB_OUTPUT"
+          if [ -z "${RUN_ID:-}" ]; then
+            read -r RUN_ID RUN_SHA < <(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$(jq -r .fonte publicar.json)" --branch main --status success -L 1 --json databaseId,headSha -q '.[0] | "\(.databaseId) \(.headSha)"')
+          fi
+          test -n "${RUN_ID:-}" || { echo "::error::nenhum build verde na main"; exit 1; }
+          echo "run=$RUN_ID" >> "$GITHUB_OUTPUT"; echo "sha=$RUN_SHA" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ steps.cfg.outputs.artefato }}
+          run-id: ${{ steps.cfg.outputs.run }}
+          github-token: ${{ github.token }}
+          path: art
+      - name: Conferir e publicar (nunca sobrescreve)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.cfg.outputs.sha }}
+          RUN: ${{ steps.cfg.outputs.run }}
+        run: |
+          set -euo pipefail
+          VERSAO=$(jq -r .versao publicar.json); NOME=$(jq -r .nome publicar.json); TAG="v$VERSAO"
+          [[ "$VERSAO" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::versao inválida $VERSAO"; exit 1; }
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::notice::Release $TAG já existe; nada alterado. Aumente versao no publicar.json para publicar outra."; exit 0
+          fi
+          mkdir -p pub
+          shopt -s globstar nullglob
+          for padrao in $(jq -r '.arquivos[]' publicar.json); do for f in art/**/$padrao; do cp "$f" pub/; done; done
+          ls pub/* >/dev/null 2>&1 || { echo "::error::nenhum arquivo do artefato casou com .arquivos"; find art -maxdepth 3 | head -50; exit 1; }
+          for f in pub/*.exe; do [ "$(head -c2 "$f")" = "MZ" ] || { echo "::error::$f não é executável Windows"; exit 1; }; done
+          (cd pub && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          PRE=""; [ "$(jq -r '.prerelease // false' publicar.json)" = "true" ] && PRE="--prerelease"
+          {
+            echo "$NOME $VERSAO — instalador gerado pelo workflow do próprio repositório (run $RUN, commit ${SHA:0:7}), sem recompilar."
+            echo; jq -r '.observacao // empty' publicar.json
+            echo; echo "Sem assinatura digital: o SmartScreen pode pedir \"Mais informações > Executar assim mesmo\"."
+          } > notas.md
+          gh release create "$TAG" pub/* --repo "$GITHUB_REPOSITORY" --target "$SHA" --title "$NOME $VERSAO" --notes-file notas.md $PRE
