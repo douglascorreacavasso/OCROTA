@@ -1,0 +1,9 @@
+{
+  "origin": "MOTRIZ L2-01 mapa-de-calor-e-bordas 0.1.1",
+  "source_sha256": {
+    "motor.py": "da5c9371e5f3441914b0889d44f52feb55860d76567bd05d5cf199f691817014",
+    "motor.json": "175b9c7f846d68f3e641f865e4f2e2c090732b10438a65e0f9ac2ca24dcdda37",
+    "numpy_fallback.py": "a81b6f14d9d990d7777db470992c015f2006f2efce8d42ab0d529f93a1a041cd"
+  },
+  "adaptation": "motor.py only relative import + newlines"
+}

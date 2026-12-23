@@ -1,0 +1,187 @@
+{
+  "metrics": {
+    "f1_native": 1.0,
+    "f1_cpu": 1.0,
+    "heat_near": 0.5905490723565032,
+    "heat_far": 0.005547751616592534
+  },
+  "rows": [
+    {
+      "family": 0,
+      "i": 0,
+      "split": "calib",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.626500819112628,
+      "heat_far": 0.0050957851637764935
+    },
+    {
+      "family": 0,
+      "i": 1,
+      "split": "calib",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.626500819112628,
+      "heat_far": 0.005095802023121387
+    },
+    {
+      "family": 0,
+      "i": 2,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.626500819112628,
+      "heat_far": 0.005097589113680154
+    },
+    {
+      "family": 0,
+      "i": 3,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.626500819112628,
+      "heat_far": 0.0051017726396917155
+    },
+    {
+      "family": 0,
+      "i": 4,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.626500819112628,
+      "heat_far": 0.005095802023121387
+    },
+    {
+      "family": 0,
+      "i": 5,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.626500819112628,
+      "heat_far": 0.005095835741811176
+    },
+    {
+      "family": 1,
+      "i": 0,
+      "split": "calib",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.589003211143695,
+      "heat_far": 0.009988693556570269
+    },
+    {
+      "family": 1,
+      "i": 1,
+      "split": "calib",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.589003211143695,
+      "heat_far": 0.009986894977168951
+    },
+    {
+      "family": 1,
+      "i": 2,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.589003211143695,
+      "heat_far": 0.009989231354642315
+    },
+    {
+      "family": 1,
+      "i": 3,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.589003211143695,
+      "heat_far": 0.00999493911719939
+    },
+    {
+      "family": 1,
+      "i": 4,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.589003211143695,
+      "heat_far": 0.009988888888888887
+    },
+    {
+      "family": 1,
+      "i": 5,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.589003211143695,
+      "heat_far": 0.00998734145104008
+    },
+    {
+      "family": 2,
+      "i": 0,
+      "split": "calib",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.5561431868131868,
+      "heat_far": 0.0015551113109961772
+    },
+    {
+      "family": 2,
+      "i": 1,
+      "split": "calib",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.5561431868131868,
+      "heat_far": 0.0015551675286710142
+    },
+    {
+      "family": 2,
+      "i": 2,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.5561431868131868,
+      "heat_far": 0.0015554845963570946
+    },
+    {
+      "family": 2,
+      "i": 3,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.5561431868131868,
+      "heat_far": 0.0015556622442095794
+    },
+    {
+      "family": 2,
+      "i": 4,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.5561431868131868,
+      "heat_far": 0.0015551675286710142
+    },
+    {
+      "family": 2,
+      "i": 5,
+      "split": "holdout",
+      "f1_native": 1.0,
+      "f1_cpu": 1.0,
+      "heat_near": 0.5561431868131868,
+      "heat_far": 0.0015553046997976163
+    }
+  ],
+  "guards": {
+    "origin": "Authored synthetic matrices only",
+    "uniform": "abster_low_luminance_contrast",
+    "low_contrast": "abster_low_luminance_contrast",
+    "size": "RGB uint8 16-128",
+    "dtype": "RGB uint8 16-128",
+    "depth": "No depth/orientation in scalar review",
+    "orientation": "No depth/orientation in scalar review",
+    "isoluminance": "abster_low_luminance_contrast"
+  },
+  "chroma_native_f1": 1.0,
+  "default_evidence_parity": 18,
+  "default_static_contour_parity": 6,
+  "cli_no_cv2": 0,
+  "cli_api_parity": true
+}

@@ -1,8 +1,12 @@
 """OCROTA: guided edge tracking independent of absolute brightness."""
-import cv2
+try:
+    import cv2
+except ImportError:
+    cv2 = None
 import numpy as np
 
 def evidence(rgb):
+    if cv2 is None: raise RuntimeError("OpenCV unavailable; offline synthetic scalar review is explicitly optional")
     a=rgb.astype(np.float32)/255
     lum=a@np.array([.2126,.7152,.0722],np.float32)
     log=np.log(.06+lum)
@@ -67,3 +71,25 @@ def track_ellipse(rgb,seed,radius=4):
     accepted=bool(.9<=ratio<=1.1 and shift<=radius and after>before*1.015)
     p.update(mask=out if accepted else m,candidate=out,accepted=accepted,edge_before=before,edge_after=after,area_ratio=ratio,ellipse=candidate,metric='mean directional gradient on conic perimeter')
     return p
+
+def review_evidence(rgb,*,backend="native",synthetic=False,depth=None,orientation=False):
+    """Independent static shape evidence. Scalar map is not a directional tracker."""
+    if synthetic is not True: raise ValueError("Authored synthetic matrices only")
+    if depth is not None or orientation: raise ValueError("No depth/orientation in scalar review")
+    if not isinstance(rgb,np.ndarray) or rgb.dtype!=np.uint8 or rgb.ndim!=3 or rgb.shape[2]!=3 or min(rgb.shape[:2])<16 or max(rgb.shape[:2])>128:
+        raise ValueError("RGB uint8 16-128")
+    if backend=="native":
+        if cv2 is None:return dict(status="opencv_unavailable",edge=None,heat=None,scope="static_scalar_evidence")
+        g=evidence(rgb);edge=sum(w*np.hypot(x,y) for w,(x,y) in zip([1.,.65,.65],g))
+        peak=float(edge.max())
+        return dict(status="edge_candidate" if peak>1e-7 else "abster_uniform",edge=edge/peak if peak>1e-7 else None,heat=None,scope="static_scalar_evidence")
+    if backend!="motriz_heat":raise ValueError("Unknown backend")
+    from .motriz_heat import motor
+    # CPU luminance magnitude does not encode isoluminant color boundaries.
+    gray=np.floor(rgb.astype(float)@np.array([.299,.587,.114])+.5)
+    if float(np.ptp(gray))<12:
+        return dict(status="abster_low_luminance_contrast",edge=None,heat=None,scope="static_scalar_evidence")
+    v=motor.executar({"imagem":rgb})
+    if "erro" in v or v["edge_peak"]<30:
+        return dict(status="abster_weak_edges",edge=None,heat=None,scope="static_scalar_evidence")
+    return dict(status="edge_candidate",edge=np.asarray(v["edge"]),heat=np.asarray(v["heat"]),sharpness=v["sharpness"],scope="static_scalar_evidence",depth=None,orientation=None,motor_version="0.1.1")
