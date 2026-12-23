@@ -83,6 +83,11 @@ def review_evidence(rgb,*,backend="native",synthetic=False,depth=None,orientatio
         g=evidence(rgb);edge=sum(w*np.hypot(x,y) for w,(x,y) in zip([1.,.65,.65],g))
         peak=float(edge.max())
         return dict(status="edge_candidate" if peak>1e-7 else "abster_uniform",edge=edge/peak if peak>1e-7 else None,heat=None,scope="static_scalar_evidence")
+    if backend=="motriz_chromatic":
+        from .motriz_heat_chromatic import motor
+        result=motor.executar({"imagem":rgb,"modo":"chromatic_scalar","synthetic":True})
+        if result["estado"]!="edge_candidate":return dict(status="abster_"+result["reason"],edge=None,heat=None,scope="static_chromatic_evidence")
+        return dict(status="edge_candidate",edge=np.asarray(result["edge"]),heat=np.asarray(result["heat"]),scope=result["scope"],depth=None,orientation=None,motor_version="0.1.2",density=result["density"])
     if backend!="motriz_heat":raise ValueError("Unknown backend")
     from .motriz_heat import motor
     # CPU luminance magnitude does not encode isoluminant color boundaries.

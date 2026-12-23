@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from .contour_v13 import review_evidence
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("image");p.add_argument("--synthetic",action="store_true");p.add_argument("--backend",choices=["native","motriz_heat"],default="native");p.add_argument("--out",required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("image");p.add_argument("--synthetic",action="store_true");p.add_argument("--backend",choices=["native","motriz_heat","motriz_chromatic"],default="native");p.add_argument("--out",required=True);a=p.parse_args()
     if not a.synthetic:p.error("explicit --synthetic required")
     rgb=np.asarray(Image.open(a.image).convert("RGB"))
     review=review_evidence(rgb,synthetic=True,backend=a.backend)
