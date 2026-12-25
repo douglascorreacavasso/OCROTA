@@ -1,4 +1,4 @@
-"""OCROTA R1: local synthetic-only OCR audit. Original Tesseract model untouched."""
+"""OCROTA R3: local synthetic-only bilingual OCR audit. Original Tesseract model untouched."""
 import argparse,hashlib,io,json,math,os,sqlite3,sys,time,subprocess,re
 from pathlib import Path
 from PIL import Image
@@ -8,7 +8,7 @@ import ocr_espacial as spatial
 
 HERE=Path(__file__).resolve().parent;FACT=HERE/"cognitive_factories"
 NATIVE_REF="d89f0a78c65aad33ceed3054f2d62455075527cb"
-NATIVE_PINS={'ocr_camadas.py': '9a7bab5e8d9cb8fa8261a2dd3325d39182d6c9860b47e9997db3c075be669b97', 'ocr_espacial.py': '3892152d869306b7eb86abf303cdd6e880e4cd1ebdefd222741ccd481e7969cd'}
+NATIVE_PINS={'ocr_camadas.py': '3168f75ee569eb5e1af01230e9b93400898d2dad332aa7a4c5985a71dec45014', 'ocr_espacial.py': '3892152d869306b7eb86abf303cdd6e880e4cd1ebdefd222741ccd481e7969cd'}
 FACT_PIN="9afb2c2a2779dd04ea9afc4b691ea0731422afd1db1f925834649d78ff57e985"
 def sha(b):return hashlib.sha256(b).hexdigest()
 def canon(v):return json.dumps(v,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False)
@@ -65,11 +65,21 @@ def oracle(spec,words,associated,located,config):
         depth_ok &= all(w["median_distance_m"] is None for w in associated)
         spatial_ok &= located is None
     return {"text_exact":bool(ok_text),"box_iou":bool(boxes),"layer_exact":bool(layer),"depth_exact":bool(depth_ok),"spatial_exact":bool(spatial_ok),"cer":cer,"expected_words":len(target),"observed_words":len(texts)}
-def engine_identity(executable,tessdata):
-    exe=Path(executable).resolve();td=Path(tessdata).resolve();model=td/"eng.traineddata"
-    if exe.name!="tesseract" or not exe.is_file() or not model.is_file() or model.is_symlink():raise ValueError("installed local engine and eng model required")
-    # Explicit existing LSTM model only; no downloading, no model update.
-    return {"executable_sha":sha(exe.read_bytes()),"model_sha":sha(model.read_bytes()),"language":"eng","native_ref":NATIVE_REF,"numpy":np.__version__,"pillow":Image.__version__}
+KNOWN_MODELS={"eng":"7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2","por":"016c6a371bb1e4c48fe521908cf3ba3d751fade0ab846ad5d4086b563f5c528c"}
+KNOWN_ENGINES={"74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b":{"eng"},"ccd044d6cf16eaaad151260e1fcc5e3e1504cd1b8644e940b4f7ae3e315dd0d3":{"eng","por"}}
+def engine_identity(executable,tessdata,languages=("eng",)):
+    exe=Path(executable).resolve();td=Path(tessdata).resolve()
+    if exe.name.casefold() not in ("tesseract","tesseract.exe") or not exe.is_file():raise ValueError("installed local engine required")
+    if not isinstance(languages,(tuple,list)) or not languages or len(languages)!=len(set(languages)) or any(x not in KNOWN_MODELS for x in languages):raise ValueError("explicit reviewed language list")
+    es=sha(exe.read_bytes())
+    if es not in KNOWN_ENGINES or not set(languages)<=KNOWN_ENGINES[es]:raise ValueError("unreviewed engine/model; separate native review required")
+    models={}
+    for lang in sorted(languages):
+        model=td/(lang+".traineddata")
+        if not model.is_file() or model.is_symlink():raise ValueError("installed local language model required")
+        models[lang]=sha(model.read_bytes())
+        if models[lang]!=KNOWN_MODELS[lang]:raise ValueError("unreviewed language model")
+    return {"executable_sha":es,"models":models,"languages":sorted(languages),"oem":1,"native_ref":NATIVE_REF,"numpy":np.__version__,"pillow":Image.__version__}
 class CognitiveOCR:
     def __init__(self,scope_file,sidecar,executable,tessdata):
         self.scope_file=Path(scope_file).resolve();self.root=self.scope_file.parent
@@ -78,12 +88,12 @@ class CognitiveOCR:
         self.scope_digest=digest(self.scope);self.specs={x["id"]:x for x in self.scope["fixtures"]}
         if any(not re.fullmatch(r"[a-z0-9-]{1,64}",id) for id in self.specs):raise ValueError("invalid fixture identity")
         if len(self.specs)!=len(self.scope["fixtures"]):raise ValueError("duplicate fixtures")
-        self.executable=str(Path(executable).resolve());self.tessdata=str(Path(tessdata).resolve());self.engine=engine_identity(executable,tessdata)
+        self.executable=str(Path(executable).resolve());self.tessdata=str(Path(tessdata).resolve());self.engine=engine_identity(executable,tessdata,self.scope["engine"]["languages"])
         if self.scope["engine"]!=self.engine:raise ValueError("engine/model mismatch")
-        if self.engine["executable_sha"]!="74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b" or self.engine["model_sha"]!="7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2":raise ValueError("unreviewed engine/model; separate native review required")
+
         os.environ["TESSDATA_PREFIX"]=self.tessdata
         p=Path(sidecar)
-        if p.is_symlink() or p.name!="ocrota-cognitive-r1.sqlite":raise ValueError("isolated sidecar")
+        if p.is_symlink() or p.name!="ocrota-cognitive-r3.sqlite":raise ValueError("isolated sidecar")
         self.db=sqlite3.connect(p);self.db.row_factory=sqlite3.Row
         self.db.executescript("""CREATE TABLE IF NOT EXISTS kv(name TEXT PRIMARY KEY,value TEXT);
         CREATE TABLE IF NOT EXISTS preflight(key TEXT PRIMARY KEY,receipt TEXT);
@@ -114,7 +124,7 @@ class CognitiveOCR:
             raw[name]=p.read_bytes()
             if sha(raw[name])!=s["files"][name]:raise ValueError("fixture digest changed")
         if json.loads(raw["resultado.json"])["distance_kind"]!=s["kind"]:raise ValueError("distance kind")
-        if engine_identity(self.executable,self.tessdata)!=self.engine or os.environ.get("TESSDATA_PREFIX")!=self.tessdata:raise ValueError("model/engine changed")
+        if engine_identity(self.executable,self.tessdata,self.engine["languages"])!=self.engine or os.environ.get("TESSDATA_PREFIX")!=self.tessdata:raise ValueError("model/engine changed")
         rawim=Image.open(io.BytesIO(raw["antes.png"]))
         if rawim.width*rawim.height>2_000_000:raise ValueError("image pixel limit")
         im=rawim.convert("RGB")
@@ -157,15 +167,17 @@ class CognitiveOCR:
             if observed!=r["evidence"] or expected!=r["approved"] or r["revision"]!=s["revision"] or r["preflightKey"]!=pre["key"]:return {"state":"abstain","reason":"cached_oracle_mismatch","approved":False,"graph_written":False}
             return {**r,"result":result,"reused":True,"native_source_fresh":True,"graph_written":False}
         cfg=s["config"]
-        if cfg["lang"]!="eng" or type(cfg["psm"]) is not int or not 0<=cfg["psm"]<=13:raise ValueError("approved local OCR options")
-        rk=digest([imgsha,self.engine,cfg["lang"],cfg["psm"],NATIVE_PINS["ocr_camadas.py"]])
+        langs=cfg["lang"].split("+")
+        if not langs or len(langs)!=len(set(langs)) or any(lang not in self.engine["models"] for lang in langs) or cfg.get("oem")!=1 or type(cfg["psm"]) is not int or not 0<=cfg["psm"]<=13:raise ValueError("approved local OCR options and explicit LSTM OEM1")
+        selected_models={lang:self.engine["models"][lang] for lang in langs}
+        rk=digest([imgsha,self.engine["executable_sha"],selected_models,cfg["lang"],cfg["psm"],cfg["oem"],NATIVE_PINS["ocr_camadas.py"]])
         old=self.db.execute("SELECT * FROM recognition WHERE key=?",(rk,)).fetchone()
         if old:
             words=json.loads(old["words"])
             if digest(words)!=old["result_sha"] or old["source_sha"]!=imgsha or old["engine_sha"]!=digest(self.engine):return {"state":"abstain","reason":"recognition_cache_corrupt","approved":False,"graph_written":False}
             reco_hit=True
         else:
-            words=native.recognize(im,cfg["lang"],cfg["psm"],self.executable);self.inferences+=1;reco_hit=False
+            words=native.recognize(im,cfg["lang"],cfg["psm"],self.executable,cfg["oem"],self.tessdata);self.inferences+=1;reco_hit=False
         trace=["native_ocr"];associated=native.associate(words,mask,dep,cfg["min_fraction"]);self.associations+=1;trace.append("native_layer")
         if dep is not None:
             located=spatial.locate(associated,mask,dep,*cfg["intrinsics"],cfg["min_conf"],cfg["min_samples"]);self.spatial_calls+=1;trace.append("native_spatial")
@@ -176,7 +188,7 @@ class CognitiveOCR:
         _,_,_,_,after,_=self.snapshot(req["id"])
         if after!=source:return {"state":"abstain","reason":"source_changed","approved":False,"graph_written":False}
         rule,truth=gate("final",{"conformity":cf["conforme"],"text":evidence["text_exact"],"boxes":evidence["box_iou"],"layers":evidence["layer_exact"],"depth":evidence["depth_exact"],"spatial":evidence["spatial_exact"],"source_current":True})
-        approved=rule=="permitido";r={"state":"audited","fixture":req["id"],"revision":s["revision"],"preflightKey":pre["key"],"approved":approved,"resultDigest":digest(result),"stages":["recipe_conformity_or_skip","rule_gate","metacognition_validate/assertion_or_reflect"],"truth":truth,"evidence":evidence,"partition":s["partition"],"native_source_fresh":True,"preflight_cache":prehit,"recognition_cache":reco_hit,"reused":False,"graph_written":False}
+        approved=rule=="permitido";r={"state":"audited","fixture":req["id"],"revision":s["revision"],"preflightKey":pre["key"],"approved":approved,"resultDigest":digest(result),"stages":["recipe_conformity_or_skip","rule_gate","metacognition_validate/assertion_or_reflect"],"truth":truth,"evidence":evidence,"partition":s["partition"],"native_source_fresh":True,"preflight_cache":prehit,"recognition_cache":reco_hit,"language":cfg["lang"],"model_hashes":selected_models,"oem":1,"reused":False,"graph_written":False}
         self.db.execute("BEGIN IMMEDIATE")
         try:
             prior=self.db.execute("SELECT receipt,result,result_sha FROM ledger WHERE key=?",(key,)).fetchone()
@@ -237,7 +249,7 @@ class CognitiveOCR:
         if stages not in (["native_ocr","native_layer"],["native_ocr","native_layer","native_spatial"]):return {"state":"abstain","reason":"typed_order"}
         return {"state":"proposal_only","graph":grafo_receita({"nos":stages,"arestas":[[a,b] for a,b in zip(stages,stages[1:])]}),"executed":False}
     def status(self):
-        return {**{t:self.db.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("ledger","recognition","nodes","edges","queue","preflight")},"inferences_this_process":self.inferences,"associations_this_process":self.associations,"spatial_this_process":self.spatial_calls,"model_unchanged":engine_identity(self.executable,self.tessdata)==self.engine,"promoted":False}
+        return {**{t:self.db.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("ledger","recognition","nodes","edges","queue","preflight")},"inferences_this_process":self.inferences,"associations_this_process":self.associations,"spatial_this_process":self.spatial_calls,"model_unchanged":engine_identity(self.executable,self.tessdata,self.engine["languages"])==self.engine,"promoted":False}
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--scope",required=True);p.add_argument("--sidecar",required=True);p.add_argument("--tesseract",required=True);p.add_argument("--tessdata",required=True);p.add_argument("--limit",type=int,default=4);p.add_argument("--enqueue",action="store_true");p.add_argument("--experimental",action="store_true",required=True)
     a=p.parse_args();c=CognitiveOCR(a.scope,a.sidecar,a.tesseract,a.tessdata)

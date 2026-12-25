@@ -1,0 +1,544 @@
+{
+  "passed": 90,
+  "checks": [
+    "frozen before inference",
+    "independent font families",
+    "actual native equivalent por-dev-00",
+    "independent oracle por-dev-00",
+    "native model language exact por-dev-00",
+    "warm exact receipt por-dev-00",
+    "actual native equivalent por-dev-01",
+    "independent oracle por-dev-01",
+    "native model language exact por-dev-01",
+    "warm exact receipt por-dev-01",
+    "actual native equivalent por-dev-02",
+    "independent oracle por-dev-02",
+    "native model language exact por-dev-02",
+    "warm exact receipt por-dev-02",
+    "actual native equivalent por-dev-03",
+    "independent oracle por-dev-03",
+    "native model language exact por-dev-03",
+    "warm exact receipt por-dev-03",
+    "actual native equivalent por-dev-04",
+    "independent oracle por-dev-04",
+    "native model language exact por-dev-04",
+    "warm exact receipt por-dev-04",
+    "actual native equivalent por-dev-05",
+    "independent oracle por-dev-05",
+    "native model language exact por-dev-05",
+    "warm exact receipt por-dev-05",
+    "actual native equivalent por-hold-00",
+    "independent oracle por-hold-00",
+    "native model language exact por-hold-00",
+    "warm exact receipt por-hold-00",
+    "actual native equivalent por-hold-01",
+    "independent oracle por-hold-01",
+    "native model language exact por-hold-01",
+    "warm exact receipt por-hold-01",
+    "actual native equivalent por-hold-02",
+    "independent oracle por-hold-02",
+    "native model language exact por-hold-02",
+    "warm exact receipt por-hold-02",
+    "actual native equivalent por-hold-03",
+    "independent oracle por-hold-03",
+    "native model language exact por-hold-03",
+    "warm exact receipt por-hold-03",
+    "actual native equivalent eng-dev-00",
+    "independent oracle eng-dev-00",
+    "native model language exact eng-dev-00",
+    "warm exact receipt eng-dev-00",
+    "actual native equivalent eng-dev-01",
+    "independent oracle eng-dev-01",
+    "native model language exact eng-dev-01",
+    "warm exact receipt eng-dev-01",
+    "actual native equivalent eng-hold-00",
+    "independent oracle eng-hold-00",
+    "native model language exact eng-hold-00",
+    "warm exact receipt eng-hold-00",
+    "actual native equivalent eng-hold-01",
+    "independent oracle eng-hold-01",
+    "native model language exact eng-hold-01",
+    "warm exact receipt eng-hold-01",
+    "actual native equivalent eng-switch",
+    "independent oracle eng-switch",
+    "native model language exact eng-switch",
+    "warm exact receipt eng-switch",
+    "actual native equivalent por-eng-switch",
+    "independent oracle por-eng-switch",
+    "native model language exact por-eng-switch",
+    "warm exact receipt por-eng-switch",
+    "actual native equivalent por-return",
+    "independent oracle por-return",
+    "native model language exact por-return",
+    "warm exact receipt por-return",
+    "actual native equivalent por-blank-negative",
+    "independent oracle por-blank-negative",
+    "native model language exact por-blank-negative",
+    "warm exact receipt por-blank-negative",
+    "language switch never reuses Portuguese OCR",
+    "return to identical approved Portuguese model/image reuses only native recognition",
+    "blank Portuguese negative no graph",
+    "17 actual candidate LSTM calls, one genuine composition reuse",
+    "all immutable candidates recorded",
+    "held-out receipts separate",
+    "holdout never learns OCR cache",
+    "persistent semantic retrieval typed composition",
+    "retrieval no execution",
+    "source stale refused",
+    "revision stale refused",
+    "restart exact Portuguese model receipt",
+    "actual native Portuguese CLI",
+    "candidate equal native Portuguese CLI words",
+    "legacy native default exact R2 regression",
+    "installed executable and both model hashes unchanged"
+  ],
+  "cases": [
+    {
+      "id": "por-dev-00",
+      "partition": "dev",
+      "language": "por",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "AÇÃO",
+        "CAFÉ",
+        "CORAÇÃO"
+      ]
+    },
+    {
+      "id": "por-dev-01",
+      "partition": "dev",
+      "language": "por",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "MÚSICA",
+        "PÃO",
+        "FÉRIAS"
+      ]
+    },
+    {
+      "id": "por-dev-02",
+      "partition": "dev",
+      "language": "por",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "MAÇÃ",
+        "INFORMAÇÃO",
+        "ÁGUA"
+      ]
+    },
+    {
+      "id": "por-dev-03",
+      "partition": "dev",
+      "language": "por",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "LÍNGUA",
+        "CÉU",
+        "PÚBLICO"
+      ]
+    },
+    {
+      "id": "por-dev-04",
+      "partition": "dev",
+      "language": "por",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "NÚMERO",
+        "MÃE",
+        "AVÓ"
+      ]
+    },
+    {
+      "id": "por-dev-05",
+      "partition": "dev",
+      "language": "por",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "SAÚDE",
+        "MÉTODO",
+        "ÓRGÃO"
+      ]
+    },
+    {
+      "id": "por-hold-00",
+      "partition": "holdout",
+      "language": "por",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "RAZÃO",
+        "ALEGRIA",
+        "CIÊNCIA"
+      ]
+    },
+    {
+      "id": "por-hold-01",
+      "partition": "holdout",
+      "language": "por",
+      "approved": false,
+      "cache": false,
+      "oracle": {
+        "text_exact": false,
+        "box_iou": false,
+        "layer_exact": false,
+        "depth_exact": false,
+        "spatial_exact": false,
+        "cer": 0.1875,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "BÊNÇÃO",
+        "JÚLIA",
+        "vôo"
+      ]
+    },
+    {
+      "id": "por-hold-02",
+      "partition": "holdout",
+      "language": "por",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "PÊSSEGO",
+        "ACÚSTICA",
+        "CÂMERA"
+      ]
+    },
+    {
+      "id": "por-hold-03",
+      "partition": "holdout",
+      "language": "por",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "SÍMBOLO",
+        "LÓGICA",
+        "AÇÚCAR"
+      ]
+    },
+    {
+      "id": "eng-dev-00",
+      "partition": "dev",
+      "language": "eng",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "LANTERN",
+        "GARDEN",
+        "MATRIX"
+      ]
+    },
+    {
+      "id": "eng-dev-01",
+      "partition": "dev",
+      "language": "eng",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "CLOUD",
+        "PAPER",
+        "BRIDGE"
+      ]
+    },
+    {
+      "id": "eng-hold-00",
+      "partition": "holdout",
+      "language": "eng",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "RIVER",
+        "FOREST",
+        "VECTOR"
+      ]
+    },
+    {
+      "id": "eng-hold-01",
+      "partition": "holdout",
+      "language": "eng",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "WINDOW",
+        "SIGNAL",
+        "GEOMETRY"
+      ]
+    },
+    {
+      "id": "eng-switch",
+      "partition": "review",
+      "language": "eng",
+      "approved": false,
+      "cache": false,
+      "oracle": {
+        "text_exact": false,
+        "box_iou": false,
+        "layer_exact": false,
+        "depth_exact": false,
+        "spatial_exact": false,
+        "cer": 0.29411764705882354,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "ACAO",
+        "CAFE",
+        "CORACAO"
+      ]
+    },
+    {
+      "id": "por-eng-switch",
+      "partition": "review",
+      "language": "por+eng",
+      "approved": true,
+      "cache": false,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "AÇÃO",
+        "CAFÉ",
+        "CORAÇÃO"
+      ]
+    },
+    {
+      "id": "por-return",
+      "partition": "review",
+      "language": "por",
+      "approved": true,
+      "cache": true,
+      "oracle": {
+        "text_exact": true,
+        "box_iou": true,
+        "layer_exact": true,
+        "depth_exact": true,
+        "spatial_exact": true,
+        "cer": 0.0,
+        "expected_words": 3,
+        "observed_words": 3
+      },
+      "text": [
+        "AÇÃO",
+        "CAFÉ",
+        "CORAÇÃO"
+      ]
+    },
+    {
+      "id": "por-blank-negative",
+      "partition": "review",
+      "language": "por",
+      "approved": false,
+      "cache": false,
+      "oracle": {
+        "text_exact": false,
+        "box_iou": false,
+        "layer_exact": false,
+        "depth_exact": false,
+        "spatial_exact": false,
+        "cer": 1.0,
+        "expected_words": 3,
+        "observed_words": 0
+      },
+      "text": []
+    }
+  ],
+  "native_baseline": {
+    "p50_ms": 125.9535,
+    "p95_ms": 136.7646
+  },
+  "cold_audit": {
+    "p50_ms": 167.637,
+    "p95_ms": 210.1042
+  },
+  "warm_audit": {
+    "p50_ms": 20.40435,
+    "p95_ms": 22.4114
+  },
+  "model": {
+    "executable_sha": "ccd044d6cf16eaaad151260e1fcc5e3e1504cd1b8644e940b4f7ae3e315dd0d3",
+    "models": {
+      "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "por": "016c6a371bb1e4c48fe521908cf3ba3d751fade0ab846ad5d4086b563f5c528c"
+    },
+    "languages": [
+      "eng",
+      "por"
+    ],
+    "oem": 1,
+    "native_ref": "d89f0a78c65aad33ceed3054f2d62455075527cb",
+    "numpy": "2.5.5",
+    "pillow": "12.1.1"
+  },
+  "candidate_inferences": 17,
+  "baseline_inferences": 18,
+  "status": {
+    "ledger": 18,
+    "recognition": 9,
+    "nodes": 24,
+    "edges": 16,
+    "queue": 0,
+    "preflight": 18,
+    "inferences_this_process": 17,
+    "associations_this_process": 18,
+    "spatial_this_process": 10,
+    "model_unchanged": true,
+    "promoted": false
+  },
+  "por_dev_approved": 6,
+  "por_hold_approved": 3,
+  "eng_approved": 4,
+  "no_private_inputs": true,
+  "model_retrained": false,
+  "warm_speedup_vs_native": 6.172874901675378,
+  "portuguese_literal_words": {
+    "exact": 29,
+    "total": 30,
+    "casefold_equal": 30,
+    "accent_casefold_equal": 29,
+    "accent_targets": 29
+  }
+}
