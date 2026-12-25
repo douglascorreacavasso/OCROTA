@@ -1,0 +1,835 @@
+{
+  "actual_model": {
+    "executable_sha": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+    "language": "eng",
+    "model_sha": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "native_ref": "d89f0a78c65aad33ceed3054f2d62455075527cb",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "baseline_native_inferences": 40,
+  "cases": [
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-00",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-01",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-02",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-03",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-04",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-05",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-06",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-07",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-08",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-09",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-10",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-11",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-12",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-13",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-14",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-15",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-16",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-17",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-18",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-19",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-20",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-21",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-22",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "dev-23",
+      "partition": "dev",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-00",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-01",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-02",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-03",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-04",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-05",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-06",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-07",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-08",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-09",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-10",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "holdout-11",
+      "partition": "holdout",
+      "recognized_reused": false
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "composition-0",
+      "partition": "review",
+      "recognized_reused": true
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "composition-1",
+      "partition": "review",
+      "recognized_reused": true
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "composition-2",
+      "partition": "review",
+      "recognized_reused": true
+    },
+    {
+      "approved": true,
+      "evidence": {
+        "box_iou": true,
+        "cer": 0.0,
+        "depth_exact": true,
+        "expected_words": 3,
+        "layer_exact": true,
+        "observed_words": 3,
+        "spatial_exact": true,
+        "text_exact": true
+      },
+      "id": "composition-3",
+      "partition": "review",
+      "recognized_reused": true
+    }
+  ],
+  "checks": [
+    "holdout frozen before inference",
+    "independent held-out font families",
+    "exact native same task dev-00",
+    "independent oracle equivalent dev-00",
+    "repeat exact no graph write dev-00",
+    "exact native same task dev-01",
+    "independent oracle equivalent dev-01",
+    "repeat exact no graph write dev-01",
+    "exact native same task dev-02",
+    "independent oracle equivalent dev-02",
+    "repeat exact no graph write dev-02",
+    "exact native same task dev-03",
+    "independent oracle equivalent dev-03",
+    "repeat exact no graph write dev-03",
+    "exact native same task dev-04",
+    "independent oracle equivalent dev-04",
+    "repeat exact no graph write dev-04",
+    "exact native same task dev-05",
+    "independent oracle equivalent dev-05",
+    "repeat exact no graph write dev-05",
+    "exact native same task dev-06",
+    "independent oracle equivalent dev-06",
+    "repeat exact no graph write dev-06",
+    "exact native same task dev-07",
+    "independent oracle equivalent dev-07",
+    "repeat exact no graph write dev-07",
+    "exact native same task dev-08",
+    "independent oracle equivalent dev-08",
+    "repeat exact no graph write dev-08",
+    "exact native same task dev-09",
+    "independent oracle equivalent dev-09",
+    "repeat exact no graph write dev-09",
+    "exact native same task dev-10",
+    "independent oracle equivalent dev-10",
+    "repeat exact no graph write dev-10",
+    "exact native same task dev-11",
+    "independent oracle equivalent dev-11",
+    "repeat exact no graph write dev-11",
+    "exact native same task dev-12",
+    "independent oracle equivalent dev-12",
+    "repeat exact no graph write dev-12",
+    "exact native same task dev-13",
+    "independent oracle equivalent dev-13",
+    "repeat exact no graph write dev-13",
+    "exact native same task dev-14",
+    "independent oracle equivalent dev-14",
+    "repeat exact no graph write dev-14",
+    "exact native same task dev-15",
+    "independent oracle equivalent dev-15",
+    "repeat exact no graph write dev-15",
+    "exact native same task dev-16",
+    "independent oracle equivalent dev-16",
+    "repeat exact no graph write dev-16",
+    "exact native same task dev-17",
+    "independent oracle equivalent dev-17",
+    "repeat exact no graph write dev-17",
+    "exact native same task dev-18",
+    "independent oracle equivalent dev-18",
+    "repeat exact no graph write dev-18",
+    "exact native same task dev-19",
+    "independent oracle equivalent dev-19",
+    "repeat exact no graph write dev-19",
+    "exact native same task dev-20",
+    "independent oracle equivalent dev-20",
+    "repeat exact no graph write dev-20",
+    "exact native same task dev-21",
+    "independent oracle equivalent dev-21",
+    "repeat exact no graph write dev-21",
+    "exact native same task dev-22",
+    "independent oracle equivalent dev-22",
+    "repeat exact no graph write dev-22",
+    "exact native same task dev-23",
+    "independent oracle equivalent dev-23",
+    "repeat exact no graph write dev-23",
+    "exact native same task holdout-00",
+    "independent oracle equivalent holdout-00",
+    "repeat exact no graph write holdout-00",
+    "exact native same task holdout-01",
+    "independent oracle equivalent holdout-01",
+    "repeat exact no graph write holdout-01",
+    "exact native same task holdout-02",
+    "independent oracle equivalent holdout-02",
+    "repeat exact no graph write holdout-02",
+    "exact native same task holdout-03",
+    "independent oracle equivalent holdout-03",
+    "repeat exact no graph write holdout-03",
+    "exact native same task holdout-04",
+    "independent oracle equivalent holdout-04",
+    "repeat exact no graph write holdout-04",
+    "exact native same task holdout-05",
+    "independent oracle equivalent holdout-05",
+    "repeat exact no graph write holdout-05",
+    "exact native same task holdout-06",
+    "independent oracle equivalent holdout-06",
+    "repeat exact no graph write holdout-06",
+    "exact native same task holdout-07",
+    "independent oracle equivalent holdout-07",
+    "repeat exact no graph write holdout-07",
+    "exact native same task holdout-08",
+    "independent oracle equivalent holdout-08",
+    "repeat exact no graph write holdout-08",
+    "exact native same task holdout-09",
+    "independent oracle equivalent holdout-09",
+    "repeat exact no graph write holdout-09",
+    "exact native same task holdout-10",
+    "independent oracle equivalent holdout-10",
+    "repeat exact no graph write holdout-10",
+    "exact native same task holdout-11",
+    "independent oracle equivalent holdout-11",
+    "repeat exact no graph write holdout-11",
+    "exact native same task composition-0",
+    "independent oracle equivalent composition-0",
+    "repeat exact no graph write composition-0",
+    "exact native same task composition-1",
+    "independent oracle equivalent composition-1",
+    "repeat exact no graph write composition-1",
+    "exact native same task composition-2",
+    "independent oracle equivalent composition-2",
+    "repeat exact no graph write composition-2",
+    "exact native same task composition-3",
+    "independent oracle equivalent composition-3",
+    "repeat exact no graph write composition-3",
+    "36 novel native LSTM inferences, four image-composition cache hits",
+    "only required native downstream operations",
+    "typed same image reuse across changed layer contexts",
+    "holdout receipts separate",
+    "holdout never writes recognition learning",
+    "semantic weighted XYZ exact baseline",
+    "typed composition candidate",
+    "wrong typed order rejected",
+    "retrieval/recipe does not execute or write",
+    "durable queue dedupe",
+    "empty repeat pulse",
+    "queue existing proof no inference",
+    "native OCR CLI real output",
+    "candidate identical native CLI OCR layers",
+    "separate reopen exact receipt cache",
+    "source digest stale denied",
+    "revision stale denied",
+    "no arbitrary source",
+    "fixture byte mutation rejected, no inference",
+    "mutation no graph or inference",
+    "cached result corruption rejected",
+    "restored receipt exact",
+    "original model and engine exact hashes unchanged",
+    "native source unchanged"
+  ],
+  "cold_audit": {
+    "p50_ms": 375.7809935,
+    "p95_ms": 1433.636669
+  },
+  "composition_approved": 4,
+  "development_approved": 24,
+  "holdout_approved": 12,
+  "holdout_training": false,
+  "inferences_candidate": 36,
+  "model_trained": false,
+  "native_baseline": {
+    "p50_ms": 436.3798315,
+    "p95_ms": 1897.758752
+  },
+  "no_private_inputs": true,
+  "passed": 146,
+  "status": {
+    "associations_this_process": 40,
+    "edges": 26,
+    "inferences_this_process": 36,
+    "ledger": 40,
+    "model_unchanged": true,
+    "nodes": 28,
+    "preflight": 40,
+    "promoted": false,
+    "queue": 0,
+    "recognition": 24,
+    "spatial_this_process": 22
+  },
+  "warm_audit": {
+    "p50_ms": 11.2625635,
+    "p95_ms": 18.428712
+  },
+  "warm_speedup_vs_native": 38.7460484906478
+}
