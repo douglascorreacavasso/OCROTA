@@ -16,7 +16,7 @@ class CainDocumentTests(unittest.TestCase):
             d.text((40,130),'TOTAL ITEMS 123',font=font,fill=20)
             im.save(source); sha=hashlib.sha256(source.read_bytes()).hexdigest()
             cmd=[sys.executable,'-B',str(ENTRY),'--tool','ocr_cain']
-            args=[str(source),'--out',str(out),'--db',str(db),'--lang','eng','--authorized-document']
+            args=[str(source),'--out',str(out),'--db',str(db),'--lang','eng','--explore','--authorized-document']
             denied=subprocess.run(cmd+args[:-1],capture_output=True)
             self.assertNotEqual(denied.returncode,0);self.assertFalse(out.exists());self.assertFalse(db.exists())
             subprocess.run(cmd+args,check=True,capture_output=True)
@@ -41,8 +41,25 @@ class CainDocumentTests(unittest.TestCase):
                 self.assertIsNone(dbase.execute('SELECT state FROM cain_graph').fetchone())
                 self.assertEqual(dbase.execute('SELECT COUNT(*) FROM receipts').fetchone()[0],0)
             with patch('ocr_cain.propose',side_effect=ValueError('test failure')):
-                result=compare(source,p/'fallback',other,'eng')
+                result=compare(source,p/'fallback',other,'eng',explore=True)
                 self.assertEqual(result['route'],'baseline_fallback')
                 self.assertFalse(result['alternatives'])
             self.assertNotEqual(subprocess.run(cmd+args,capture_output=True).returncode,0)
+            expected=' '.join(w['text'] for w in report['baseline']['words'])
+            untouched=p/'untouched.sqlite'
+            baseline=compare(source,p/'base',untouched,'eng',expected=expected)
+            self.assertEqual(baseline['route'],'baseline_goal_met');self.assertFalse(untouched.exists())
+            self.assertEqual(baseline['phases'],[])
+            # Original OCR CLI uses the same normal-first path for an authorized document.
+            env=dict(os.environ,LOCALAPPDATA=str(p/'isolated-profile'))
+            subprocess.run([sys.executable,'-B',str(ENTRY.with_name('ocr_camadas.py')),str(source),'--out',str(p/'existing-flow'),'--lang','eng','--authorized-document','--expected',expected],env=env,capture_output=True,check=True)
+            existing=json.loads((p/'existing-flow'/'ocr-cain.json').read_text('utf-8'))
+            self.assertEqual(existing['route'],'baseline_goal_met')
+            self.assertFalse((p/'isolated-profile').exists())
+            exhausted=compare(source,p/'wrong',p/'exhausted.sqlite','eng',expected='IMPOSSIBLE REFERENCE')
+            self.assertFalse(exhausted['baseline']['goal_met'])
+            self.assertFalse(exhausted['goal_met_candidate'])
+            self.assertEqual([x['kind'] for x in exhausted['phases']],['simple','combination'])
+            self.assertTrue(any(len(c['path'])==3 for c in exhausted['alternatives']))
+            self.assertFalse(exhausted['auto_selected'])
 if __name__=='__main__': unittest.main()

@@ -62,7 +62,7 @@ class App:
         for column,(label,action) in enumerate((('Visualizador 3D local',self.open_viewer),('Superfícies 3D locais',self.open_surface),('Explorar regiões',self.open_regions))):
             tools.columnconfigure(column,weight=1)
             ttk.Button(tools,text=label,command=action).grid(row=0,column=column,sticky='ew',padx=3)
-        self.cain_button=ttk.Button(panel,text='CAIN R24 - OCR de documento',command=self.open_cain)
+        self.cain_button=ttk.Button(panel,text='OCR de documento (CAIN se necessario)',command=self.open_cain)
         self.cain_button.grid(row=20,columnspan=2,sticky='ew',pady=4)
         ttk.Button(panel,text='Revisar recibo CAIN',command=self.review_cain).grid(row=20,column=2,sticky='ew',pady=4)
         root.protocol('WM_DELETE_WINDOW',self.close)
@@ -82,7 +82,7 @@ class App:
     def open_cain(self):
         if self.proc is not None:
             messagebox.showinfo('OCROTA','Aguarde o fim do processamento.');return
-        if not messagebox.askyesno('CAIN R24','Comparar OCR de documento local autorizado, sem alterar o original?'):
+        if not messagebox.askyesno('CAIN R24','Processar documento local autorizado? CAIN somente se o OCR normal nao atingir o objetivo. Original preservado.'):
             return
         chosen=filedialog.askopenfilename(title='Documento local autorizado',filetypes=[('Imagens','*.png *.jpg *.jpeg *.bmp *.tif *.tiff')])
         if not chosen:return

@@ -95,7 +95,18 @@ def main():
     p.add_argument('--out', default='resultado-ocr'); p.add_argument('--lang', default='por+eng')
     p.add_argument('--psm', type=int, default=11); p.add_argument('--min-fraction', type=float, default=.7)
     p.add_argument('--tesseract', default='tesseract')
+    p.add_argument('--authorized-document', action='store_true',help='static document file: normal OCR first, CAIN if needed (not spatial)')
+    p.add_argument('--expected',help='authorized exact reference transcript')
+    p.add_argument('--explore',action='store_true')
     args = p.parse_args()
+    if args.authorized_document:
+        from ocr_cain import compare
+        import os
+        db=Path(os.environ.get('LOCALAPPDATA',Path.home()))/'OCROTA'/'cain24-documents.sqlite'
+        result=compare(args.source,args.out,db,args.lang,args.expected,explore=args.explore)
+        print(json.dumps({'route':result['route'],'alternatives':len(result['alternatives'])}))
+        return
+    if args.expected or args.explore:p.error('document authorization required')
     print(json.dumps(run(args.source, args.out, args.lang, args.psm, args.min_fraction, args.tesseract)['counts']))
 
 
