@@ -150,3 +150,8 @@ Correção do teste de caminhos Windows, validação da janela real e exportaç�
 ## Organização interna — PTSA
 
 `programa/motores/` concentra os módulos Python; `programa/interface/` contém visualizadores HTML; `programa/testes/` contém regressões; `programa/ferramentas/` contém builds, benchmarks e validação. Para desenvolvimento, defina PYTHONPATH com os três diretórios Python (separador `;` no Windows e `:` no Linux) antes dos comandos de teste. A raiz mantém index, instalador oficial quando aprovado, documentação e requisitos.
+
+
+## Candidato 0.1.2-cain-r24: OCR de documentos autorizado
+
+[Uso, arquitetura e limites](documentos/CAIN-R24-DOCUMENTOS.md).

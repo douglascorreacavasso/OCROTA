@@ -19,3 +19,6 @@
 *.docx binary
 *.xlsx binary
 # --- fim do bloco ---
+
+# Preserve the upstream CAIN content hashes on all checkout platforms.
+programa/motores/cain24/** -text

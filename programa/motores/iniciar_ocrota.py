@@ -31,6 +31,7 @@ def main(argv=None):
             root.update()
             assert root.winfo_exists() and app.start.winfo_ismapped()
             assert app.stereo_policy.get()=='off'
+            assert app.cain_button.winfo_ismapped()
             print('OCROTA desktop window created successfully',flush=True)
         finally:
             root.destroy()

@@ -3,7 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-TOOLS = ('pipeline3d', 'visualizador_local', 'superficies_local', 'explorar_regioes')
+TOOLS = ('pipeline3d', 'visualizador_local', 'superficies_local', 'explorar_regioes', 'ocr_cain')
 
 
 def tool_command(name):

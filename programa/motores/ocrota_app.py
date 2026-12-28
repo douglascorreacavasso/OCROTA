@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tkinter as tk
 from pathlib import Path
-from tkinter import ttk, filedialog, messagebox
+from tkinter import ttk, filedialog, messagebox, simpledialog
 from desktop_runtime import tool_command, child_options
 
 FIELDS = ('left','right','out','fx','fy','cx','cy','baseline_m','offset_px','near_m')
@@ -62,7 +62,54 @@ class App:
         for column,(label,action) in enumerate((('Visualizador 3D local',self.open_viewer),('Superfícies 3D locais',self.open_surface),('Explorar regiões',self.open_regions))):
             tools.columnconfigure(column,weight=1)
             ttk.Button(tools,text=label,command=action).grid(row=0,column=column,sticky='ew',padx=3)
+        self.cain_button=ttk.Button(panel,text='OCR de documento (CAIN se necessario)',command=self.open_cain)
+        self.cain_button.grid(row=20,columnspan=2,sticky='ew',pady=4)
+        ttk.Button(panel,text='Revisar recibo CAIN',command=self.review_cain).grid(row=20,column=2,sticky='ew',pady=4)
         root.protocol('WM_DELETE_WINDOW',self.close)
+    def review_cain(self):
+        if self.proc is not None:return
+        receipt=simpledialog.askstring('Revisar CAIN','Recibo de alternativa no relatorio OCR')
+        if not receipt:return
+        verdict=messagebox.askyesnocancel('Revisar CAIN','A alternativa esta correta e util? Sim aceita, nao rejeita.')
+        if verdict is None:return
+        try:
+            args=[*tool_command('ocr_cain'),'--feedback',receipt.strip(),'--verdict','accept' if verdict else 'reject']
+            result=subprocess.run(args,capture_output=True,timeout=25,shell=False,**child_options())
+            if result.returncode:raise ValueError('Recibo desconhecido, ja revisado ou CAIN indisponivel.')
+            self.status.set('Revisao registrada no grafo CAIN separado.')
+        except (OSError,ValueError,subprocess.SubprocessError) as exc:
+            messagebox.showerror('CAIN',str(exc))
+    def open_cain(self):
+        if self.proc is not None:
+            messagebox.showinfo('OCROTA','Aguarde o fim do processamento.');return
+        if not messagebox.askyesno('CAIN R24','Processar documento local autorizado? CAIN somente se o OCR normal nao atingir o objetivo. Original preservado.'):
+            return
+        chosen=filedialog.askopenfilename(title='Documento local autorizado',filetypes=[('Imagens','*.png *.jpg *.jpeg *.bmp *.tif *.tiff')])
+        if not chosen:return
+        parent=filedialog.askdirectory(title='Pasta para resultado novo')
+        if not parent:return
+        import uuid,tempfile
+        out=Path(parent)/('ocr-cain-'+uuid.uuid4().hex[:8])
+        try:
+            self.log=tempfile.TemporaryFile(mode='w+b')
+            args=[*tool_command('ocr_cain'),chosen,'--out',str(out),'--lang',self.lang.get(),'--authorized-document']
+            self.proc=subprocess.Popen(args,stdout=self.log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,shell=False,**child_options())
+        except OSError as exc:
+            if self.log:self.log.close();self.log=None
+            messagebox.showerror('OCROTA',str(exc));return
+        self.out=out
+        self.start.state(['disabled'])
+        self.status.set('CAIN: comparando alternativas de OCR...')
+        self.poll_cain()
+    def poll_cain(self):
+        if self.proc.poll() is None:self.root.after(300,self.poll_cain);return
+        rc=self.proc.returncode
+        self.log.seek(0);tail=self.log.read().decode('utf-8',errors='replace')
+        self.log.close();self.log=None;self.proc=None
+        self.start.state(['!disabled'])
+        ok=rc==0 and (self.out/'ocr-cain.json').is_file()
+        self.status.set(('Relatorio CAIN disponivel: ' if ok else 'Falha CAIN: ')+str(self.out))
+        self.show(tail)
     def open_regions(self):
         if self.proc is not None:
             messagebox.showinfo('OCROTA','Aguarde o fim do processamento.');return
