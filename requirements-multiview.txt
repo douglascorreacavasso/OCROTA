@@ -1,0 +1,4 @@
+pycolmap==3.13.0
+xatlas==0.0.11
+numpy>=1.26,<3
+Pillow>=10,<13
