@@ -11,7 +11,7 @@ from desktop_runtime import tool_command, child_options
 FIELDS = ('left','right','out','fx','fy','cx','cy','baseline_m','offset_px','near_m')
 
 
-def command(values, mode='auto', ocr=False, lang='por+eng', stereo_policy='off'):
+def command(values, mode='auto', ocr=False, lang='por+eng', stereo_policy='off', contours=False):
     l,r,o = (Path(values[k]).expanduser().resolve() for k in FIELDS[:3])
     if not all(values[k].strip() for k in FIELDS[:3]) or not l.is_file() or not r.is_file() or l==r or o.exists():
         raise ValueError('Informe duas imagens distintas e uma pasta de saída nova.')
@@ -25,6 +25,7 @@ def command(values, mode='auto', ocr=False, lang='por+eng', stereo_policy='off')
     if stereo_policy not in ('off','check','correct'):raise ValueError('Política estéreo inválida.')
     if stereo_policy=='check':args.append('--strict-stereo')
     if stereo_policy=='correct':args.append('--align-stereo')
+    if contours:args.append('--contours')
     if ocr: args.extend(['--ocr','--lang',lang.strip()])
     return args,o
 
@@ -50,6 +51,8 @@ class App:
         ttk.Label(panel,text='Modo').grid(row=12,column=0,sticky='w');mode=ttk.Combobox(panel,textvariable=self.mode,values=('auto','recovery'),state='readonly');mode.grid(row=12,column=1,sticky='ew',padx=8);self.entries.append(mode)
         check=ttk.Checkbutton(panel,text='OCR espacial',variable=self.ocr);check.grid(row=13,column=0,sticky='w');self.entries.append(check)
         lang=ttk.Entry(panel,textvariable=self.lang);lang.grid(row=13,column=1,sticky='ew',padx=8);self.entries.append(lang)
+        self.contours=tk.BooleanVar(value=False)
+        contour_check=ttk.Checkbutton(panel,text='Exportar contornos',variable=self.contours);contour_check.grid(row=13,column=2,sticky='w');self.entries.append(contour_check)
         self.stereo_policy=tk.StringVar(value='off')
         ttk.Label(panel,text='Validação estéreo').grid(row=14,column=0,sticky='w')
         policy=ttk.Combobox(panel,textvariable=self.stereo_policy,values=('off','check','correct'),state='readonly')
@@ -101,7 +104,7 @@ class App:
     def launch(self):
         if self.proc is not None:return
         try:
-            args,self.out=command({k:v.get() for k,v in self.fields.items()},self.mode.get(),self.ocr.get(),self.lang.get(),self.stereo_policy.get())
+            args,self.out=command({k:v.get() for k,v in self.fields.items()},self.mode.get(),self.ocr.get(),self.lang.get(),self.stereo_policy.get(),self.contours.get())
             import tempfile
             self.log=tempfile.TemporaryFile(mode='w+b')
             self.proc=subprocess.Popen(args,stdout=self.log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,shell=False,**child_options())
